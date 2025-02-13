@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 
 type props = {
   children: React.ReactNode;
-  show: boolean;
+  show?: boolean;
 };
 
 const CustomAccordion: FC<props> = ({ children, show }) => {
