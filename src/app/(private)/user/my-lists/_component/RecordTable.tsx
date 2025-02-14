@@ -231,10 +231,10 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
           key: 'subject',
           name: '科目',
         },
-        {
-          key: 'topic',
-          name: '主題',
-        },
+        // {
+        //   key: 'topic',
+        //   name: '主題',
+        // },
       ]}
       table={table}
       batchActionButton={
