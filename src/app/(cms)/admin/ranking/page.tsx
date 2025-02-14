@@ -20,10 +20,12 @@ export default async () => {
       <BaseTable
         data={allRanking}
         columns={columns}
-        filter={{
-          key: 'user',
-          name: 'User ID',
-        }}
+        filter={[
+          {
+            key: 'user',
+            name: 'User ID',
+          },
+        ]}
         defaultPage={100}
       />
     </div>

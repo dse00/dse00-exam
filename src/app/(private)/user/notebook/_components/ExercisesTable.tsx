@@ -136,10 +136,12 @@ export function ExercisesTable({ data }: { data: ExerciseListItemType[] }) {
     <BaseTable
       columns={columns}
       data={data}
-      filter={{
-        key: 'exerciseName',
-        name: '練習本名稱',
-      }}
+      filter={[
+        {
+          key: 'exerciseName',
+          name: '練習本名稱',
+        },
+      ]}
     />
   );
 }

@@ -19,7 +19,7 @@ const CmsAnswersListPage = () => {
             cmsAnswerData.map((data: UserAnswerType) => ({ ...data, subject: data.question.subject })) as AnswerColumn[]
           }
           columns={answerColumn}
-          filter={{ key: 'user', name: 'User' }}
+          filter={[{ key: 'user', name: 'User' }]}
         />
       }
     </div>

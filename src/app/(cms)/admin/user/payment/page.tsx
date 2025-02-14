@@ -14,7 +14,7 @@ const AdminUserPaymentPage = () => {
         <BaseTable
           data={cmsPaymentData as PaymentColumn[]}
           columns={paymentColumn}
-          filter={{ key: 'message', name: 'Message' }}
+          filter={[{ key: 'message', name: 'Message' }]}
         />
       }
     </div>

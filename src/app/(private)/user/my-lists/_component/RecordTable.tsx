@@ -226,10 +226,16 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
     <BaseTable
       data={data}
       columns={columns}
-      filter={{
-        key: 'topic',
-        name: '主題',
-      }}
+      filter={[
+        {
+          key: 'subject',
+          name: '科目',
+        },
+        {
+          key: 'topic',
+          name: '主題',
+        },
+      ]}
       table={table}
       batchActionButton={
         <div className='flex gap-2 flex-row-reverse sm:flex-row'>

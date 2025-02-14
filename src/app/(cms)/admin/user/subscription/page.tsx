@@ -21,10 +21,12 @@ const AdminUserSubscriptionPage = () => {
         <BaseTable
           data={formattedData}
           columns={subscriptionColumn}
-          filter={{
-            key: 'message',
-            name: 'Message',
-          }}
+          filter={[
+            {
+              key: 'message',
+              name: 'Message',
+            },
+          ]}
         />
       }
     </div>

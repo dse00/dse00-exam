@@ -34,7 +34,7 @@ export function BaseTable<T>({
   filter: {
     key: string;
     name: string;
-  };
+  }[];
   table?: TableType<T>;
   batchActionButton?: React.ReactNode;
   defaultPage?: number;
@@ -71,12 +71,15 @@ export function BaseTable<T>({
       <div className='flex sm:items-center justify-between flex-col sm:flex-row items-start gap-4'>
         <div className='flex items-center border rounded-md p-2 gap-4 text-sm'>
           <Search size={16} />
-          <input
-            placeholder={`搜尋${filter.name}...`}
-            value={(table.getColumn(filter.key)?.getFilterValue() as string) ?? ''}
-            onChange={event => table.getColumn(filter.key)?.setFilterValue(event.target.value)}
-            className='bg-transparent focus:outline-none placeholder:font-[300]'
-          />
+          {filter.map((filter, index) => (
+            <input
+              key={filter.key}
+              placeholder={`${filter.name}...`}
+              value={(table.getColumn(filter.key)?.getFilterValue() as string) ?? ''}
+              onChange={event => table.getColumn(filter.key)?.setFilterValue(event.target.value)}
+              className='bg-transparent focus:outline-none placeholder:font-[300] w-20'
+            />
+          ))}
         </div>
         {batchActionButton}
         {/* <DropdownMenu>

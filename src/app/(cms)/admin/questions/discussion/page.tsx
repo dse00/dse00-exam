@@ -21,7 +21,7 @@ export default () => {
             question: d.question._id,
           }))}
           columns={discussionColumn}
-          filter={{ key: 'subject', name: 'Subject' }}
+          filter={[{ key: 'subject', name: 'Subject' }]}
         />
       }
     </div>

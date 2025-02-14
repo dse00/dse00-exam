@@ -18,10 +18,12 @@ const CmsUserListPage = async () => {
       <BaseTable
         data={messages}
         columns={columns}
-        filter={{
-          key: 'user',
-          name: 'User ID',
-        }}
+        filter={[
+          {
+            key: 'user',
+            name: 'User ID',
+          },
+        ]}
       />
     </div>
   );

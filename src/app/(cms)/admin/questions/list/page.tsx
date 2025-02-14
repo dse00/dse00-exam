@@ -12,7 +12,7 @@ export default () => {
 
   return (
     <div>
-      {<BaseTable data={allQuestionsData} columns={questionColumn} filter={{ key: 'subject', name: 'Subject' }} />}
+      {<BaseTable data={allQuestionsData} columns={questionColumn} filter={[{ key: 'subject', name: 'Subject' }]} />}
     </div>
   );
 };
