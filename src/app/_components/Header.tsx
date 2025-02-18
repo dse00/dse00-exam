@@ -7,6 +7,7 @@ import AvatarAndMenu from './AvatarAndMenu';
 import HeaderIcon from './HeaderIcon';
 import HeaderScoreChartButton from './HeaderScoreChartButton';
 import MessageDialog from './MessageDialog';
+import OnlineUserCount from './online-user-count/OnlineUserCount';
 
 const Header: FC = () => {
   return (
@@ -39,6 +40,7 @@ const Header: FC = () => {
               </Link>
             </div>
           </div>
+          <OnlineUserCount />
           <HeaderScoreChartButton />
           <AvatarAndMenu />
           <MessageDialog />

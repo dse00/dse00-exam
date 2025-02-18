@@ -3,6 +3,7 @@ import { AIConversationType } from '@/types/ai-conversation';
 import { CommentType, CreateCommentType } from '@/types/comment';
 import { CreateExerciseDto, ExerciseListItemType, ExerciseType, UpdateExerciseDto } from '@/types/exercise';
 import { MessageType } from '@/types/message';
+import { OnlineUserDataType } from '@/types/online-user-data';
 import { CreatePaymentRecordDto, PaymentType } from '@/types/payment';
 import { PlanType } from '@/types/plan';
 import { HomeContentType, QuestionType, SubjectContentType, ThresholdType } from '@/types/question';
@@ -56,6 +57,8 @@ export default {
 
     return res.json();
   },
+
+  getOnlineUsers: async (): Promise<OnlineUserDataType> => apiClient.get('/users/online-users'),
 
   getQuestions: async (filter: any): Promise<QuestionType[]> => {
     const query = new URLSearchParams(filter).toString();
