@@ -3,9 +3,6 @@ import { create } from 'zustand';
 import { LanguageEnum } from '@/constants';
 
 export type State = {
-  counter: number;
-  increment: () => void;
-  decrement: () => void;
   loginDialogOpen: boolean;
   setLoginDialogOpen: (open: boolean) => void;
   language: LanguageEnum | null;
@@ -17,9 +14,6 @@ export type State = {
 };
 
 export const useAppStore = create<State>((set, get) => ({
-  counter: 0,
-  increment: () => set(state => ({ counter: state.counter + 1 })),
-  decrement: () => set(state => ({ counter: state.counter - 1 })),
   loginDialogOpen: false,
   setLoginDialogOpen: (open: boolean) => set({ loginDialogOpen: open }),
   language: null,

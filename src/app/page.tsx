@@ -179,7 +179,7 @@ const HomePage = async () => {
             </div>
           </div>
         ))}
-        <AddOilSlogan className='text-gray-500 pb-10' />
+        <AddOilSlogan className='text-gray-500 pb-10 px-2' />
       </div>
       <ChatBot />
     </div>

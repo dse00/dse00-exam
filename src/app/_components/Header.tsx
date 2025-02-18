@@ -13,7 +13,7 @@ const Header: FC = () => {
   return (
     <>
       <header className='bg-main w-full h-[58px] flex justify-center items-center px-2'>
-        <div className='container flex items-center sm:gap-10 gap-3'>
+        <div className='container flex items-center sm:gap-10 gap-5'>
           <HeaderIcon />
           {/* {isExamPage ? (
           <div className='flex items-center gap-3'>
@@ -26,19 +26,17 @@ const Header: FC = () => {
           </Link>
         )} */}
 
-          <div className='flex items-center gap-10 grow'>
-            <div className='sm:flex gap-10 hidden'>
-              <Link
-                className={'text-white text-[15px]'}
-                href={'https://www.dse00.com/p/core-cutoff.html'}
-                target='_blank'
-              >
-                2024 Cut-off
-              </Link>
-              <Link className={'text-white text-[15px]'} href={'https://www.dse00.com/p/jupas.html'} target='_blank'>
-                JUPAS Cuf-off
-              </Link>
-            </div>
+          <div className='sm:flex gap-10 hidden grow items-center '>
+            <Link
+              className={'text-white text-[15px]'}
+              href={'https://www.dse00.com/p/core-cutoff.html'}
+              target='_blank'
+            >
+              2024 Cut-off
+            </Link>
+            <Link className={'text-white text-[15px]'} href={'https://www.dse00.com/p/jupas.html'} target='_blank'>
+              JUPAS Cuf-off
+            </Link>
           </div>
           <OnlineUserCount />
           <HeaderScoreChartButton />

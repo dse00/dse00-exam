@@ -8,9 +8,11 @@ import services from '@/services';
 export default () => {
   const { onlineUserData } = useOnlineUserCount();
 
+  if (!onlineUserData) return null;
+
   return (
     <div className='text-white flex items-center gap-2 group'>
-      <div className='flex items-center gap-2  px-4 py-2 rounded-lg scale-x-0 group-hover:scale-x-100 transition-transform'>
+      <div className='flex items-center gap-2 w-0 py-2 rounded-lg group-hover:w-16 transition-all truncate overflow-hidden'>
         線上人數
       </div>
       <UsersRound />
