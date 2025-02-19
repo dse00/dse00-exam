@@ -1,9 +1,10 @@
 'use client';
 
-import { FC } from 'react';
+import { FC, Suspense } from 'react';
 
 import CallForSubscriptionDialog from '@/app/_components/CallForSubscriptionDialog';
 import GoogleAnalytic from '@/app/_components/GoogleAnalytic';
+import PromotionToast from '@/app/_components/PromotionToast';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { Toaster } from '@/components/ui/toaster';
 import WebLoading from '@/components/WebLoading';
@@ -26,6 +27,9 @@ const RootProvider: FC<props> = ({ children }) => {
             <CallForSubscriptionDialog />
             <WebLoading />
             <GoogleAnalytic />
+            <Suspense>
+              <PromotionToast />
+            </Suspense>
           </>
         </ReactQueryProvider>
         <Toaster />

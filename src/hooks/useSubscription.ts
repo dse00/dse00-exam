@@ -10,7 +10,11 @@ export const useSubscription = () => {
 
   const token = Cookies.get('token');
 
-  const { data: subscriptionData, isError } = useQuery({
+  const {
+    data: subscriptionData,
+    isError,
+    isFetching,
+  } = useQuery({
     queryKey: [QUERY_KEYS.SUBSCRIPTION],
     queryFn: () => {
       return services.getSubscriptionsByUser(token as string);
@@ -24,7 +28,7 @@ export const useSubscription = () => {
     queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.SUBSCRIPTION] });
   };
 
-  return { subscriptionData, isError, isActiveSubscription, invalidateSubscriptionQuery };
+  return { subscriptionData, isError, isActiveSubscription, invalidateSubscriptionQuery, isFetching };
 };
 
 export const checkISActiveSubscription = (subscriptionData: SubscriptionType[]) => {

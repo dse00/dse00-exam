@@ -1,3 +1,4 @@
+'use client';
 import { DialogDescription } from '@radix-ui/react-dialog';
 import { Leaf } from 'lucide-react';
 import { useRouter } from 'next/navigation';
