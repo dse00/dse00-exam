@@ -31,6 +31,10 @@ export default async ({ children }: LayoutProps) => {
       queryKey: [QUERY_KEYS.PAPER_NAME_MAPPING],
       queryFn: services.getPaperNameMapping,
     }),
+    queryClient.prefetchQuery({
+      queryKey: [QUERY_KEYS.ONLINE_USER_COUNT],
+      queryFn: services.getOnlineUsers,
+    }),
   ]);
 
   return (

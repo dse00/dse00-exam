@@ -16,16 +16,6 @@ const Header: FC = () => {
       <header className='bg-main w-full h-[58px] flex justify-center items-center px-2'>
         <div className='container flex items-center sm:gap-10 gap-5'>
           <HeaderIcon />
-          {/* {isExamPage ? (
-          <div className='flex items-center gap-3'>
-            <Image src='/images/leaf.png' width={34} height={34} alt='icon' />
-            <ProblemListSidebar />
-          </div>
-        ) : (
-          <Link href={'/'} className='text-white font-black text-4xl drop-shadow-[0_0px_6px_rgba(255,255,255,0.7)]'>
-            DSE00 exam
-          </Link>
-        )} */}
 
           <div className='sm:flex gap-10 hidden grow items-center '>
             <Link
@@ -35,8 +25,8 @@ const Header: FC = () => {
             >
               2024 Cut-off
             </Link>
-            <Link className={'text-white text-[15px]'} href={'https://www.dse00.com/p/jupas.html'} target='_blank'>
-              JUPAS Cuf-off
+            <Link className={'text-white text-[15px]'} href={'/guide'}>
+              使用教學
             </Link>
           </div>
           <OnlineUserCount />

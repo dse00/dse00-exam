@@ -16,6 +16,8 @@ export default async () => {
   const userAnswersData = await services.getUserAnswers(token);
   if (!userAnswersData) return null;
 
+  console.log(userAnswersData);
+
   return (
     <div className='grid gap-6'>
       <div className='bg-white shadow-lg sm:px-8 px-2 grid gap-10'>

@@ -34,80 +34,15 @@ const MembershipPage: NextPage = async () => {
 
         <div className='flex flex-col sm:flex-row sm:gap-14 gap-10 justify-between'>
           {/* 1 month membership */}
-          <Card className='px-1 shadow-xl'>
-            <CardHeader>
-              <CardTitle className='text-2xl'>{plan1.name}</CardTitle>
-              <CardDescription>原價 ${plan1?.originalPrice}/月</CardDescription>
-            </CardHeader>
-            <CardContent className='grid gap-4'>
-              <p>{plan1?.description}</p>
-
-              <p className='text-label-1 text-3xl font-semibold'>${plan1.price}</p>
-            </CardContent>
-            <CardFooter>
-              <MembershipJoinButton plan={plan1?.key as string} />
-            </CardFooter>
-          </Card>
+          <Plan1Card plan={plan1} />
 
           {/* 3 month membership */}
-          <Card
-            className='px-1 shadow-xl sm:scale-110 scale-100'
-            style={{
-              background:
-                'linear-gradient(294.57deg,  rgba(252, 229, 172) 10%, rgba(255, 255, 255) 30%,  rgba(252, 229, 172) 80%)',
-              borderColor: 'rgba(255, 255, 255, 0.3)',
-            }}
-          >
-            <CardHeader>
-              <CardTitle className='flex items-center gap-2 justify-between'>
-                <div className='text-2xl items-center flex gap-2'>
-                  <Smile />
-                  <span>{plan2.name}</span>
-                </div>
-
-                <div className='text-sm rounded px-3 py-1' style={{ background: 'rgba(255, 255, 255, 0.5)' }}>
-                  🎉 最受歡迎
-                </div>
-              </CardTitle>
-              <CardDescription>平均每月 ${(plan2.price / 3).toPrecision(2)}/月</CardDescription>
-            </CardHeader>
-            <CardContent className='grid gap-4'>
-              <p>{plan2?.description}</p>
-
-              <p className='text-label-1 text-3xl font-semibold'>${plan2?.price}</p>
-            </CardContent>
-            <CardFooter>
-              <MembershipJoinButton plan={plan2?.key as string} />
-            </CardFooter>
-          </Card>
+          <div className='sm:scale-110 scale-100'>
+            <Plan2Card plan={plan2} />
+          </div>
 
           {/* lifetime Membership */}
-          <Card
-            className='px-1 shadow-xl shrink-0 text-white'
-            style={{
-              background:
-                'linear-gradient(294.57deg,  rgba(0, 0, 0,0.8) 0%, rgba(100, 100, 100) 30%,  rgba(0, 0, 0,0.9) 70%)',
-              borderColor: 'rgba(255, 255, 255, 0.3)',
-            }}
-          >
-            <CardHeader>
-              <CardTitle className='flex items-center gap-2 justify-between'>
-                <span className='text-2xl'>{plan3.name}</span>
-
-                <div className='text-sm rounded px-3 py-1' style={{ background: 'rgba(255, 255, 255, 0.5)' }}>
-                  最優惠
-                </div>
-              </CardTitle>
-              <CardDescription className='text-gray-300'>原價 ${plan3?.originalPrice}/年</CardDescription>
-            </CardHeader>
-            <CardContent className='grid gap-4 '>
-              <p className='typo-round'>{plan3?.description}</p>
-              <p className='text-label-1 text-3xl font-semibold'>${plan3?.price}</p>
-            </CardContent>
-            <CardFooter>
-              <MembershipJoinButton plan={plan3?.key as string} />
-            </CardFooter>
-          </Card>
+          <Plan3Card plan={plan3} />
         </div>
 
         <div className='grid gap-x-12 gap-y-16 sm:grid-cols-2 grid-cols-1 max-w-4xl mx-auto'>
@@ -184,3 +119,81 @@ const BenefitsItem: FC<{ title: string; description: string; icon: React.ReactNo
     </div>
   );
 };
+
+export const Plan2Card = ({ plan }: { plan: PlanType }) => (
+  <Card
+    className='px-1 shadow-xl'
+    style={{
+      background:
+        'linear-gradient(294.57deg,  rgba(252, 229, 172) 10%, rgba(255, 255, 255) 30%,  rgba(252, 229, 172) 80%)',
+      borderColor: 'rgba(255, 255, 255, 0.3)',
+    }}
+  >
+    <CardHeader>
+      <CardTitle className='flex items-center gap-2 justify-between'>
+        <div className='text-2xl items-center flex gap-2'>
+          <Smile />
+          <span>{plan.name}</span>
+        </div>
+
+        <div className='text-sm rounded px-3 py-1' style={{ background: 'rgba(255, 255, 255, 0.5)' }}>
+          🎉 最受歡迎
+        </div>
+      </CardTitle>
+      <CardDescription>平均每月 ${(plan.price / 3).toPrecision(2)}/月</CardDescription>
+    </CardHeader>
+    <CardContent className='grid gap-4'>
+      <p>{plan?.description}</p>
+
+      <p className='text-label-1 text-3xl font-semibold'>${plan?.price}</p>
+    </CardContent>
+    <CardFooter>
+      <MembershipJoinButton plan={plan?.key as string} />
+    </CardFooter>
+  </Card>
+);
+
+export const Plan1Card = ({ plan }: { plan: PlanType }) => (
+  <Card className='px-1 shadow-xl'>
+    <CardHeader>
+      <CardTitle className='text-2xl'>{plan.name}</CardTitle>
+      <CardDescription>原價 ${plan?.originalPrice}/月</CardDescription>
+    </CardHeader>
+    <CardContent className='grid gap-4'>
+      <p>{plan?.description}</p>
+
+      <p className='text-label-1 text-3xl font-semibold'>${plan.price}</p>
+    </CardContent>
+    <CardFooter>
+      <MembershipJoinButton plan={plan?.key as string} />
+    </CardFooter>
+  </Card>
+);
+
+export const Plan3Card = ({ plan }: { plan: PlanType }) => (
+  <Card
+    className='px-1 shadow-xl shrink-0 text-white'
+    style={{
+      background: 'linear-gradient(294.57deg,  rgba(0, 0, 0,0.8) 0%, rgba(100, 100, 100) 30%,  rgba(0, 0, 0,0.9) 70%)',
+      borderColor: 'rgba(255, 255, 255, 0.3)',
+    }}
+  >
+    <CardHeader>
+      <CardTitle className='flex items-center gap-2 justify-between'>
+        <span className='text-2xl'>{plan.name}</span>
+
+        <div className='text-sm rounded px-3 py-1' style={{ background: 'rgba(255, 255, 255, 0.5)' }}>
+          最優惠
+        </div>
+      </CardTitle>
+      <CardDescription className='text-gray-300'>原價 ${plan?.originalPrice}/年</CardDescription>
+    </CardHeader>
+    <CardContent className='grid gap-4 '>
+      <p className='typo-round'>{plan?.description}</p>
+      <p className='text-label-1 text-3xl font-semibold'>${plan?.price}</p>
+    </CardContent>
+    <CardFooter>
+      <MembershipJoinButton plan={plan?.key as string} />
+    </CardFooter>
+  </Card>
+);
