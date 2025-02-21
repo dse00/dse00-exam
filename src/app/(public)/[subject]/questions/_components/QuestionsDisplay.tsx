@@ -1,5 +1,7 @@
 'use server';
 
+import { ReactNode } from 'react';
+
 import { ProblemListSidebar } from '@/app/_components/ProblemListSidebar';
 import { QuestionType } from '@/types/question';
 
@@ -7,7 +9,6 @@ import CreateExerciseButton from '../../exercise/_components/CreateExerciseButto
 import ExportExamPdfButton from './ExportExamPdfButton';
 import PaginationSession from './PaginationSession';
 import QuestionCard from './QuestionCard';
-import RedoButton from './RedoButton';
 type Props = {
   questions: QuestionType[];
   totalPage?: number;
@@ -15,9 +16,10 @@ type Props = {
   header: string;
   showAnswer?: boolean;
   redo?: boolean;
+  actionButton?: ReactNode;
 };
 
-export default async ({ questions, totalPage, currentPage = 1, header, showAnswer, redo }: Props) => {
+export default async ({ questions, totalPage, currentPage = 1, header, showAnswer, redo, actionButton }: Props) => {
   return (
     <div className='grid gap-6'>
       <div className='flex sm:items-center sm:gap-10 gap-2 flex-col items-start sm:flex-row'>
@@ -25,7 +27,7 @@ export default async ({ questions, totalPage, currentPage = 1, header, showAnswe
         <div className='flex gap-4'>
           <ExportExamPdfButton questions={questions} />
           <CreateExerciseButton questions={questions} />
-          {!redo && <RedoButton />}
+          {actionButton}
         </div>
       </div>
 
