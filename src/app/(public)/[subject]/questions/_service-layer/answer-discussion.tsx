@@ -112,6 +112,7 @@ export const AnswerDiscussionContext = createContext<{
   showAnswer?: boolean;
   setSelectedAnswer: (selectedAnswer: string) => void;
   setIsSkip: (isSkip: boolean) => void;
+  redo?: boolean;
 }>({
   state: {
     showAns: true,

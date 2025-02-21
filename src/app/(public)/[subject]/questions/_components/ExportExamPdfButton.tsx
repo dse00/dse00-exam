@@ -46,14 +46,10 @@ const ExportExamPdfButton: FC<props> = ({ questions, questionsId }) => {
   };
 
   const handleOnClickPdf = () => {
-    if (!userData) {
-      return setLoginDialogOpen(true);
-    }
-    if (!isActiveSubscription) {
-      setIsDialogOpen(true);
-    } else {
-      toExportPdf();
-    }
+    if (!userData) return setLoginDialogOpen(true);
+    if (!isActiveSubscription) return setIsDialogOpen(true);
+
+    return toExportPdf();
   };
 
   return (

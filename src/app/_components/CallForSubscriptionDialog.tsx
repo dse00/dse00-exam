@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { useAppStore } from '@/store';
 
 const CallForSubscriptionDialog = () => {
-  const { callForSubscriptionDialogOpen, setCallForSubscriptionDialogOpen } = useAppStore();
+  const { callForSubscriptionDialogOpen, setCallForSubscriptionDialogOpen, callForSubscriptionMessage } = useAppStore();
   const router = useRouter();
   const onClick = (href: string) => {
     setCallForSubscriptionDialogOpen(false);
@@ -25,8 +25,14 @@ const CallForSubscriptionDialog = () => {
           </DialogTitle>
         </DialogHeader>
         <DialogDescription>
-          <span>伺服器資源有限，現時只供</span>
-          <span className='typo-round'>DSE00+</span>
+          <span>伺服器資源有限，</span>
+          {callForSubscriptionMessage || (
+            <>
+              <span>現時只供</span>
+              <span className='typo-round'>DSE00+</span>
+            </>
+          )}
+
           <span>用戶。敬請訂閱以支持我們！</span>
         </DialogDescription>
         <DialogFooter>

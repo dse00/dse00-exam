@@ -16,7 +16,9 @@ export const CorrectPercentageIndicator: React.FC<props> = () => {
         <div className='w-40'>
           <Progress value={question.correctPercentage} />
         </div>
-        <div className='text-sm text-gray-500'>{question.correctPercentage}% 的同學回答正確</div>
+        <div className='text-sm text-gray-500'>
+          {question.correctPercentage ? `${question.correctPercentage} % 的同學回答正確` : '被取消的題目'}
+        </div>
       </div>
     );
   }

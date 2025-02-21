@@ -22,9 +22,10 @@ interface props {
   question: QuestionType;
   questionNo: number;
   showAnswer?: boolean;
+  redo?: boolean;
 }
 
-const QuestionCard: FC<props> = ({ question, questionNo, showAnswer }) => {
+const QuestionCard: FC<props> = ({ question, questionNo, showAnswer, redo }) => {
   const { language } = useAppStore();
   const { isActiveSubscription } = useSubscription();
   const { thresholdData } = useThreshold();
@@ -33,6 +34,7 @@ const QuestionCard: FC<props> = ({ question, questionNo, showAnswer }) => {
 
   const questionDifficulty = getDifficulty(thresholdData, question.subject, question.correctPercentage);
 
+  // locked for subscription
   if (question.correctPercentage <= thresholdData[question.subject].ExtremeHard && !isActiveSubscription) {
     return (
       <Card id={questionNo.toString()}>
@@ -68,7 +70,7 @@ const QuestionCard: FC<props> = ({ question, questionNo, showAnswer }) => {
           <QuestionImage question={question} language={language} />
         </CardContent>
         <CardFooter>
-          <AnswerDiscussion question={question} index={questionNo} showAnswer={showAnswer} />
+          <AnswerDiscussion question={question} index={questionNo} showAnswer={showAnswer} redo={redo} />
         </CardFooter>
       </Card>
       {(questionNo + 2) % 4 === 0 && <AdSense />}

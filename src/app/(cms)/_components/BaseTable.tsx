@@ -10,16 +10,11 @@ import {
   useReactTable,
 } from '@tanstack/react-table';
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
-import Image from 'next/image';
-import { usePathname } from 'next/navigation';
 import React, { useEffect } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { FREE_USER_QUOTA } from '@/constants';
-import { useSubscription } from '@/hooks';
-import { useAppStore } from '@/store';
 
 export function BaseTable<T>({
   data,
@@ -39,9 +34,6 @@ export function BaseTable<T>({
   batchActionButton?: React.ReactNode;
   defaultPage?: number;
 }) {
-  const { isActiveSubscription } = useSubscription();
-  const pathname = usePathname();
-  const { setCallForSubscriptionDialogOpen } = useAppStore();
   table =
     table ||
     useReactTable({
@@ -54,9 +46,9 @@ export function BaseTable<T>({
     });
 
   const handleOnSelect = (value: string) => {
-    if (!isActiveSubscription && +value > FREE_USER_QUOTA.MAXIMUM_DISPLAY_SELECT_ITEMS && !pathname.includes('admin')) {
-      return setCallForSubscriptionDialogOpen(true);
-    }
+    // if (!isActiveSubscription && +value > FREE_USER_QUOTA.MAXIMUM_DISPLAY_SELECT_ITEMS && !pathname.includes('admin')) {
+    //   return setCallForSubscriptionDialogOpen(true);
+    // }
     table.setPageSize(+value);
   };
 
@@ -164,14 +156,7 @@ export function BaseTable<T>({
             <SelectContent>
               {[10, 20, 50, 100, 200, 500].map(size => (
                 <SelectItem key={size} value={size.toString()}>
-                  {size > FREE_USER_QUOTA.MAXIMUM_DISPLAY_SELECT_ITEMS ? (
-                    <div className='flex items-center gap-2'>
-                      <span>{size}</span>
-                      <Image src={'/images/leaf.png'} width={16} height={16} alt='learn more' />
-                    </div>
-                  ) : (
-                    size
-                  )}
+                  {size}
                 </SelectItem>
               ))}
             </SelectContent>

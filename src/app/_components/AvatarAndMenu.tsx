@@ -1,6 +1,16 @@
 'use client';
 import Cookies from 'js-cookie';
-import { ArrowBigLeft, Circle, Clipboard, Database, LibraryBig, LogOut, Settings, SquareSigma } from 'lucide-react';
+import {
+  ArrowBigLeft,
+  Circle,
+  Clipboard,
+  Database,
+  Leaf,
+  LibraryBig,
+  LogOut,
+  Settings,
+  SquareSigma,
+} from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -122,7 +132,7 @@ export default function AvatarAndMenu() {
                   onClick={() => toRedirect('/membership')}
                   className={cn(buttonVariants({ size: 'sm' }), 'typo-round')}
                 >
-                  訂閱 DSE00 +
+                  訂閱 DSE00+ <Leaf fill='#eab308' />
                 </Button>
               )}
             </div>

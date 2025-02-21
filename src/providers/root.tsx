@@ -6,6 +6,7 @@ import CallForSubscriptionDialog from '@/app/_components/CallForSubscriptionDial
 import GoogleAnalytic from '@/app/_components/GoogleAnalytic';
 import PromotionToast from '@/app/_components/PromotionToast';
 import ErrorBoundary from '@/components/ErrorBoundary';
+import TodayTask from '@/components/TodayTask';
 import { Toaster } from '@/components/ui/toaster';
 import UserGuide from '@/components/user-guide';
 import WebLoading from '@/components/WebLoading';
@@ -29,6 +30,7 @@ const RootProvider: FC<props> = ({ children }) => {
             <WebLoading />
             <GoogleAnalytic />
             <UserGuide />
+            <TodayTask />
             <Suspense>
               <PromotionToast />
             </Suspense>

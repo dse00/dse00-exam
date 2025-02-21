@@ -10,12 +10,13 @@ import {
 } from '@tanstack/react-table';
 import { Angry, ArrowUpDown, CircleX, Eye, MoreHorizontal, Smile, Trash2 } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import * as React from 'react';
 
 import { BaseTable } from '@/app/(cms)/_components/BaseTable';
 import ExportExamPdfButton from '@/app/(public)/[subject]/questions/_components/ExportExamPdfButton';
 import { Badge } from '@/components/ui/badge';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
   DropdownMenu,
@@ -35,6 +36,7 @@ import { UserAnswerType } from '@/types/userAnswer';
 
 export function RecordTable({ data }: { data: UserAnswerType[] }) {
   const { paperNameMappingData, displayNameKey } = usePaperNameMapping();
+  const { setCallForSubscriptionDialogOpen } = useAppStore();
   const columns: ColumnDef<UserAnswerType>[] = [
     {
       id: 'select',
@@ -187,6 +189,7 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
 
   const { invalidateUserAnswersQuery } = useUserAnswer();
   const { setLoading } = useAppStore();
+  const router = useRouter();
 
   const toDeleteAll = async (ids: string[]) => {
     const confirm = window.confirm(`確定刪除 ${ids.length} 條記錄嗎?`);
@@ -222,6 +225,12 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
     table.setRowSelection({});
   };
 
+  const toViewSelectedQuestions = () => {
+    if (selectedQuestionIdArray.length > 10)
+      return setCallForSubscriptionDialogOpen(true, '查看超過 10 條暫時只供訂閱使用');
+    router.push(`/self/${selectedQuestionIdArray.join('/')}`);
+  };
+
   return (
     <BaseTable
       data={data}
@@ -242,13 +251,10 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
           {selectedQuestionIdArray.length > 0 && (
             <>
               <ExportExamPdfButton questionsId={selectedQuestionIdArray} />
-              <Link
-                className={buttonVariants({ variant: 'default' })}
-                href={`/self/${selectedQuestionIdArray.join('/')}`}
-              >
+              <Button variant='ghost' onClick={toViewSelectedQuestions}>
                 <Eye />
                 查看點選題目
-              </Link>
+              </Button>
             </>
           )}
           <Button variant={'ghost'} disabled={selectedQuestionIdArray.length === 0} onClick={handleToDeleteAll}>

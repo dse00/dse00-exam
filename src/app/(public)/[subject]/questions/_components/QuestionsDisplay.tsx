@@ -13,9 +13,10 @@ type Props = {
   currentPage?: number;
   header: string;
   showAnswer?: boolean;
+  redo?: boolean;
 };
 
-export default async ({ questions, totalPage, currentPage = 1, header, showAnswer }: Props) => {
+export default async ({ questions, totalPage, currentPage = 1, header, showAnswer, redo }: Props) => {
   return (
     <div className='grid gap-6'>
       <div className='flex sm:items-center sm:gap-10 gap-2 flex-col items-start sm:flex-row'>
@@ -33,6 +34,7 @@ export default async ({ questions, totalPage, currentPage = 1, header, showAnswe
             question={question}
             questionNo={((currentPage || 1) - 1) * 10 + index + 1}
             showAnswer={showAnswer}
+            redo={redo}
           />
         ))}
       </div>

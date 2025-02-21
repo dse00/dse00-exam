@@ -21,6 +21,7 @@ type props = {
   question: QuestionType;
   index: number;
   showAnswer?: boolean;
+  redo?: boolean;
 };
 
 export const initialState = {
@@ -43,7 +44,7 @@ export const useAnswerDiscussion = () => {
   };
 };
 
-export default ({ question, index, showAnswer }: props) => {
+export default ({ question, index, showAnswer, redo }: props) => {
   const { toggleAnswer, state, toggleDiscussion, setSelectedAnswer, setIsSkip } = useAnswerDiscussion();
 
   return (
@@ -57,6 +58,7 @@ export default ({ question, index, showAnswer }: props) => {
         showAnswer,
         setSelectedAnswer,
         setIsSkip,
+        redo,
       }}
     >
       <AnswerDiscussionView />

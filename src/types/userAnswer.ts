@@ -6,6 +6,7 @@ export type CreateUserAnswerType = {
   question: string;
   answer: string;
   correct: boolean;
+  isRetry?: boolean;
 };
 
 export type UserAnswerType = CreateUserAnswerType &

@@ -16,7 +16,7 @@ type props = {
   answer: string;
 };
 export default ({ answer }: props) => {
-  const { question, index, setSelectedAnswer, state } = useAnswerDiscussionContext();
+  const { question, index, setSelectedAnswer, state, redo } = useAnswerDiscussionContext();
   const { createUserAnswer, userAnswersData } = useUserAnswer();
   const { setLoginDialogOpen } = useAppStore();
   const { userData } = useUser();
@@ -24,10 +24,10 @@ export default ({ answer }: props) => {
 
   const { isSkep, selectedAnswer } = state;
 
-  const userAnswer = userAnswersData?.find(userAnswer => userAnswer.question._id === question._id);
+  const userAnswer = userAnswersData?.findLast(userAnswer => userAnswer.question._id === question._id);
 
   useEffect(() => {
-    if (userAnswer) {
+    if (userAnswer && !redo) {
       setSelectedAnswer(userAnswer.answer);
     }
   }, [userAnswer]);
@@ -65,6 +65,7 @@ export default ({ answer }: props) => {
       answer: buttonAnswer,
       user: userData?.user as string,
       correct: question.answer === buttonAnswer,
+      isRetry: redo,
     });
 
     // set cookie for last question to continue

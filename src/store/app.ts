@@ -10,7 +10,13 @@ export type State = {
   loading: boolean;
   setLoading: (loading: boolean) => void;
   callForSubscriptionDialogOpen: boolean;
-  setCallForSubscriptionDialogOpen: (open: boolean) => void;
+  setCallForSubscriptionDialogOpen: (open: boolean, message?: string) => void;
+  callForSubscriptionMessage: string;
+  scoreChartDialogOpen: boolean;
+  setScoreChartDialogOpen: (open: boolean) => void;
+
+  showUserGuide: boolean;
+  setShowUserGuide: (show: boolean) => void;
 };
 
 export const useAppStore = create<State>((set, get) => ({
@@ -21,5 +27,13 @@ export const useAppStore = create<State>((set, get) => ({
   loading: false,
   setLoading: (loading: boolean) => set({ loading }),
   callForSubscriptionDialogOpen: false,
-  setCallForSubscriptionDialogOpen: (open: boolean) => set({ callForSubscriptionDialogOpen: open }),
+  setCallForSubscriptionDialogOpen: (open: boolean, message?: string) => {
+    set({ callForSubscriptionDialogOpen: open, callForSubscriptionMessage: message });
+  },
+  callForSubscriptionMessage: '',
+  scoreChartDialogOpen: false,
+  setScoreChartDialogOpen: (open: boolean) => set({ scoreChartDialogOpen: open }),
+
+  showUserGuide: false,
+  setShowUserGuide: (show: boolean) => set({ showUserGuide: show }),
 }));

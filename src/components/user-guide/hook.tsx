@@ -1,19 +1,19 @@
 import Cookies from 'js-cookie';
 import { useParams, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 import { useUserAnswer } from '@/hooks';
+import { useAppStore } from '@/store';
 
 export const useGuide = () => {
-  const [open, setOpen] = useState(false);
-  const [show, setShow] = useState(false);
   const { userAnswersData } = useUserAnswer();
+
+  const { showUserGuide, setShowUserGuide } = useAppStore();
   const params = useParams().subject;
 
   const router = useRouter();
   const toCancel = () => {
-    setOpen(false);
-    setShow(true);
+    setShowUserGuide(false);
     Cookies.set('guide', 'true', { expires: 1 });
   };
 
@@ -23,22 +23,26 @@ export const useGuide = () => {
     Cookies.set('guide', 'true', { expires: 365 });
   };
 
+  const setOpen = (open: boolean) => {
+    if (!open) toCancel();
+    setShowUserGuide(open);
+  };
   const hasRead = Cookies.get('guide');
 
   const hasAnswered = !!userAnswersData?.length;
 
   const inShowPage = !!params;
 
-  const shouldShow = !hasAnswered && !hasRead && !show && inShowPage;
+  const shouldShow = !hasAnswered && !hasRead && inShowPage;
 
   useEffect(() => {
     if (shouldShow) {
-      setOpen(true);
+      setShowUserGuide(true);
     }
   }, [shouldShow]);
 
   return {
-    open,
+    open: showUserGuide,
     setOpen,
     toGo,
     toCancel,
