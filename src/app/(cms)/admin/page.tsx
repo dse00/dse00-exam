@@ -3,6 +3,8 @@ import Link from 'next/link';
 
 import { useCmsDashboard } from '@/hooks/cms/useCmsDashboard';
 
+import AnswerChart from './_components/answer-chart';
+
 export default () => {
   const { dashboardData } = useCmsDashboard();
 
@@ -11,7 +13,7 @@ export default () => {
   }
 
   return (
-    <div>
+    <div className='grid gap-8'>
       <div className='grid auto-rows-min gap-4 md:grid-cols-3'>
         <Link
           href={'/admin/user'}
@@ -35,7 +37,7 @@ export default () => {
           <span>{dashboardData.todayCommentCount}</span>
         </Link>
       </div>
-      <div className='min-h-[100vh] flex-1 rounded-xl bg-muted/50 md:min-h-min' />
+      <AnswerChart />
     </div>
   );
 };

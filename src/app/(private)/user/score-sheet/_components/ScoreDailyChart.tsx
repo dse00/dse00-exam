@@ -1,45 +1,15 @@
 'use client';
 
-import moment from 'moment';
 import * as React from 'react';
 import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { useChart } from '@/lib/get-chart-data';
 import { cn } from '@/lib/utils';
 import { UserAnswerType } from '@/types/userAnswer';
 
 export const description = 'An interactive bar chart';
-
-const chartConfig = {
-  views: {
-    label: '完成',
-  },
-  total: {
-    label: '總數',
-    color: 'hsl(var(--chart-1))',
-  },
-  maths: {
-    label: '數學',
-    color: 'hsl(var(--chart-2))',
-  },
-  chem: {
-    label: '化學',
-    color: 'hsl(var(--chart-3))',
-  },
-  phys: {
-    label: '物理',
-    color: 'hsl(var(--chart-4))',
-  },
-  bio: {
-    label: '生物',
-    color: 'hsl(var(--chart-5))',
-  },
-  econ: {
-    label: '經濟',
-    color: 'hsl(var(--chart-1))',
-  },
-} satisfies ChartConfig;
 
 export function ScoreDailyChart({
   answersData,
@@ -50,32 +20,10 @@ export function ScoreDailyChart({
 }) {
   const [activeChart, setActiveChart] = React.useState<keyof typeof chartConfig>('total');
 
-  const chartData = Object.entries(
-    Object.groupBy(answersData, ({ createdAt }) => moment(createdAt).format('YYYY-MM-DD'))
-  ).map(([key, value]) => ({
-    date: key,
-    total: value?.length,
-    maths: value?.filter(({ question }) => question.subject === 'maths').length,
-    chem: value?.filter(({ question }) => question.subject === 'chem').length,
-    phys: value?.filter(({ question }) => question.subject === 'phys').length,
-    bio: value?.filter(({ question }) => question.subject === 'bio').length,
-    econ: value?.filter(({ question }) => question.subject === 'econ').length,
-  }));
-
   // 只顯示有作答的科目
   const subjects = Object.keys(Object.groupBy(answersData, ({ question }) => question.subject));
 
-  const total = React.useMemo(
-    () => ({
-      total: chartData.reduce((acc, curr) => acc + (curr.total || 0), 0),
-      maths: chartData.reduce((acc, curr) => acc + (curr.maths || 0), 0),
-      chem: chartData.reduce((acc, curr) => acc + (curr.chem || 0), 0),
-      phys: chartData.reduce((acc, curr) => acc + (curr.phys || 0), 0),
-      bio: chartData.reduce((acc, curr) => acc + (curr.bio || 0), 0),
-      econ: chartData.reduce((acc, curr) => acc + (curr.econ || 0), 0),
-    }),
-    [chartData]
-  );
+  const { chartConfig, chartData, total } = useChart(answersData);
 
   return (
     <Card className='border-none shadow-none p-0'>

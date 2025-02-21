@@ -19,7 +19,7 @@ const UserQuestionPage: NextPage<UserQuestionPageProps> = async ({ params, searc
     <div>
       <QuestionsDisplay
         questions={questions}
-        header={`${q.redo ? '重做' : '自選'}${questionIds.length}題目`}
+        header={`${q.redo ? '重做' : '查看'}${questionIds.length}題目`}
         showAnswer={false}
         redo={!!q.redo}
       />

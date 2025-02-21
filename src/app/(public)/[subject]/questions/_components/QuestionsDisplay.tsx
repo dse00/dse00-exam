@@ -7,6 +7,7 @@ import CreateExerciseButton from '../../exercise/_components/CreateExerciseButto
 import ExportExamPdfButton from './ExportExamPdfButton';
 import PaginationSession from './PaginationSession';
 import QuestionCard from './QuestionCard';
+import RedoButton from './RedoButton';
 type Props = {
   questions: QuestionType[];
   totalPage?: number;
@@ -24,6 +25,7 @@ export default async ({ questions, totalPage, currentPage = 1, header, showAnswe
         <div className='flex gap-4'>
           <ExportExamPdfButton questions={questions} />
           <CreateExerciseButton questions={questions} />
+          {!redo && <RedoButton />}
         </div>
       </div>
 

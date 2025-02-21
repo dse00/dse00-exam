@@ -16,7 +16,7 @@ import ChatBot from '@/components/ChatBot';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { COOKIES_KEY } from '@/constants';
-import { cn } from '@/lib/utils';
+import { cn, sortFunc } from '@/lib/utils';
 import services from '@/services';
 import { LastQuestionType } from '@/types/question';
 
@@ -96,7 +96,7 @@ const HomePage = async () => {
   const lastQuestions: LastQuestionType[] = Object.keys(subjectsData)
     .map(subjectKey => JSON.parse(cookiesStore.get(COOKIES_KEY.LAST_QUESTIONS + subjectKey)?.value || '{}'))
     .filter(question => question.href)
-    .toSorted((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()); // sort the last questions by date
+    .toSorted((a, b) => sortFunc(b)(a)); // sort the last questions by date
 
   return (
     <div className='relative'>
