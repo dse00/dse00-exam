@@ -139,6 +139,7 @@ const useTodayTask = () => {
           !isToday(a.createdAt) &&
           !userAnswersData.find(b => b.question._id === a.question._id && b.correct)
       ) // answer is wrong && no second correct answer
+      .slice(0, 3)
       .map(a => a.question._id)
       .join('/');
 
