@@ -25,7 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useUserAnswer } from '@/hooks';
+import { useSubscription, useUserAnswer } from '@/hooks';
 import { usePaperNameMapping } from '@/hooks/usePaperNameMapping';
 import { useThreshold } from '@/hooks/useThreshold';
 import { getDifficulty, getDifficultyStyle } from '@/lib/getDifficulty';
@@ -36,7 +36,11 @@ import { UserAnswerType } from '@/types/userAnswer';
 
 export function RecordTable({ data }: { data: UserAnswerType[] }) {
   const { paperNameMappingData, displayNameKey } = usePaperNameMapping();
-  const { setCallForSubscriptionDialogOpen } = useAppStore();
+  const { setCallForSubscriptionDialogOpen, setLoading } = useAppStore();
+  const { invalidateUserAnswersQuery } = useUserAnswer();
+  const router = useRouter();
+  const { isActiveSubscription } = useSubscription();
+
   const columns: ColumnDef<UserAnswerType>[] = [
     {
       id: 'select',
@@ -187,10 +191,6 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
     },
   ];
 
-  const { invalidateUserAnswersQuery } = useUserAnswer();
-  const { setLoading } = useAppStore();
-  const router = useRouter();
-
   const toDeleteAll = async (ids: string[]) => {
     const confirm = window.confirm(`確定刪除 ${ids.length} 條記錄嗎?`);
     if (!confirm) return;
@@ -226,7 +226,7 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
   };
 
   const toViewSelectedQuestions = () => {
-    if (selectedQuestionIdArray.length > 10)
+    if (selectedQuestionIdArray.length > 10 && !isActiveSubscription)
       return setCallForSubscriptionDialogOpen(true, '查看超過 10 條暫時只供訂閱使用');
     router.push(`/self/${selectedQuestionIdArray.join('/')}`);
   };

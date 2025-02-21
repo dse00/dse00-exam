@@ -34,6 +34,8 @@ const ExportExamPdfButton: FC<props> = ({ questions, questionsId }) => {
 
   const href = '/pdf/exam-paper/' + btoa((questionsId || questions?.map(q => q._id))?.join('/') as string);
 
+  const isUnsubscribedExceedLimit = !isActiveSubscription && (questions ?? questionsId ?? [])?.length > 10;
+
   const toExportPdf = async () => {
     putQuota('exam-pdf');
 
@@ -65,14 +67,19 @@ const ExportExamPdfButton: FC<props> = ({ questions, questionsId }) => {
               <SupportDSE00Title />
             </DialogTitle>
             <DialogDescription>
-              伺服器成本上升，每日限額剩餘 {2 - (quotaData?.count || 0)}，訂閱會員無限制使用
+              {isUnsubscribedExceedLimit
+                ? '查看超過 10 條暫時只供訂閱使用'
+                : `伺服器成本上升，每日限額剩餘 ${2 - (quotaData?.count || 0)}，訂閱會員無限制使用`}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button
               onClick={toExportPdf}
               variant={'secondary'}
-              disabled={(quotaData?.count as number) >= 2 && !isActiveSubscription}
+              disabled={
+                ((quotaData?.count as number) >= 2 && !isActiveSubscription) || // not subscriber and exceed quota 2
+                isUnsubscribedExceedLimit // not subscriber and selected questions more than 10
+              }
             >
               繼續
             </Button>
