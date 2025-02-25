@@ -2,7 +2,7 @@
 import Cookies from 'js-cookie';
 import { Angry, CheckCircle, Crosshair, Smile } from 'lucide-react';
 import moment from 'moment';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { ReactNode, useEffect } from 'react';
 
 import { AddOilSlogan } from '@/app/_components/AddOilSlogan';
@@ -108,13 +108,19 @@ const useTodayTask = () => {
   const router = useRouter();
   const { userAnswersData } = useUserAnswer();
   const { scoreChartDialogOpen: open, setScoreChartDialogOpen, showUserGuide } = useAppStore();
+  const pathname = usePathname();
 
   const setOpen = (open: boolean) => {
     if (!open) toIKnow();
     setScoreChartDialogOpen(open);
   };
   useEffect(() => {
-    if (userData && !Cookies.get('todayTask') && !showUserGuide) {
+    if (
+      userData &&
+      !Cookies.get('todayTask') &&
+      !showUserGuide &&
+      !['components', 'cms'].some(w => pathname.includes(w))
+    ) {
       setOpen(true);
     }
   }, [userData, showUserGuide]);
