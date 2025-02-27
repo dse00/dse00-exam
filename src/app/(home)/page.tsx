@@ -20,10 +20,10 @@ import { cn, sortFunc } from '@/lib/utils';
 import services from '@/services';
 import { LastQuestionType } from '@/types/question';
 
-import { AddOilSlogan } from './_components/AddOilSlogan';
-import Header from './_components/Header';
-import LastQuestionContinueCard from './_components/LastQuestionContinueCard';
-import LeaderBoards from './_components/LeaderBoards';
+import { AddOilSlogan } from '../_components/AddOilSlogan';
+import Header from '../_components/Header';
+import LastQuestionContinueCard from '../_components/LastQuestionContinueCard';
+import LeaderBoards from '../_components/LeaderBoards';
 
 const subjects = [
   {

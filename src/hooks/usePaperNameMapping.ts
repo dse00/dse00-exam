@@ -9,9 +9,7 @@ export const usePaperNameMapping = () => {
 
   const { data: paperNameMappingData } = useQuery({
     queryKey: [QUERY_KEYS.PAPER_NAME_MAPPING],
-    queryFn: () => {
-      return services.getPaperNameMapping();
-    },
+    queryFn: services.getPaperNameMapping,
   });
 
   const displayNameKey = language === LanguageEnum.TC ? 'displayNameTc' : 'displayName';

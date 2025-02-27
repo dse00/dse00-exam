@@ -1,3 +1,479 @@
+<div style="margin: 50px 0 0 0; border-radius: 2rem">
+  <div class="cat" style="margin: 0 0px 20px 0px">
+    <div class="relative">
+      <div class="onlinespot"></div>
+      <div class="onlinespot absolute top-0 animate-ping opacity-70"></div>
+    </div>
+
+    <div id="cat2-1" class="category catSelected" style="min-width: 125px" onclick="gotoCat(1)">吹水</div>
+    <div id="cat2-2" class="category" style="min-width: 125px" onclick="gotoCat(2)">學習區</div>
+  </div>
+  <div id="posts"></div>
+  <div class="comment-box">
+    <div class="name-send">
+      <input id="name" type="text" placeholder="你的名字" />
+      <div id="fire"></div>
+      <button id="comment-submit" onclick="onSubmit()" class="relative">
+        <svg width="20px" height="20px" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+          <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+          <g id="SVGRepo_iconCarrier">
+            <path
+              d="M10.3009 13.6949L20.102 3.89742M10.5795 14.1355L12.8019 18.5804C13.339 19.6545 13.6075 20.1916 13.9458 20.3356C14.2394 20.4606 14.575 20.4379 14.8492 20.2747C15.1651 20.0866 15.3591 19.5183 15.7472 18.3818L19.9463 6.08434C20.2845 5.09409 20.4535 4.59896 20.3378 4.27142C20.2371 3.98648 20.013 3.76234 19.7281 3.66167C19.4005 3.54595 18.9054 3.71502 17.9151 4.05315L5.61763 8.2523C4.48114 8.64037 3.91289 8.83441 3.72478 9.15032C3.56153 9.42447 3.53891 9.76007 3.66389 10.0536C3.80791 10.3919 4.34498 10.6605 5.41912 11.1975L9.86397 13.42C10.041 13.5085 10.1295 13.5527 10.2061 13.6118C10.2742 13.6643 10.3352 13.7253 10.3876 13.7933C10.4468 13.87 10.491 13.9585 10.5795 14.1355Z"
+              stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          </path></g>
+        </svg>
+        <div class="absolute top-0 bg-red-300 rounded-full h-3/4 w-3/4 opacity-0 active:opacity-70">
+        </div>
+      </button>
+    </div>
+    <textarea id="comment" cols="30" rows="3" placeholder="隨便打些什麼 ..."></textarea>
+  </div>
+</div>
+
 <script>
-    window.location.href = 'https://exam.dse00.com/guide';
+  const posts = document.querySelector("#posts");
+  const user_input = document.querySelector("#name");
+  const fire = document.querySelector("#fire");
+
+  let post_category = 1;
+  let _fire = 0;
+
+  const username = Cookies.get("username");
+  if (username) {
+    user_input.value = username;
+  }
+
+  let cookieFire = Cookies.get("fire");
+
+  if (!cookieFire) {
+    cookieFire = 0;
+    Cookies.set("fire", 0);
+  }
+
+  // fire.innerText = cookieFire + ' 🔥'
+
+  const gotoCat = (i) => {
+    // window.location = `https://www.dse00.com/p/talk.html?category=${i}`
+    post_category = i;
+    fetchPost();
+
+    document.querySelectorAll(`.category`).forEach((i) => i.classList.remove("catSelected"));
+    document.querySelector(`#cat2-${i}`).classList.add("catSelected");
+  };
+
+  const onLike = async (i) => {
+    const like_button = document.querySelector(`#like-${i}`);
+
+    if (like_button.innerText === "Liked") {
+      return true;
+    }
+
+    like_button.innerText = "Liked";
+    like_button.style.color = "#e76060";
+    const id = like_button.getAttribute("name");
+
+    const url = `https://api.dse00.com/posts/${id}?popular=1`;
+
+    const result = await fetch(url, {
+      method: "PATCH",
+      headers: headers,
+    });
+  };
+
+  const onReply = (i, name, id) => {
+    const reply_button = document.querySelector(`#reply-${i}`);
+    reply_button.style.color = "#e76060";
+    document.querySelector("#comment").innerText = `回覆 ${name} | `;
+    post_group = id;
+  };
+
+  const dirtyWordList = ["Suicidal", "李衍樺",
+    "梁立雪", "不堪", "墮落", "亡斃", "譚卓麟", "陳立昌", "自縊", "斃", "pornhub", "nigger", "吊", "柳俊江", "燒炭",
+    "咱", "泉", "剎", "墮", "sexual", "包皮", "原神", "何宗豪", "nigger",
+    "自盡",
+    "gay",
+    "大波妹",
+    "喪生",
+    "佛祖",
+    "喪命",
+    "墮斃",
+    "魔法少女",
+    "自杀",
+    "放棄了生命",
+    "李克强",
+    "跳楼",
+    "黃榮孝",
+    "跳下去了",
+    "kill",
+    "sucks",
+    "suicide",
+    "家超",
+    "尋短",
+    "上吊",
+    "做雞",
+    "放棄生命",
+    "陰間",
+    "墮樓",
+    "港豬",
+    "殉情",
+    "黄泉",
+    "黃泉",
+    "死",
+    "洗耀麟",
+    "冼",
+    "殺",
+    "升仙",
+    "屍體",
+    "冼耀麟",
+    "曾憲哲",
+    "跳樓",
+    "打飛機",
+    "叫雞",
+    "仆街",
+    "約炮",
+    "食屎",
+    "扑街",
+    "賓周",
+    "屌",
+    "光時",
+    "屎眼",
+    "射精",
+    "做愛",
+    "nigga",
+    "SUICIDE",
+    "梁武帝",
+    "蕭衍",
+    "自裁",
+    "潘匡仁"
+  ];
+
+  const checkContainDirtyWord = (comment) => {
+    return dirtyWordList.some((word) => comment.replaceAll(" ", "").toLowerCase().includes(word));
+  };
+
+  const filterDirtyWord = (comment) => {
+    let cleanComment = comment;
+    dirtyWordList.forEach((word) => {
+      cleanComment = cleanComment.replace(word, "加油呀");
+    });
+    if (cleanComment.includes("|") && cleanComment.includes("回覆")) {
+      const breakComment = cleanComment.split("|");
+      if (breakComment[0].length > 12) {
+        return cleanComment;
+      }
+      return `<span class="reply_quote">${breakComment[0]}</span><span>${breakComment[1]}</span>`;
+    }
+    return cleanComment;
+  };
+
+  const fetchPost = async () => {
+    posts.innerHTML = '<div class="loadBar"></div>';
+    const date = new Date();
+    date.setMonth(date.getMonth() - 6);
+    const requestDate = date.toISOString(); 
+    // const post_data = await fetch(`https://api.dse00.com/posts?category=${post_category === 2 ? 'DSE' : ''}&page=1&limit=100&date_after=2023-03-21T08:14:24.505Z`)
+    const post_data = await fetch(`https://api.dse00.com/posts?date_after=${requestDate}&category=${post_category === 2 ? "DSE" : ""}&page=1&limit=200`);
+    const result = await post_data.json();
+    posts.innerHTML = "";
+    const getAvator = (len) => {
+      if (len > 99) {
+        return "https://img.icons8.com/color/512/avatar.png";
+      }
+      if (len > 9) {
+        return "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQI3vvVZ-pOGsyhaNEm9s-tm96lh7OGxJrpPQ&usqp=CAU";
+      } else {
+        return "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQI3vvVZ-pOGsyhaNEm9s-tm96lh7OGxJrpPQ&usqp=CAU";
+      }
+    };
+
+    result.forEach((post, i) => {
+      if (checkContainDirtyWord(post.title) || checkContainDirtyWord(post.display_name)) return;
+      const postCard = document.createElement("div");
+      display_name = post.display_name === "" ? "DSEJJ" : post.display_name;
+      const replyId = post.post_group || post._id;
+      const t_diff = time_diff(post.createdAt);
+      const color = t_diff.diff <= 60*24 ? "#ffb426" : "";
+      postCard.innerHTML = `
+            <div class="postCard">
+                <div class="avator-name">
+                    <div class="avator" style="background-image:url(${getAvator(post.popular)})"></div>
+                    <div class="name">${display_name}</div>
+                </div>
+                <div class="comment"> ${post.title}</div>
+                <div class="like-reply-icon">
+                    <div class="like-reply">
+                        <div class="day_ago" style="color:${color}"}>${t_diff.ago}</div>
+                        <div class="like" id="like-${i}" onclick="onLike(${i})" name=${post._id}>Like</div>
+                        <div class="reply" id="reply-${i}" onclick="onReply(${i},'${display_name}', '${replyId}')">Reply</div>
+                    </div>
+                    <div class="like-icon">
+                        ${post.popular > 0 ? `${post.popular}<svg width="12px" height="12px" viewBox="0 0 16 16" fill="#cc0000" xmlns="http://www.w3.org/2000/svg">
+<path d="M1.24264 8.24264L8 15L14.7574 8.24264C15.553 7.44699 16 6.36786 16 5.24264V5.05234C16 2.8143 14.1857 1 11.9477 1C10.7166 1 9.55233 1.55959 8.78331 2.52086L8 3.5L7.21669 2.52086C6.44767 1.55959 5.28338 1 4.05234 1C1.8143 1 0 2.8143 0 5.05234V5.24264C0 6.36786 0.44699 7.44699 1.24264 8.24264Z" fill="#cc0000"/>
+</svg>` : ""}
+                    </div>
+                </div>
+            </div>
+            `;
+      posts.append(postCard);
+    });
+  };
+
+  fetchPost();
+
+  const onSubmit = async () => {
+    const blockUser = Cookies.get("blockUser");
+
+    document.querySelector("#comment-submit").disabled = true;
+
+    if (user_input.value === "") {
+      user = "DSEJJ";
+    } else {
+      Cookies.set("username", user_input.value);
+    }
+    const comment = document.querySelector("#comment").value;
+    if (comment.length < 11 || comment.length > 200 || user_input.value.length > 25) {
+      if (user_input.value.length > 20) {
+        alert("名字太長");
+      } else {
+        alert("字數太少或太多");
+      }
+      document.querySelector("#comment-submit").disabled = false;
+      return true;
+    }
+    if (comment.includes("|")) {
+      const breakComment = comment.split("|");
+      if (breakComment[1].length < 3) {
+        alert("字數太少");
+        return;
+      }
+    }
+    const url = `https://api.dse00.com/posts`;
+
+    document.querySelector("#comment").value = "";
+
+    // if (dirtyWordList.some((word) => comment.includes(word))) {
+    //   return true;
+    // }
+
+    // if (blockUser) {
+    //   document.querySelector("#comment-submit").disabled = false;
+    //   return;
+    // }
+    const result = await fetch(url, {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify({
+        title: comment,
+        description: "如題",
+        dirtyWordList,
+        category: post_category === 1 ? "吹水" : "DSE",
+        display_name: user_input.value,
+        post_group,
+        hasBlockedRecordInBrowser: blockUser,
+      }),
+    });
+
+    const response = await result.json();
+
+    document.querySelector("#comment-submit").disabled = false;
+
+    if (response.blockUser) {
+      Cookies.set("blockUser", true);
+    }
+
+    const postCard = document.createElement("div");
+    postCard.innerHTML = `
+            <div class="postCard">
+                <div class="avator-name">
+                    <div class="avator"></div>
+                    <div class="name">${user_input.value}</div>
+                </div>
+                <div class="comment"> ${comment}</div>
+                <div class="like-reply-icon">
+                    <div class="like-reply">
+                        <div class="day_ago">few seconds</div>
+                        <div class="like" >Like</div>
+                        <div class="reply">Reply</div>
+                    </div>
+                </div>
+            </div>
+            `;
+    posts.prepend(postCard);
+    _fire = parseInt(_fire) + 1;
+    fire.innerText = _fire + " 🔥";
+    Cookies.set("fire", _fire);
+  };
 </script>
+<style>
+  .reply_quote {
+    background: #f0f0f0;
+    color: #a2a2a2;
+    padding: 2px 6px;
+    margin-right: 8px;
+    border-radius: 1rem;
+    font-size: 12px;
+  }
+
+  #full {
+    background: #d4ffe6;
+    color: #158644;
+    padding: 4px;
+    display: flex;
+    justify-content: center;
+    border-radius: 1rem;
+    margin: 0 30px;
+    text-decoration: none;
+  }
+
+  #posts {
+    overflow-x: scroll;
+    display: flex;
+    flex-direction: column;
+    height: 480px;
+    transition: 0.3s;
+  }
+
+  .postCard {
+    margin: 10px;
+    min-width: 100px;
+    border-radius: 1rem;
+    word-wrap: break-word;
+    font-size: 14px;
+    font-family: "PingFang HK", serif;
+  }
+
+  .avator {
+    background-size: cover;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+
+  .avator-name {
+    display: flex;
+    align-items: center;
+    padding-bottom: 4px;
+  }
+
+  .name {
+    color: #be0000;
+  }
+
+  .comment {
+    color: #444;
+  }
+
+  .like-reply-icon {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .like-reply {
+    display: flex;
+    color: #aaa;
+    padding-top: 6px;
+  }
+
+  .like-reply div {
+    padding-right: 10px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+
+  .like-reply div:hover {
+    color: #888;
+  }
+
+  .comment-box {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    padding-top: 10px;
+    box-sizing: border-box;
+  }
+
+  .comment-box textarea {
+    width: 100%;
+    border: none;
+    border-radius: 0.7rem;
+    padding: 12px 10px;
+    overflow: hidden;
+    box-sizing: border-box;
+    outline: none;
+  }
+
+  .comment-box textarea::placeholder {
+    color: #bbb;
+  }
+
+  .comment-box input {
+    border: none;
+    border-radius: 1rem;
+    padding: 10px;
+    background: transparent;
+    outline: none;
+  }
+
+  .name-send {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+  }
+
+  #comment-submit {
+    border-radius: 1rem;
+    background: #9a1111;
+    border: none;
+    color: white;
+    text-shadow: 0 0 12px rgba(265, 265, 265, 0.9);
+    cursor: pointer;
+    padding: 5px;
+  }
+
+  .like-icon {
+    font-size: 12px;
+    color: #e76060;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  #fire {
+    color: orange;
+  }
+
+  .category {
+    min-width: 105px;
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    padding: 4px 0;
+    border-radius: 3rem;
+    cursor: pointer;
+    transform: 0.3s;
+    line-height: 130%;
+    color: #bbb;
+  }
+
+  .cat {
+    display: flex;
+    border-radius: 1rem;
+    background: #eeeeee88;
+    padding: 4px 12px;
+    box-shadow: 0 4px 4px rgba(200, 200, 200, 0.2);
+    position: relative;
+    align-items: center;
+  }
+
+  .catSelected {
+    background: #fff;
+    transition: 0.3s;
+    padding: 10px 0;
+    color: #333;
+    border-radius: 1rem;
+    flex-grow: 1;
+  }
+</style>
