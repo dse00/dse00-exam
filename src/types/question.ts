@@ -14,6 +14,7 @@ export type QuestionType = {
   belongTo?: number;
   text: string;
   explanation?: string;
+  explanationTc?: string;
 };
 
 export type PaperType = {

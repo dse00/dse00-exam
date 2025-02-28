@@ -1,7 +1,11 @@
+import 'katex/dist/katex.min.css';
+
 import { Bot, Meh, MessageSquareMore, Sparkle } from 'lucide-react';
 import { createContext, useContext, useEffect, useState } from 'react';
+import Latex from 'react-latex-next';
 
 import { Button } from '@/components/ui/button';
+import { LanguageEnum } from '@/constants';
 import { useSubscription } from '@/hooks';
 import { useAppStore } from '@/store';
 import { QuestionType } from '@/types/question';
@@ -153,9 +157,27 @@ export const useAnswerDiscussionContext = () => useContext(AnswerDiscussionConte
 export const useTimerControl = () => {
   const [textIndex, setTextIndex] = useState(0);
   const { state, question } = useAnswerDiscussionContext();
+  const { language } = useAppStore();
+
+  // const content = question.explanation
+  //   ?.slice(0, textIndex)
+  //   .split('\n')
+  //   .map((text, index) => (
+  //     <p key={index}>
+  //       <Latex>{text ?? ''}</Latex>
+  //     </p>
+  //   ));
+
+  const explanation = language === LanguageEnum.EN ? question.explanation : question.explanationTc;
+
+  const content = <Latex>{explanation?.slice(0, textIndex).replace(/\n/g, '</br>') ?? ''}</Latex>;
 
   useEffect(() => {
-    if (!state.showAns || textIndex === question.explanation?.length) return;
+    console.log('useEffect', state.showAns, textIndex, explanation?.length);
+    if (!state.showAns || textIndex > (explanation?.length ?? 0)) {
+      return;
+    }
+
     const timer = setInterval(() => {
       setTimeout(() => {
         setTextIndex(prev => prev + 1);
@@ -163,7 +185,7 @@ export const useTimerControl = () => {
     }, 5);
 
     return () => clearInterval(timer);
-  }, [state.showAns]);
+  }, [state.showAns, explanation?.length, textIndex]);
 
-  return { textIndex };
+  return { textIndex, content };
 };
