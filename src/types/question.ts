@@ -12,6 +12,8 @@ export type QuestionType = {
   correctPercentage: number;
   subject: string;
   belongTo?: number;
+  text: string;
+  explanation?: string;
 };
 
 export type PaperType = {

@@ -2,6 +2,9 @@
 import { useReducer } from 'react';
 
 import CustomAccordion from '@/components/CustomAccordion';
+import { Badge } from '@/components/ui/badge';
+import { Textarea } from '@/components/ui/textarea';
+import { NewCSSProperties } from '@/types/css';
 import { QuestionType } from '@/types/question';
 
 import {
@@ -12,6 +15,7 @@ import {
   reducer,
   SkipButton,
   useAnswerDiscussionContext,
+  useTimerControl,
 } from '../_service-layer/answer-discussion';
 import AnswerButton from './AnswerButton';
 import CorrectPercentageIndicator from './CorrectPercentageIndicator';
@@ -25,7 +29,7 @@ type props = {
 };
 
 export const initialState = {
-  showAns: true,
+  showAns: false,
   showDiscussion: false,
   selectedAnswer: '',
   isSkep: false,
@@ -74,6 +78,7 @@ const AnswerDiscussionView = () => {
       </div>
       <div className='grid'>
         <AnswerButtons />
+        <AIExplanation />
         <Discussion />
       </div>
     </div>
@@ -81,10 +86,8 @@ const AnswerDiscussionView = () => {
 };
 
 const AnswerButtons = () => {
-  const { state } = useAnswerDiscussionContext();
-
   return (
-    <CustomAccordion show={state.showAns}>
+    <div className='py-2'>
       <div className='grid gap-3'>
         <div className='flex gap-3 items-center'>
           {answersOptions.map(answer => (
@@ -93,6 +96,25 @@ const AnswerButtons = () => {
           <SkipButton />
         </div>
         <CorrectPercentageIndicator />
+      </div>
+    </div>
+  );
+};
+
+const AIExplanation = () => {
+  const { state, question } = useAnswerDiscussionContext();
+  const { textIndex } = useTimerControl();
+
+  return (
+    <CustomAccordion show={state.showAns}>
+      <div className='space-y-4'>
+        <Badge variant={'secondary'}>DSE00 盡力確保答案正確性， AI生成答案仍有錯誤可能。</Badge>
+        <Textarea
+          defaultValue={question.explanation?.slice(0, textIndex)}
+          className='sm:max-w-[600px] disabled:text-neutral-600 disabled:opacity-100 border-none shadow-none'
+          style={{ fieldSizing: 'content' } as NewCSSProperties}
+          disabled
+        />
       </div>
     </CustomAccordion>
   );

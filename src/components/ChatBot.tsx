@@ -21,7 +21,7 @@ import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from './ui/drawer';
 export default function ChatBot() {
   const [messages, setMessages] = useState<AIConversationType[]>([]);
 
-  const triggerButtonClassname = 'fixed bottom-4 right-4 rounded-full overflow-hidden w-16 flex shadow-xl z-50';
+  const triggerButtonClassname = 'fixed bottom-5 right-4 rounded-full overflow-hidden w-16 flex shadow-xl z-50';
 
   const isDesktop = useMediaQuery('(min-width: 768px)');
 

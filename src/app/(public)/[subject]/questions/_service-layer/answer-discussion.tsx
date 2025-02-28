@@ -1,7 +1,9 @@
-import { Meh, MessageSquareMore, RectangleEllipsis } from 'lucide-react';
-import { createContext, useContext, useEffect } from 'react';
+import { Bot, Meh, MessageSquareMore, Sparkle } from 'lucide-react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
+import { useSubscription } from '@/hooks';
+import { useAppStore } from '@/store';
 import { QuestionType } from '@/types/question';
 
 //  Types
@@ -31,22 +33,41 @@ export const answersOptions = ['A', 'B', 'C', 'D'];
 export const ButtonControl = () => {
   const { toggleAnswer, toggleDiscussion, state, question, showAnswer } = useAnswerDiscussionContext();
 
+  const { isActiveSubscription } = useSubscription();
+  const { setCallForSubscriptionDialogOpen } = useAppStore();
+
   useEffect(() => {
     if (showAnswer) {
       toggleAnswer();
     }
   }, [showAnswer, toggleAnswer]);
 
+  const toToggleAnswer = () => {
+    if (!isActiveSubscription) {
+      setCallForSubscriptionDialogOpen(true);
+
+      return;
+    }
+    toggleAnswer();
+  };
+
   return (
     <>
-      <Button size='sm' variant={state.showAns ? 'outline' : 'default'} onClick={toggleAnswer} disabled={state.showAns}>
+      {/* <Button size='sm' variant={state.showAns ? 'outline' : 'default'} onClick={toggleAnswer} disabled={state.showAns}>
         <RectangleEllipsis />
         答案
-      </Button>
+      </Button> */}
       <Button size='sm' variant={state.showDiscussion ? 'outline' : 'default'} onClick={toggleDiscussion}>
         <MessageSquareMore />
         討論({question.comments?.length})
       </Button>
+      {question.explanation && (
+        <Button size='sm' variant={state.showAns ? 'outline' : 'default'} onClick={toToggleAnswer}>
+          <Bot />
+          AI 解答
+          <Sparkle />
+        </Button>
+      )}
     </>
   );
 };
@@ -128,3 +149,21 @@ export const AnswerDiscussionContext = createContext<{
 });
 
 export const useAnswerDiscussionContext = () => useContext(AnswerDiscussionContext);
+
+export const useTimerControl = () => {
+  const [textIndex, setTextIndex] = useState(0);
+  const { state, question } = useAnswerDiscussionContext();
+
+  useEffect(() => {
+    if (!state.showAns || textIndex === question.explanation?.length) return;
+    const timer = setInterval(() => {
+      setTimeout(() => {
+        setTextIndex(prev => prev + 1);
+      }, 1000);
+    }, 5);
+
+    return () => clearInterval(timer);
+  }, [state.showAns]);
+
+  return { textIndex };
+};
