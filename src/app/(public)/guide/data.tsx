@@ -29,6 +29,7 @@ const questionData = {
   questionNo: 45,
   createdAt: '2025-01-12T17:33:56.463Z',
   updatedAt: '2025-02-19T13:50:48.427Z',
+  text: '',
   comments: [],
 };
 
