@@ -46,54 +46,7 @@ const MembershipPage: NextPage = async () => {
         </div>
 
         <div className='grid gap-x-12 gap-y-16 sm:grid-cols-2 grid-cols-1 max-w-4xl mx-auto'>
-          {[
-            {
-              title: 'Extremely Hard 題庫',
-              description: '提供更多高難度題目，讓你更好地準備DSE考試。',
-              icon: <BookOpenCheck />,
-            },
-            {
-              title: 'AI 導師',
-              description: '24小時 AI 導師，隨時解答你的問題。',
-              icon: <BookOpenCheck />,
-            },
-            {
-              title: '成績表',
-              description: '生成你的成績表，了解自己的學習狀況。',
-              icon: <ClipboardMinus />,
-            },
-            {
-              title: '無廣告',
-              description: '更整潔的界面，不會有任何廣告。',
-              icon: <MegaphoneOff />,
-            },
-            {
-              title: '無限練習本',
-              description: '可以保存無限個練習本，方便你分類練習。',
-              icon: <Infinity />,
-            },
-            {
-              title: '生成試卷',
-              description: '可以生成自己的試卷，方便你練習。',
-              icon: <ScrollText />,
-            },
-            {
-              title: '25× 訪問容量',
-              description: '訪問更多題目，生成更長試卷。',
-              icon: <Database />,
-            },
-            {
-              title: '所有題庫',
-              description: '無限次數使用我們的練習模式，不用擔心次數限制。',
-              icon: <LibraryBig />,
-            },
-
-            // {
-            //   title: '未來更新',
-            //   description: '可以訪問最新功能',
-            //   icon: <BellPlus />,
-            // },
-          ].map(item => (
+          {benefits.map(item => (
             <BenefitsItem key={item.title} title={item.title} description={item.description} icon={item.icon} />
           ))}
         </div>
@@ -197,3 +150,52 @@ export const Plan3Card = ({ plan }: { plan: PlanType }) => (
     </CardFooter>
   </Card>
 );
+
+const benefits = [
+  {
+    title: 'Extremely Hard 題庫',
+    description: '提供更多高難度題目，讓你更好地準備DSE考試。',
+    icon: <BookOpenCheck />,
+  },
+  {
+    title: 'AI 解題',
+    description: 'AI 解釋每一道題目，讓你更好地理解對與錯。',
+    icon: <MegaphoneOff />,
+  },
+  {
+    title: 'AI 導師',
+    description: '24小時 AI 導師，隨時解答你的問題。',
+    icon: <BookOpenCheck />,
+  },
+  {
+    title: '成績表',
+    description: '生成你的成績表，了解自己的學習狀況。',
+    icon: <ClipboardMinus />,
+  },
+  {
+    title: '無限練習本',
+    description: '可以保存無限個練習本，方便你分類練習。',
+    icon: <Infinity />,
+  },
+  {
+    title: '生成試卷',
+    description: '可以生成自己的試卷，方便你練習。',
+    icon: <ScrollText />,
+  },
+  {
+    title: '25× 訪問容量',
+    description: '訪問更多題目，生成更長試卷。',
+    icon: <Database />,
+  },
+  {
+    title: '所有題庫',
+    description: '無限次數使用我們的練習模式，不用擔心次數限制。',
+    icon: <LibraryBig />,
+  },
+
+  // {
+  //   title: '未來更新',
+  //   description: '可以訪問最新功能',
+  //   icon: <BellPlus />,
+  // },
+];
