@@ -5,8 +5,9 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import Latex from 'react-latex-next';
 
 import { Button } from '@/components/ui/button';
-import { LanguageEnum } from '@/constants';
+import { FREE_USER_QUOTA, LanguageEnum } from '@/constants';
 import { useSubscription } from '@/hooks';
+import { useUnsubscripbedQuota } from '@/hooks/use-unsubscripbed-quota';
 import { useAppStore } from '@/store';
 import { QuestionType } from '@/types/question';
 
@@ -38,7 +39,9 @@ export const ButtonControl = () => {
   const { toggleAnswer, toggleDiscussion, state, question, showAnswer } = useAnswerDiscussionContext();
 
   const { isActiveSubscription } = useSubscription();
-  const { setCallForSubscriptionDialogOpen } = useAppStore();
+  const { setUnsubscribeDialog } = useUnsubscripbedQuota();
+
+  const quotaName = 'AI 解答';
 
   useEffect(() => {
     if (showAnswer) {
@@ -47,8 +50,14 @@ export const ButtonControl = () => {
   }, [showAnswer, toggleAnswer]);
 
   const toToggleAnswer = () => {
+    if (state.showAns) return;
     if (!isActiveSubscription) {
-      setCallForSubscriptionDialogOpen(true);
+      setUnsubscribeDialog({
+        workerFunction: toggleAnswer,
+        quotaType: 'ai-explanation',
+        quota: FREE_USER_QUOTA.AI_EXPLANATION_QUOTA_DAILY,
+        quotaName,
+      });
 
       return;
     }
@@ -57,10 +66,6 @@ export const ButtonControl = () => {
 
   return (
     <>
-      {/* <Button size='sm' variant={state.showAns ? 'outline' : 'default'} onClick={toggleAnswer} disabled={state.showAns}>
-        <RectangleEllipsis />
-        答案
-      </Button> */}
       <Button size='sm' variant={state.showDiscussion ? 'outline' : 'default'} onClick={toggleDiscussion}>
         <MessageSquareMore />
         討論({question.comments?.length})
@@ -68,7 +73,7 @@ export const ButtonControl = () => {
       {question.explanation && (
         <Button size='sm' variant={state.showAns ? 'outline' : 'default'} onClick={toToggleAnswer}>
           <Bot />
-          AI 解答
+          {quotaName}
           <Sparkle />
         </Button>
       )}

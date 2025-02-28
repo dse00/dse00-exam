@@ -10,6 +10,7 @@ import TodayTask from '@/components/TodayTask';
 import { Toaster } from '@/components/ui/toaster';
 import UserGuide from '@/components/user-guide';
 import WebLoading from '@/components/WebLoading';
+import { UnsubscripbedQuotaDialog } from '@/hooks/use-unsubscripbed-quota';
 import { ignoreWarn } from '@/lib/warn';
 
 import ReactQueryProvider from './reactQueryProvider';
@@ -27,6 +28,7 @@ const RootProvider: FC<props> = ({ children }) => {
           <>
             {children}
             <CallForSubscriptionDialog />
+            <UnsubscripbedQuotaDialog />
             <WebLoading />
             <GoogleAnalytic />
             <UserGuide />

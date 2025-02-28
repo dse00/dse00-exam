@@ -33,8 +33,9 @@ export const CMS_QUERY_KEYS = {
 };
 
 export const FREE_USER_QUOTA = {
-  EXPORT_PDF_QUOTA_DAILY: 3,
+  EXPORT_PDF_QUOTA_DAILY: 2,
   MAXIMUM_DISPLAY_SELECT_ITEMS: 10,
+  AI_EXPLANATION_QUOTA_DAILY: 3,
 };
 
 export enum LanguageEnum {

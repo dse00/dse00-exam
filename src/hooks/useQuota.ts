@@ -10,11 +10,11 @@ export const useQuota = (topic: string) => {
   const token = Cookies.get('token');
 
   const { data: quotaData, isError } = useQuery({
-    queryKey: [QUERY_KEYS.QUOTA],
+    queryKey: [QUERY_KEYS.QUOTA, topic],
     queryFn: () => {
       return services.getQuotaData(token as string, topic);
     },
-    enabled: !!token,
+    enabled: !!token && !!topic,
   });
 
   const { mutate: putQuota } = useMutation({
@@ -26,6 +26,7 @@ export const useQuota = (topic: string) => {
     },
     onSuccess: () => {
       invalidateQuery();
+      console.log('putQuota success');
     },
   });
 
