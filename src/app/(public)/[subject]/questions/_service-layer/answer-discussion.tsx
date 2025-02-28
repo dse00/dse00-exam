@@ -159,21 +159,11 @@ export const useTimerControl = () => {
   const { state, question } = useAnswerDiscussionContext();
   const { language } = useAppStore();
 
-  // const content = question.explanation
-  //   ?.slice(0, textIndex)
-  //   .split('\n')
-  //   .map((text, index) => (
-  //     <p key={index}>
-  //       <Latex>{text ?? ''}</Latex>
-  //     </p>
-  //   ));
-
   const explanation = language === LanguageEnum.EN ? question.explanation : question.explanationTc;
 
   const content = <Latex>{explanation?.slice(0, textIndex).replace(/\n/g, '</br>') ?? ''}</Latex>;
 
   useEffect(() => {
-    console.log('useEffect', state.showAns, textIndex, explanation?.length);
     if (!state.showAns || textIndex > (explanation?.length ?? 0)) {
       return;
     }

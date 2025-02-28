@@ -102,19 +102,13 @@ const AnswerButtons = () => {
 };
 
 const AIExplanation = () => {
-  const { state, question } = useAnswerDiscussionContext();
-  const { textIndex, content } = useTimerControl();
+  const { state } = useAnswerDiscussionContext();
+  const { content } = useTimerControl();
 
   return (
     <CustomAccordion show={state.showAns}>
       <div className='space-y-4 p-4 border border-dashed rounded sm:max-w-[700px] '>
         <Badge variant={'secondary'}>DSE00 盡力確保答案正確性， AI生成答案仍有錯誤可能。</Badge>
-        {/* <Textarea
-          defaultValue={question.explanation?.slice(0, textIndex)}
-          className='sm:max-w-[600px] disabled:text-neutral-600 disabled:opacity-100 border-none shadow-none'
-          style={{ fieldSizing: 'content' } as NewCSSProperties}
-          disabled
-        /> */}
         <div className='text-sm text-neutral-600'>{content}</div>
       </div>
     </CustomAccordion>
