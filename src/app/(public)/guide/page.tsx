@@ -15,7 +15,7 @@ import services from '@/services';
 import { UserAnswerType } from '@/types/userAnswer';
 
 import QuestionCard from '../[subject]/questions/_components/QuestionCard';
-import { Plan1Card, Plan2Card } from '../membership/page';
+import { Plan1Card, Plan2Card } from '../membership/_component/PlanCard';
 import ClientSetCookies from './_components/ClientSetCookies';
 import { GuideBody, GuideCard, GuideDescription, GuideImage, GuideTitle } from './_components/guide';
 import { difficultyData, menuItems, questionData, subject, userAnswerData } from './data';

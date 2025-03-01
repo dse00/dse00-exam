@@ -1,5 +1,6 @@
 'use server';
 
+import Image from 'next/image';
 import { ReactNode } from 'react';
 
 import { ProblemListSidebar } from '@/app/_components/ProblemListSidebar';
@@ -21,7 +22,16 @@ type Props = {
 
 export default async ({ questions, totalPage, currentPage = 1, header, showAnswer, redo, actionButton }: Props) => {
   return (
-    <div className='grid gap-6'>
+    <div className='grid gap-6 relative'>
+      <div className='relative'>
+        <Image
+          src='/owl.png'
+          alt='Owl'
+          width={100}
+          height={100}
+          className='absolute sm:top-[30px] top-[80px] sm:right-10 right-[-5px] hidden sm:block'
+        />
+      </div>
       <div className='flex sm:items-center sm:gap-10 gap-2 flex-col items-start sm:flex-row'>
         <ProblemListSidebar questions={questions} header={header} currentPage={currentPage} />
         <div className='flex gap-4'>
@@ -31,7 +41,7 @@ export default async ({ questions, totalPage, currentPage = 1, header, showAnswe
         </div>
       </div>
 
-      <div className='grid gap-10'>
+      <div className='grid gap-10 relative'>
         {questions?.map((question: QuestionType, index: number) => (
           <QuestionCard
             key={question._id}
