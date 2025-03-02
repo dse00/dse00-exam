@@ -16,7 +16,11 @@ const ClientPaperName: FC<props> = ({ nameKey }) => {
 
   if (!language) return null;
 
-  return <span className='text-2xl font-bold'>{paperNameMappingData?.[nameKey]?.[displayNameKey] || nameKey}</span>;
+  return (
+    <span className='text-2xl font-bold line-clamp-1 text-start'>
+      {paperNameMappingData?.[nameKey]?.[displayNameKey] || nameKey}
+    </span>
+  );
 };
 
 export default ClientPaperName;

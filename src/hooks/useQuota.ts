@@ -26,7 +26,6 @@ export const useQuota = (topic: string) => {
     },
     onSuccess: () => {
       invalidateQuery();
-      console.log('putQuota success');
     },
   });
 

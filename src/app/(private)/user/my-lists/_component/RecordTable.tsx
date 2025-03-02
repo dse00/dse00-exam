@@ -61,23 +61,21 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
       enableSorting: false,
       enableHiding: false,
     },
+    { accessorKey: 'year', header: '', cell: '' },
     {
       accessorKey: 'subject',
       header: ({ column }) => {
         return (
-          <Button
-            variant='ghost'
-            onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
-            className='sm:flex hidden px-0'
-          >
+          <Button variant='ghost' onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}>
             科目
             <ArrowUpDown />
           </Button>
         );
       },
       cell: ({ row }) => (
-        <div className='sm:flex hidden'>
+        <div className='flex gap-1'>
           <Badge variant={'outline'}>{row.getValue('subject')}</Badge>
+          <Badge variant={'outline'}>{row.getValue('questionNo')}</Badge>
         </div>
       ),
     },
@@ -85,14 +83,22 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
       accessorKey: 'topic',
       header: ({ column }) => {
         return (
-          <Button variant='ghost' onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')} className='px-0'>
+          <Button
+            variant='ghost'
+            onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
+            className='px-0 sm:flex hidden'
+          >
             主題
             <ArrowUpDown />
           </Button>
         );
       },
       cell: ({ row }) => {
-        return <div className=''>{paperNameMappingData?.[row.getValue('topic') as string]?.[displayNameKey]}</div>;
+        return (
+          <div className='sm:flex hidden'>
+            {paperNameMappingData?.[row.getValue('topic') as string]?.[displayNameKey]}
+          </div>
+        );
       },
     },
     {
@@ -117,10 +123,13 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
         const difficulty = getDifficulty(thresholdData, row.getValue('subject'), correctPercentage as number);
 
         return (
-          <div className={cn(getDifficultyStyle(difficulty), 'pl-7')}>{difficulty.substring(0, 1).toUpperCase()}</div>
+          <div className={cn(getDifficultyStyle(difficulty), 'sm:pl-7 pl-0')}>
+            {difficulty.substring(0, 1).toUpperCase()}
+          </div>
         );
       },
     },
+    { accessorKey: 'questionNo', header: '', cell: '' },
     {
       accessorKey: 'correct',
       header: ({ column }) => {
@@ -139,12 +148,12 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
             {isCorrect ? (
               <div className='text-green-600 flex items-center gap-2'>
                 <Smile size={'16'} />
-                <span>正確</span>
+                <span className='sm:flex hidden'>正確</span>
               </div>
             ) : (
               <div className='flex items-center gap-2 opacity-70'>
                 <Angry size={'16'} />
-                <span>錯誤</span>
+                <span className='sm:flex hidden'>錯誤</span>
               </div>
             )}
           </div>

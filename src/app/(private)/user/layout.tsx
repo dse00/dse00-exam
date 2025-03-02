@@ -1,6 +1,7 @@
 'use client';
 import { MessageSquareMore } from 'lucide-react';
 import moment from 'moment';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -51,6 +52,15 @@ export default ({ children }: LayoutProps) => {
       </div>
       <div className='container justify-center gap-20 flex px-2 items-start min-h-[72vh]'>
         <div className='gap-6 hidden sm:grid'>
+          <div className='relative'>
+            <Image
+              src='/owl3.png'
+              alt='Owl'
+              width={10}
+              height={10}
+              className='absolute top-[-30px] right-0  w-[60px]'
+            />
+          </div>
           <Calendar
             mode='single'
             selected={date}

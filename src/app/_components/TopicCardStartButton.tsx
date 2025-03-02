@@ -28,8 +28,6 @@ export default ({ exam, isFeatured, mode }: { exam: PaperType; isFeatured?: bool
       );
     }
     if (mode === 'topic') {
-      console.log('mode', mode);
-
       res = res.filter(({ question: { topic } }) => topic === exam.topic);
     }
 
@@ -39,10 +37,6 @@ export default ({ exam, isFeatured, mode }: { exam: PaperType; isFeatured?: bool
   const answersOfTopic = getAnswersOfTopic();
 
   const finishPercentage = Math.ceil((answersOfTopic.length / exam.numberOfquestions) * 100);
-
-  if (exam.topic === 'MicroscopicWorld') {
-    console.log('answersOfTopic', answersOfTopic);
-  }
 
   if (R.isNotEmpty(answersOfTopic)) {
     return (
