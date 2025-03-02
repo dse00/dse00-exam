@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     display: 'standalone',
     icons: [
       {
-        src: '/images/icon.png',
+        src: '/leaf.svg',
         sizes: '192x192',
         type: 'image/png',
       },

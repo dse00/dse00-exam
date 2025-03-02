@@ -29,7 +29,7 @@ import { useSubscription, useUserAnswer } from '@/hooks';
 import { usePaperNameMapping } from '@/hooks/usePaperNameMapping';
 import { useThreshold } from '@/hooks/useThreshold';
 import { getDifficulty, getDifficultyStyle } from '@/lib/getDifficulty';
-import { cn } from '@/lib/utils';
+import { cn, encodeId } from '@/lib/utils';
 import services from '@/services';
 import { useAppStore } from '@/store';
 import { UserAnswerType } from '@/types/userAnswer';
@@ -181,7 +181,7 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
             </DropdownMenuTrigger>
             <DropdownMenuContent align='end'>
               {/* <DropdownMenuLabel>Actions</DropdownMenuLabel> */}
-              <Link href={`/self/${answer.question._id}`}>
+              <Link href={`/self/${encodeId(answer.question._id)}`}>
                 <DropdownMenuItem>
                   <Eye />
                   <span>查看題目</span>
@@ -237,7 +237,7 @@ export function RecordTable({ data }: { data: UserAnswerType[] }) {
   const toViewSelectedQuestions = () => {
     if (selectedQuestionIdArray.length > 10 && !isActiveSubscription)
       return setCallForSubscriptionDialogOpen(true, '查看超過 10 條暫時只供訂閱使用');
-    router.push(`/self/${selectedQuestionIdArray.join('/')}`);
+    router.push(`/self/${encodeId(selectedQuestionIdArray)}`);
   };
 
   return (

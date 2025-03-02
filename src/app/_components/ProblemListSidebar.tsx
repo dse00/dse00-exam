@@ -16,7 +16,7 @@ import {
 import { usePaperNameMapping } from '@/hooks/usePaperNameMapping';
 import { useThreshold } from '@/hooks/useThreshold';
 import { getDifficulty, getDifficultyStyle } from '@/lib/getDifficulty';
-import { cn } from '@/lib/utils';
+import { cn, encodeId } from '@/lib/utils';
 import { QuestionType } from '@/types/question';
 
 import ClientPaperName from './ClientPaperName';
@@ -51,7 +51,7 @@ export const ProblemListSidebar: FC<props> = ({ questions, header, currentPage }
         </SheetHeader>
         <div className='grid gap-4 py-10'>
           {questions?.map((question: QuestionType, index: number) => (
-            <Link key={question._id} href={`/self/${question._id}`}>
+            <Link key={question._id} href={`/self/${encodeId(question._id)}`}>
               <Button
                 variant={index % 2 === 0 ? 'ghost' : 'secondary'}
                 className='w-full flex sm:items-center justify-between flex-col sm:flex-row items-start'

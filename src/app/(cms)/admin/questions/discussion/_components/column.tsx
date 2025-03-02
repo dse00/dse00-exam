@@ -12,6 +12,7 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { useCmsComment } from '@/hooks/cms/useCmsComment';
+import { encodeId } from '@/lib/utils';
 import { CommentType } from '@/types/comment';
 
 export type DiscussionColumn = CommentType;
@@ -86,7 +87,7 @@ export const discussionColumn: ColumnDef<DiscussionColumn>[] = [
           </DropdownMenuTrigger>
           <DropdownMenuContent align='end' className='bg-white p-4 shadow-lg grid gap-2 z-50 rounded-sm'>
             <DropdownMenuItem className='cursor-pointer'>
-              <Link href={`/self/${row.original.question}`}>View</Link>
+              <Link href={`/self/${encodeId(row.original.question)}`}>View</Link>
             </DropdownMenuItem>
             <DropdownMenuItem className='cursor-pointer' onClick={() => deleteComment(row.original._id)}>
               Delete

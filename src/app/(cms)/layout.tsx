@@ -9,7 +9,7 @@ import CmsBreadcrumb from './_components/CmsBreadcrumb';
 export const metadata: Metadata = {
   title: 'DSE00 Exam CMS',
   description: '準備 DSE 考試的操卷網站',
-  icons: ['/favicon.ico'],
+  icons: ['/leaf.svg'],
 };
 
 export default function Page({ children }: { children: React.ReactNode }) {

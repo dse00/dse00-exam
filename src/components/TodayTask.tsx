@@ -16,7 +16,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { useUser, useUserAnswer } from '@/hooks';
-import { cn } from '@/lib/utils';
+import { cn, encodeId } from '@/lib/utils';
 import { useAppStore } from '@/store';
 
 import { Badge } from './ui/badge';
@@ -138,7 +138,7 @@ const useTodayTask = () => {
   const isToday = (date: string) => moment(date).isSame(moment(), 'day');
 
   const toRedoWrongQuestions = () => {
-    const allWrongQuestionsString = userAnswersData
+    const allWrongQuestionIds = userAnswersData
       ?.filter(
         a =>
           !a.correct &&
@@ -146,10 +146,9 @@ const useTodayTask = () => {
           !userAnswersData.find(b => b.question._id === a.question._id && b.correct)
       ) // answer is wrong && no second correct answer
       .slice(0, 3)
-      .map(a => a.question._id)
-      .join('/');
+      .map(a => a.question._id);
 
-    router.push(`/self/` + allWrongQuestionsString + '?redo=true');
+    router.push(`/self/` + encodeId(allWrongQuestionIds as string[], true));
 
     setOpen(false);
   };

@@ -11,6 +11,7 @@ import moment from 'moment';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
+import { encodeId } from '@/lib/utils';
 import { QuestionType } from '@/types/question';
 
 export type QuestionColumn = QuestionType;
@@ -82,7 +83,7 @@ export const questionColumn: ColumnDef<QuestionColumn>[] = [
           </DropdownMenuTrigger>
           <DropdownMenuContent align='end' className='bg-white p-4 shadow-lg grid gap-2 z-50 rounded-sm'>
             <DropdownMenuItem className='cursor-pointer'>
-              <Link href={`/self/${row.original._id}`}>View</Link>
+              <Link href={`/self/${encodeId(row.original._id)}`}>View</Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
