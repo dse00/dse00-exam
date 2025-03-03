@@ -8,6 +8,7 @@ import services from '@/services';
 import { RankingType } from '@/types/ranking';
 
 import LeaderBoardMobile from './LeaderBoardMobile';
+import MappedName from './MappedName';
 
 const getRankingStyle = (rank: number) => {
   switch (rank) {
@@ -22,21 +23,23 @@ const getRankingStyle = (rank: number) => {
   }
 };
 
-const LeaderBoards: FC<{ readOnly?: boolean }> = async ({ readOnly = false }) => {
-  const rankingData = await services.getRanking();
+const LeaderBoards: FC<{ readOnly?: boolean; subject?: string }> = async ({ readOnly = false, subject }) => {
+  const rankingData = await services.getRanking(subject);
+
+  console.log('subject', subject);
 
   if (!rankingData) return null;
 
-  if (readOnly) return <LeaderBoard rankings={rankingData} readOnly={readOnly} />;
+  if (readOnly) return <LeaderBoard rankings={rankingData} readOnly={readOnly} subject={subject} />;
 
   return (
     <>
       <div className='hidden sm:block'>
-        <LeaderBoard rankings={rankingData} />
+        <LeaderBoard rankings={rankingData} subject={subject} />
       </div>
       <div className='block sm:hidden'>
         <LeaderBoardMobile>
-          <LeaderBoard rankings={rankingData} />
+          <LeaderBoard rankings={rankingData} subject={subject} />
         </LeaderBoardMobile>
       </div>
     </>
@@ -45,16 +48,24 @@ const LeaderBoards: FC<{ readOnly?: boolean }> = async ({ readOnly = false }) =>
 
 export default LeaderBoards;
 
-const LeaderBoard: FC<{ rankings: RankingType[]; readOnly?: boolean }> = ({ rankings, readOnly = false }) => {
+const LeaderBoard: FC<{ rankings: RankingType[]; readOnly?: boolean; subject?: string }> = ({
+  rankings,
+  readOnly = false,
+  subject,
+}) => {
+  console.log('subject', subject);
+
   return (
     <div className='relative'>
       <div className='grid gap-2 h-[220px] overflow-hidden'>
         <div className='items-center gap-2 grid grid-cols-4 rounded-md font-black'>
-          <div className='flex gap-2 font-bold text-yellow-600'>
+          <div className='flex gap-2 font-bold text-yellow-600 col-span-2'>
             <Anvil />
-            <span>排名</span>
+            <span>
+              <MappedName name={subject} /> 排名
+            </span>
           </div>
-          <span className='col-span-2' />
+          <span />
           <span className='text-end'>分數</span>
         </div>
         <ScrollArea className={cn('rounded-md h-[180px]')}>

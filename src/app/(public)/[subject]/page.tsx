@@ -44,7 +44,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
 
           {/* Ranking */}
           <div className='basis-1/3 self-auto'>
-            <LeaderBoards />
+            <LeaderBoards subject={p.subject} />
           </div>
         </div>
 

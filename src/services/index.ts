@@ -156,7 +156,11 @@ export default {
     return tryCatch(apiClient.get('/questions/test'));
   },
 
-  getRanking: async (): Promise<RankingType[]> => apiClient.get('/answers/leaderboard'),
+  getRanking: async (subject?: string): Promise<RankingType[]> => {
+    const query = subject ? new URLSearchParams({ subject }).toString() : '';
+
+    return apiClient.get('/answers/leaderboard?' + query);
+  },
 
   getMessageByUser: async (token: string): Promise<MessageType[]> =>
     apiClient.get('/messages/user', {
