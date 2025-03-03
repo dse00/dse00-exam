@@ -28,12 +28,14 @@ const MembershipPaymentPage: NextPage<props> = async ({ params }) => {
 
   return (
     <div>
-      <div className='bg-white rounded-lg shadow-lg my-40 flex justify-between overflow-hidden'>
+      <div className='bg-white rounded-lg shadow-lg my-40 flex flex-col lg:flex-row justify-between overflow-hidden'>
         <div className='p-10 grid gap-10'>
           <h1 className='text-3xl font-bold'>使用 PayMe 掃描此 PayCode</h1>
-          <div className='flex justify-between gap-10 items-stretch'>
-            <Image src={'/images/paycode.jpg'} alt='PayMe QR Code' width={300} height={300} priority />
-            <div className='border-[0.5px]' />
+          <div className='flex justify-between gap-10 items-stretch flex-col sm:flex-row'>
+            <div className='flex justify-center items-center'>
+              <Image src={'/images/paycode.jpg'} alt='PayMe QR Code' width={300} height={300} priority />
+            </div>
+            <div className='border-[0.5px] hidden sm:block' />
             <div className='flex flex-col justify-between gap-4 py-10'>
               <div className='flex'>
                 <span className='mr-8'>1.</span>
@@ -57,7 +59,7 @@ const MembershipPaymentPage: NextPage<props> = async ({ params }) => {
             </div>
           </div>
         </div>
-        <div className='bg-light_brown p-10 min-w-80 flex flex-col pb-20'>
+        <div className='bg-light_brown p-10 min-w-80 flex flex-col lg:pb-20 pb-10 gap-10 lg:gap-0 '>
           <div className='flex justify-between grow font-medium'>
             <h2 className='typo-round'>{currentPlan.name}</h2>
             <span>${currentPlan.price}</span>
