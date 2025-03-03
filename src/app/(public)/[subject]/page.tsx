@@ -36,7 +36,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
               alt='Owl'
               width={100}
               height={100}
-              className='absolute right-[5%] sm:top-[-60px] top-[-40px]'
+              className='absolute right-[5%] sm:top-[-60px] top-[-40px] hover:translate-y-[-20px] transition-transform'
             />
 
             <FeatureCard exam={paperBySubjects[0]} styles='text-3xl font-black' subject={p.subject} />

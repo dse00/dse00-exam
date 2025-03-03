@@ -29,7 +29,7 @@ export default async ({ questions, totalPage, currentPage = 1, header, showAnswe
           alt='Owl'
           width={100}
           height={100}
-          className='absolute sm:top-[16px] top-[72px] sm:right-6 right-[-5px] sm:w-[100px] w-20'
+          className='absolute sm:top-[16px] top-[72px] sm:right-6 right-[-5px] sm:w-[100px] w-20 hover:translate-y-[-20px] transition-transform'
         />
 
         <ProblemListSidebar questions={questions} header={header} currentPage={currentPage} />

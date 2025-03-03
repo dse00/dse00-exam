@@ -10,6 +10,7 @@ import {
   TreePine,
 } from 'lucide-react';
 import { cookies } from 'next/headers';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import ChatBot from '@/components/ChatBot';
@@ -98,7 +99,14 @@ const HomePage = async () => {
     .toSorted((a, b) => sortFunc(b)(a)); // sort the last questions by date
 
   return (
-    <div className='relative'>
+    <div className='relative overflow-x-hidden'>
+      <Image
+        src='owl4.png'
+        alt='Owl'
+        width={100}
+        height={100}
+        className='absolute hover:right-[-10px] right-[-35px] sm:top-[400px] top-[250px] z-50 -rotate-[90deg] transition-all'
+      />
       <div className='z-10 relative'>
         <Header />
       </div>

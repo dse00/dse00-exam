@@ -26,8 +26,6 @@ const getRankingStyle = (rank: number) => {
 const LeaderBoards: FC<{ readOnly?: boolean; subject?: string }> = async ({ readOnly = false, subject }) => {
   const rankingData = await services.getRanking(subject);
 
-  console.log('subject', subject);
-
   if (!rankingData) return null;
 
   if (readOnly) return <LeaderBoard rankings={rankingData} readOnly={readOnly} subject={subject} />;
@@ -53,8 +51,6 @@ const LeaderBoard: FC<{ rankings: RankingType[]; readOnly?: boolean; subject?: s
   readOnly = false,
   subject,
 }) => {
-  console.log('subject', subject);
-
   return (
     <div className='relative'>
       <div className='grid gap-2 h-[220px] overflow-hidden'>
