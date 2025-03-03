@@ -28,9 +28,9 @@ const MembershipPaymentPage: NextPage<props> = async ({ params }) => {
 
   return (
     <div>
-      <div className='bg-white rounded-lg shadow-lg my-40 flex flex-col lg:flex-row justify-between overflow-hidden'>
+      <div className='bg-white rounded-lg shadow-lg sm:my-40 mb-10 flex flex-col lg:flex-row justify-between overflow-hidden'>
         <div className='p-10 grid gap-10'>
-          <h1 className='text-3xl font-bold'>使用 PayMe 掃描此 PayCode</h1>
+          <h1 className='sm:text-3xl text-2xl text-center sm:text-start font-bold'>使用 PayMe 掃描此 PayCode</h1>
           <div className='flex justify-between gap-10 items-stretch flex-col sm:flex-row'>
             <div className='flex justify-center items-center'>
               <Image src={'/images/paycode.jpg'} alt='PayMe QR Code' width={300} height={300} priority />
