@@ -17,15 +17,15 @@ const Header: FC = () => {
         <div className='container flex items-center sm:gap-10 gap-5'>
           <HeaderIcon />
 
-          <div className='sm:flex gap-10 hidden grow items-center '>
+          <div className='flex gap-10 grow items-center '>
             <Link
-              className={'text-white text-[15px]'}
+              className={'text-white text-[15px] sm:block hidden'}
               href={'https://www.dse00.com/p/core-cutoff.html'}
               target='_blank'
             >
               2024 Cut-off
             </Link>
-            <Link className={'text-white text-[15px]'} href={'/guide'}>
+            <Link className={'text-white text-[15px] grow'} href={'/guide'}>
               使用教學
             </Link>
           </div>

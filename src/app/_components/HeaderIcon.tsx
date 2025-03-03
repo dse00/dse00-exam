@@ -12,7 +12,7 @@ const HeaderIcon = () => {
   return (
     <Link
       href={'/'}
-      className='typo-round text-white font-black text-3xl drop-shadow-[0_0px_6px_rgba(255,255,255,0.7)] grow sm:grow-0'
+      className='typo-round text-white font-black text-3xl drop-shadow-[0_0px_6px_rgba(255,255,255,0.7)] sm:grow-0'
     >
       <div className='flex gap-4 items-center'>
         <Leaf size={isMobile ? 40 : 32} fill={isActiveSubscription ? '#eab308' : '#9A1111'} />

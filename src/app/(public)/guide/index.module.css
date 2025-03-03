@@ -1,0 +1,11 @@
+.guideImg {
+  @apply w-80 bg-white rounded-xl shadow-[0_0_24px_#44444422];
+}
+
+.guide {
+  @apply flex  gap-40;
+}
+
+.guide h1 {
+  @apply text-2xl font-bold;
+}

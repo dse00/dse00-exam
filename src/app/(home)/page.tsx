@@ -85,7 +85,6 @@ const subjects = [
     iconStroke: 'stroke-stone-600',
     buttonFill: 'bg-stone-500',
     textColor: 'text-stone-800',
-    isComing: true,
   },
 ];
 
@@ -159,9 +158,9 @@ const HomePage = async () => {
                 <div className='flex'>
                   <Badge variant={'outline'}>共 {subjectsData[subject.key]?.numberOfquestions || 0} 題</Badge>
                 </div>
-                <Button size='xl' asChild className={subject.buttonFill} disabled={subject.isComing}>
+                <Button size='xl' asChild className={subject.buttonFill}>
                   <Link href={subject.key}>
-                    <span>{subject.isComing ? '即將推出' : '開始操練'}</span>
+                    <span>開始操練</span>
                     <NotebookPen />
                   </Link>
                 </Button>
