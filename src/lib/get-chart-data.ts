@@ -19,6 +19,7 @@ export const useChart = (answersData: UserAnswerType[]) => {
     phys: value?.filter(({ question }) => question.subject === 'phys').length,
     bio: value?.filter(({ question }) => question.subject === 'bio').length,
     econ: value?.filter(({ question }) => question.subject === 'econ').length,
+    bafs: value?.filter(({ question }) => question.subject === 'bafs').length,
     user: new Set(value?.map(({ user }) => user)).size,
   }));
 
@@ -50,6 +51,10 @@ export const useChart = (answersData: UserAnswerType[]) => {
       label: '經濟',
       color: 'hsl(var(--chart-1))',
     },
+    bafs: {
+      label: '企會',
+      color: 'hsl(var(--chart-2))',
+    },
     user: {
       label: '用戶',
       color: 'hsl(var(--chart-3))',
@@ -66,6 +71,7 @@ export const useChart = (answersData: UserAnswerType[]) => {
       phys: chartData.reduce((acc, curr) => acc + (curr.phys || 0), 0),
       bio: chartData.reduce((acc, curr) => acc + (curr.bio || 0), 0),
       econ: chartData.reduce((acc, curr) => acc + (curr.econ || 0), 0),
+      bafs: chartData.reduce((acc, curr) => acc + (curr.bafs || 0), 0),
       user: chartData.reduce((acc, curr) => acc + (curr.user || 0), 0),
     }),
     [chartData]

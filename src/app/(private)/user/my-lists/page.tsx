@@ -1,8 +1,8 @@
 'use client';
 
 import { useUserAnswer } from '@/hooks';
+import { getExlicitAnswer } from '@/lib/utils';
 import { QuestionType } from '@/types/question';
-import { UserAnswerType } from '@/types/userAnswer';
 
 import { RecordTable } from './_component/RecordTable';
 
@@ -11,9 +11,7 @@ const UserNotebookPage = () => {
 
   if (!userAnswersData) return null;
 
-  const explicitData = Object.groupBy(userAnswersData, ans => ans.question._id);
-
-  const exlicitAnswer = Object.entries(explicitData).map(([questionId, answers]) => answers?.[0]) as UserAnswerType[];
+  const exlicitAnswer = getExlicitAnswer(userAnswersData);
 
   return (
     <div className='grid gap-10'>

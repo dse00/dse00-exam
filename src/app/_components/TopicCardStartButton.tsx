@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useUserAnswer } from '@/hooks';
 import { useThreshold } from '@/hooks/useThreshold';
 import { getDifficulty } from '@/lib/getDifficulty';
+import { getExlicitAnswer } from '@/lib/utils';
 import { PaperType } from '@/types/question';
 
 export default ({ exam, isFeatured, mode }: { exam: PaperType; isFeatured?: boolean; mode?: string }) => {
@@ -31,7 +32,7 @@ export default ({ exam, isFeatured, mode }: { exam: PaperType; isFeatured?: bool
       res = res.filter(({ question: { topic } }) => topic === exam.topic);
     }
 
-    return res ?? [];
+    return getExlicitAnswer(res) ?? [];
   };
 
   const answersOfTopic = getAnswersOfTopic();

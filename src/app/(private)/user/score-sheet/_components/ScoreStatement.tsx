@@ -146,8 +146,8 @@ const YearSection = ({ statement }: { statement: Statement }) => {
       <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
         {statement.data
           ?.toSorted((a, b) => a.question.questionNo - b.question.questionNo)
-          .map(({ question, correct }, index) => (
-            <div key={question._id} className='grid grid-cols-2'>
+          .map(({ question, correct, _id }, index) => (
+            <div key={_id} className='grid grid-cols-2'>
               <div>
                 {question.year} Q{question.questionNo}
               </div>

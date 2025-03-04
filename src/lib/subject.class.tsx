@@ -35,6 +35,8 @@ export class SubejectData {
     bio: [80, 72, 63, 54, 45],
     chem: [92, 85, 80, 70, 50],
     maths: [92, 86, 76, 63, 50],
+    econ: [92, 88, 80, 65, 58],
+    bafs: [87, 80, 73, 65, 44],
   };
 
   constructor(subject: string, data: UserAnswerType[]) {
@@ -107,6 +109,6 @@ export class Statement {
 
     const gradeMap = ['5**', '5*', '5', '4', '3', '2', '1'];
 
-    return 'Lv. ' + gradeMap[grade];
+    return 'Lv. ' + (gradeMap[grade] ?? '2');
   }
 }
