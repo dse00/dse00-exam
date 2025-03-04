@@ -7,7 +7,7 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/s
 import CmsBreadcrumb from './_components/CmsBreadcrumb';
 
 export const metadata: Metadata = {
-  title: 'DSE00 Exam CMS',
+  title: 'DSE00 exam CMS',
   description: '準備 DSE 考試的操卷網站',
   icons: ['/leaf.svg'],
 };

@@ -4,7 +4,7 @@ import Cookies from 'js-cookie';
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
-import { useMyToast } from '@/hooks';
+import { useMyToast, useUser } from '@/hooks';
 import services from '@/services';
 
 export default () => {
@@ -12,6 +12,7 @@ export default () => {
 
   const referer = params.refer as string;
   const { errorToast, successToast } = useMyToast();
+  const { userData, isLoading } = useUser();
   const router = useRouter();
 
   const checkReferer = async (referer: string) => {
@@ -26,8 +27,16 @@ export default () => {
     router.push('/membership');
   };
   useEffect(() => {
+    if (isLoading) return;
+    if (userData && userData.user === referer) {
+      errorToast('不能邀請自己');
+      router.push('/membership');
+
+      return;
+    }
+
     checkReferer(referer);
-  }, [referer]);
+  }, [referer, isLoading, userData]);
 
   return '';
 };

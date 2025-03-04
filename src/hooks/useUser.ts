@@ -15,7 +15,11 @@ export const useUser = () => {
 
   const token = Cookies.get('token');
 
-  const { data: userData, isError } = useQuery({
+  const {
+    data: userData,
+    isError,
+    isLoading,
+  } = useQuery({
     queryKey: [QUERY_KEYS.USER_PROFILE],
     queryFn: () => {
       return services.getUserProfile(token as string);
@@ -54,5 +58,5 @@ export const useUser = () => {
     queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.USER_PROFILE] });
   };
 
-  return { userData, userRank, isError, loginUser, invalidateUserQuery, token };
+  return { userData, userRank, isError, loginUser, invalidateUserQuery, token, isLoading };
 };

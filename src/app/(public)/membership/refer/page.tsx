@@ -1,7 +1,13 @@
+import { Metadata } from 'next';
 import Image from 'next/image';
 
 import ReferCode from './_components/ReferCode';
 import ShareButtons from './_components/ShareButtons';
+
+export const metadata: Metadata = {
+  title: '邀請碼 - DSE00 exam',
+};
+
 export default () => {
   return (
     <div className='flex flex-col items-center py-10 gap-14'>
