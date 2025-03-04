@@ -101,7 +101,7 @@ const HomePage = async () => {
   return (
     <div className='relative overflow-x-hidden'>
       <Image
-        src='owl4.png'
+        src='/owl4.png'
         alt='Owl'
         width={100}
         height={100}

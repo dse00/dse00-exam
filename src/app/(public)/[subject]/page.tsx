@@ -32,7 +32,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
           {/* Featured */}
           <div className='basis-2/3 relative'>
             <Image
-              src='owl2.png'
+              src='/owl2.png'
               alt='Owl'
               width={100}
               height={100}
