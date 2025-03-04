@@ -27,12 +27,9 @@ const RootProvider: FC<props> = ({ children }) => {
         <ReactQueryProvider>
           <>
             {children}
-            <CallForSubscriptionDialog />
-            <UnsubscripbedQuotaDialog />
+            <Dialogs />
             <WebLoading />
             <GoogleAnalytic />
-            <UserGuide />
-            <TodayTask />
             <Suspense>
               <PromotionToast />
             </Suspense>
@@ -45,3 +42,12 @@ const RootProvider: FC<props> = ({ children }) => {
 };
 
 export default RootProvider;
+
+const Dialogs = () => (
+  <>
+    <CallForSubscriptionDialog />
+    <UnsubscripbedQuotaDialog />
+    <UserGuide />
+    <TodayTask />
+  </>
+);

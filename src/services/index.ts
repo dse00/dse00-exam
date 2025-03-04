@@ -123,6 +123,7 @@ export default {
 
   getPlan: async (planKey: string): Promise<PlanType> => apiClient.get('/plans/' + planKey),
 
+  // subscription
   createSubscription: async (userId: string, planId: string) => apiClient.post('/subscriptions', { userId, planId }),
 
   getSubscription: async (id: string): Promise<SubscriptionType> => apiClient.get('/subscriptions/' + id),
@@ -133,6 +134,8 @@ export default {
         Authorization: `Bearer ${token}`,
       },
     }),
+
+  checkReferer: async (referer: string): Promise<UserType> => apiClient.get('/subscriptions/refer?referer=' + referer),
 
   putQuota: async (putQuotaDto: PutQuotaDto): Promise<QuotaType> =>
     apiClient.post(

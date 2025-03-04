@@ -1,5 +1,5 @@
+import { Leaf } from 'lucide-react';
 import moment from 'moment';
-import Image from 'next/image';
 import { FC } from 'react';
 
 import { SubscriptionType } from '@/types/subscription';
@@ -13,17 +13,19 @@ type props = {
 export const SubscriptionCard: FC<props> = ({ subscription }) => {
   return (
     <div
-      className='flex tems-center gap-8 px-6 py-8 rounded-2xl shadow-2xl typo-round hover:scale-105 transition-transform shrink-0'
+      className='flex tems-center gap-8 px-6 py-8 rounded-2xl shadow typo-round hover:scale-105 transition-transform shrink-0 relative animate-fade-up'
       style={{
         background:
           'linear-gradient(294.57deg,  rgba(252, 229, 172) 10%, rgba(255, 255, 255) 30%,  rgba(252, 229, 172) 80%)',
         borderColor: 'rgba(255, 161, 22, 0.3)',
       }}
     >
-      <Image src={'/images/leaf.png'} width={120} height={100} alt='' />
+      <div className='flex items-center px-4'>
+        <Leaf fill='#eab308' stroke='white' size={60} />
+      </div>
 
       {/* information */}
-      <div className='grid gap-4'>
+      <div className='grid gap-3'>
         <h2>{subscription.plan.name}</h2>
         <div className='flex gap-6'>
           <span>有效期至</span>
@@ -37,6 +39,11 @@ export const SubscriptionCard: FC<props> = ({ subscription }) => {
           <Badge>{new Date(subscription.endDate) > new Date() ? '生效中' : '已過期'}</Badge>
         </div>
       </div>
+      {subscription.payment?.referer && (
+        <div className='absolute top-[-10px] right-[-10px] bg-white px-4 py-3 rounded-lg shadow-lg text-sm'>
+          推薦獎賞 + 1個月
+        </div>
+      )}
     </div>
   );
 };

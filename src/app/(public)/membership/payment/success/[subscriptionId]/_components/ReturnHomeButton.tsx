@@ -15,8 +15,8 @@ const ReturnHomeButton = () => {
   }, []);
 
   return (
-    <Button size={'lg'} onClick={toReturnHome}>
-      HOME
+    <Button size={'lg'} onClick={toReturnHome} variant={'secondary'}>
+      完成
     </Button>
   );
 };

@@ -30,7 +30,6 @@ export const useMyToast = () => {
           <span>天</span>
         </div>
       ) as any,
-      className: 'sm:fixed sm:top-10 left-1/2 -translate-x-1/2 sm:w-auto gap-4 sm:gap-8',
       action: (
         <Button asChild>
           <Link href={'/membership'}>訂閱</Link>

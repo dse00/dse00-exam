@@ -152,6 +152,7 @@ function toast({ ...props }: Toast) {
   dispatch({
     type: 'ADD_TOAST',
     toast: {
+      className: 'sm:fixed sm:top-10 left-1/2 -translate-x-1/2 sm:w-auto gap-4 sm:gap-8',
       ...props,
       id,
       open: true,

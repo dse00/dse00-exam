@@ -34,5 +34,5 @@ export const useSubscription = () => {
 export const checkISActiveSubscription = (subscriptionData: SubscriptionType[]) => {
   if (!subscriptionData) return false;
 
-  return new Date(subscriptionData?.at(-1)?.endDate as any) >= new Date();
+  return subscriptionData.some(subscription => new Date(subscription.endDate) >= new Date());
 };

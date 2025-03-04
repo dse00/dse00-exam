@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import * as R from 'ramda';
 
 import { buttonVariants } from '@/components/ui/button';
 import services from '@/services';
@@ -22,13 +23,25 @@ const MembershipPaymentPage: NextPage<props> = async ({ params }) => {
 
   const token = cookieStore.get('token');
 
+  let referer = JSON.parse(cookieStore.get('referer')?.value ?? '{}');
+
+  const user = await services.getUserProfile(token?.value as string);
+
+  if (referer.referer === user.user) {
+    referer = {};
+  }
+
   if (!token) {
     return redirect('/');
   }
 
+  console.log('referer', referer, R.isNotEmpty(referer));
+
   return (
     <div>
-      <div className='bg-white rounded-lg shadow-lg sm:my-40 mb-10 flex flex-col lg:flex-row justify-between overflow-hidden'>
+      {/* referer */}
+
+      <div className='bg-white rounded-lg shadow-lg sm:my-32 mb-10 flex flex-col lg:flex-row justify-between overflow-hidden'>
         <div className='p-10 grid gap-10'>
           <h1 className='sm:text-3xl text-2xl text-center sm:text-start font-bold'>使用 PayMe 掃描此 PayCode</h1>
           <div className='flex justify-between gap-10 items-stretch flex-col sm:flex-row'>
@@ -60,9 +73,20 @@ const MembershipPaymentPage: NextPage<props> = async ({ params }) => {
           </div>
         </div>
         <div className='bg-light_brown p-10 min-w-80 flex flex-col lg:pb-20 pb-10 gap-10 lg:gap-0 '>
-          <div className='flex justify-between grow font-medium'>
-            <h2 className='typo-round'>{currentPlan.name}</h2>
-            <span>${currentPlan.price}</span>
+          <div className='grow flex flex-col gap-4'>
+            <div className='flex justify-between  font-medium'>
+              <h2 className='typo-round'>{currentPlan.name}</h2>
+              <span>${currentPlan.price}</span>
+            </div>
+            {R.isNotEmpty(referer) && (
+              <div>
+                <div className='flex justify-between  font-medium'>
+                  <h2 className='typo-round'>1 個月</h2>
+                  <span>$0</span>
+                </div>
+                <span className='text-sm text-neutral-500'>好友邀請： {referer.name}</span>
+              </div>
+            )}
           </div>
           <div className='flex justify-between font-black'>
             <span> 總付款額</span>
@@ -74,7 +98,7 @@ const MembershipPaymentPage: NextPage<props> = async ({ params }) => {
         <Link href={'/membership'} className={buttonVariants({ variant: 'ghost' })}>
           返回
         </Link>
-        <PaymentConfirmDialog currentPlan={currentPlan} />
+        <PaymentConfirmDialog currentPlan={currentPlan} referer={referer} />
       </div>
     </div>
   );

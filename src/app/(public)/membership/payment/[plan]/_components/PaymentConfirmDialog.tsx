@@ -1,7 +1,9 @@
 'use client';
+import Cookies from 'js-cookie';
 import { Leaf, Wallet } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { FC, useState } from 'react';
+import * as R from 'ramda';
+import { FC, useEffect, useState } from 'react';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -23,8 +25,12 @@ import { PlanType } from '@/types/plan';
 
 type props = {
   currentPlan: PlanType;
+  referer: {
+    referer: string;
+    name: string;
+  };
 };
-const PaymentConfirmDialog: FC<props> = ({ currentPlan }) => {
+const PaymentConfirmDialog: FC<props> = ({ currentPlan, referer }) => {
   const [open, setOpen] = useState(false);
   const [answer, setAnswer] = useState({
     screenshot: false,
@@ -36,6 +42,12 @@ const PaymentConfirmDialog: FC<props> = ({ currentPlan }) => {
 
   const { setLoading } = useAppStore();
 
+  useEffect(() => {
+    if (referer.referer === userData?.user) {
+      Cookies.remove('referer');
+    }
+  }, []);
+
   const toConfirmPayment = async () => {
     if (!userData?.user) {
       return errorToast('請先登入');
@@ -44,17 +56,26 @@ const PaymentConfirmDialog: FC<props> = ({ currentPlan }) => {
       return errorToast('請填寫有效 Email');
     }
 
+    if (referer.referer === userData.user) {
+      return errorToast('不能推薦自己');
+    }
+
     setLoading(true);
     setOpen(false);
+
+    const referMessage = R.isNotEmpty(referer) ? 'refered by ' + referer.referer + ' ' + referer.name : '';
     const subscriptionPayment = await services.createPaymentRecord<SubscriptionPaymentType>({
-      message: currentPlan.name + ' ' + answer.email,
+      message: currentPlan.name + ' ' + answer.email + ' ' + referMessage,
       user: userData.user,
       amount: currentPlan.price,
       type: 'subscription',
       referenceId: currentPlan.key,
+      referer: referer.referer,
     });
     router.push('/membership/payment/success/' + subscriptionPayment.subscription._id);
     setLoading(false);
+
+    Cookies.remove('referer');
   };
 
   return (

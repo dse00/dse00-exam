@@ -8,6 +8,7 @@ export type CreatePaymentRecordDto = {
   type: string;
   referenceId?: string;
   status?: string;
+  referer?: string;
 };
 
 export type PaymentType = CreatePaymentRecordDto & BaseDataType;

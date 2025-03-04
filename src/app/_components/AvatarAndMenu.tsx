@@ -5,6 +5,7 @@ import {
   Circle,
   Clipboard,
   Database,
+  Handshake,
   Leaf,
   LibraryBig,
   LogOut,
@@ -16,7 +17,6 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -106,10 +106,10 @@ export default function AvatarAndMenu() {
 
                 <HoverCard>
                   <HoverCardTrigger>
-                    <Badge className='gap-1' variant={'secondary'}>
+                    <div className='gap-1 flex items-center text-xs font-bold pt-1 cursor-pointer'>
                       <Circle fill='black' size={8} />
                       {userScore} #{userRank?.rank}
-                    </Badge>
+                    </div>
                   </HoverCardTrigger>
                   <HoverCardContent className='text-xs flex items-center gap-1'>
                     <Circle fill='black' size={8} />
@@ -161,6 +161,9 @@ export default function AvatarAndMenu() {
               <Settings />
               <span>個人檔案</span>
             </Button>
+            <Link href={'/membership/refer'} className={cn(buttonVariants({ variant: 'ghost' }), 'justify-start')}>
+              <Handshake /> <span>邀請碼</span>
+            </Link>
             <Link href={'https://www.dse00.com/'} className={cn(buttonVariants({ variant: 'ghost' }), 'justify-start')}>
               <ArrowBigLeft />
               <span>返回 DSE00</span>
