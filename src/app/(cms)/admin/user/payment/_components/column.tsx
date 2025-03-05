@@ -7,12 +7,13 @@ import {
   DropdownMenuTrigger,
 } from '@radix-ui/react-dropdown-menu';
 import { ColumnDef } from '@tanstack/react-table';
-import { ArrowUpDown, Copy, MoreHorizontal } from 'lucide-react';
+import { ArrowUpDown, Copy, Heart, MoreHorizontal } from 'lucide-react';
 import moment from 'moment';
 
 import { Button } from '@/components/ui/button';
 import { useMyToast } from '@/hooks';
 import { useCmsPayment } from '@/hooks/cms/useCmsPayment';
+import cmsServices from '@/services/cms';
 
 export type PaymentColumn = {
   _id: string;
@@ -114,12 +115,21 @@ export const paymentColumn: ColumnDef<PaymentColumn>[] = [
     id: 'actions',
     enableHiding: false,
     cell: ({ row }) => {
-      const user = row.original;
-
       const { updatePayment } = useCmsPayment();
+      const { successToast } = useMyToast();
 
       const handlePayment = (status: string) => {
         updatePayment({ paymentId: row.getValue('_id'), status });
+      };
+
+      const sendThankYouMessage = async () => {
+        await cmsServices.sendMessage({
+          user: row.getValue('user'),
+          title: '訂閱成功！',
+          message: '感謝你支持訂閱 DSE00+，讓 DSE00 繼續開發，祝你DSE旗開得「星」！🏆',
+        });
+
+        successToast('已發送');
       };
 
       return (
@@ -139,6 +149,9 @@ export const paymentColumn: ColumnDef<PaymentColumn>[] = [
             </DropdownMenuItem>
             <DropdownMenuItem className='cursor-pointer' onClick={() => handlePayment('pending')}>
               Pending
+            </DropdownMenuItem>
+            <DropdownMenuItem className='cursor-pointer flex gap-2 items-center' onClick={sendThankYouMessage}>
+              Thank you <Heart size={14} fill='red' />
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

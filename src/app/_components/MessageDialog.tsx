@@ -1,5 +1,4 @@
 'use client';
-import { Leaf } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import {
@@ -45,10 +44,7 @@ const MessageDialog = () => {
           </AlertDialogHeader>
         ))}
         <AlertDialogFooter>
-          <AlertDialogAction onClick={() => toAcknowledgeMessage(messageData)}>
-            確定
-            <Leaf />
-          </AlertDialogAction>
+          <AlertDialogAction onClick={() => toAcknowledgeMessage(messageData)}>好的！</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

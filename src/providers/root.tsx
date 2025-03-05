@@ -4,6 +4,7 @@ import { FC, Suspense } from 'react';
 
 import CallForSubscriptionDialog from '@/app/_components/CallForSubscriptionDialog';
 import GoogleAnalytic from '@/app/_components/GoogleAnalytic';
+import MessageDialog from '@/app/_components/MessageDialog';
 import PromotionToast from '@/app/_components/PromotionToast';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import TodayTask from '@/components/TodayTask';
@@ -47,6 +48,7 @@ const Dialogs = () => (
   <>
     <CallForSubscriptionDialog />
     <UnsubscripbedQuotaDialog />
+    <MessageDialog />
     <UserGuide />
     <TodayTask />
   </>

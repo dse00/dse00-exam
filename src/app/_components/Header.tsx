@@ -7,7 +7,6 @@ import LoginDialog from '@/components/LoginDialog';
 import AvatarAndMenu from './AvatarAndMenu';
 import HeaderIcon from './HeaderIcon';
 import HeaderScoreChartButton from './HeaderScoreChartButton';
-import MessageDialog from './MessageDialog';
 import OnlineUserCount from './online-user-count/OnlineUserCount';
 
 const Header: FC = () => {
@@ -32,7 +31,6 @@ const Header: FC = () => {
           <OnlineUserCount />
           <HeaderScoreChartButton />
           <AvatarAndMenu />
-          <MessageDialog />
         </div>
       </header>
       <LoginDialog />
