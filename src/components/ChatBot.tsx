@@ -108,7 +108,7 @@ function CardsChat({
 
     setIsLoading(true);
 
-    const system = JSON.stringify(messages.slice(-4));
+    const system = JSON.stringify(messages.slice(-4).map(({ content, role }) => ({ content, role })));
     const res = await services.askAi(input, system, token);
 
     setMessages(prev => [...prev, { content: res, role: 'bot' }]);
