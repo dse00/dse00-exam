@@ -200,10 +200,10 @@ export default {
       },
     }),
 
-  askAi: async (content: string, token: string): Promise<string> =>
+  askAi: async (content: string, system: string, token: string): Promise<string> =>
     apiClient.post(
       '/ai',
-      { content },
+      { content, system },
       {
         headers: {
           Authorization: `Bearer ${token}`,

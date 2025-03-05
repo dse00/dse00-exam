@@ -27,6 +27,7 @@ export default function ChatBot() {
 
   // fetch previous conversation and load it to chat
   const { aiConversationData } = useAIConversation();
+
   useEffect(() => {
     if (aiConversationData?.length) {
       setMessages(aiConversationData);
@@ -71,7 +72,7 @@ function CardsChat({
   messages,
   setMessages,
 }: {
-  messages: { content: string; role: string }[];
+  messages: AIConversationType[];
   setMessages: React.Dispatch<React.SetStateAction<{ content: string; role: string }[]>>;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -106,7 +107,9 @@ function CardsChat({
     }
 
     setIsLoading(true);
-    const res = await services.askAi(input, token);
+
+    const system = JSON.stringify(messages.slice(-4));
+    const res = await services.askAi(input, system, token);
 
     setMessages(prev => [...prev, { content: res, role: 'bot' }]);
     setIsLoading(false);
@@ -135,7 +138,7 @@ function CardsChat({
           <div ref={ref} className='space-y-4 max-h-[350px] min-h-40 overflow-scroll'>
             {messages.map((message, index) => (
               <div
-                key={message.content}
+                key={message?._id || message.content}
                 className={cn(
                   'flex w-max max-w-[75%] flex-col gap-2 rounded-lg px-3 py-2 text-sm',
                   message.role === 'user' ? 'ml-auto bg-primary text-primary-foreground' : 'bg-muted'
