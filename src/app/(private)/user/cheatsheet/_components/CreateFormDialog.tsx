@@ -1,0 +1,291 @@
+'use client';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Sparkle } from 'lucide-react';
+import { createContext, useContext, useState } from 'react';
+import { useForm, UseFormReturn } from 'react-hook-form';
+import { z } from 'zod';
+
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { useMyToast, useSubscription, useUser, useUserAnswer } from '@/hooks';
+import useCheatsheet from '@/hooks/use-cheatsheet';
+import { cn } from '@/lib/utils';
+import { useAppStore } from '@/store';
+
+export default () => {
+  return (
+    <CreateFormContextProvider>
+      <CreateFormDialog />
+    </CreateFormContextProvider>
+  );
+};
+
+const CreateFormDialog = () => {
+  const { open, setOpen } = useCreateFormContext();
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button size={'xl'} className='bg-gradient-to-r from-cyan-500 to-blue-500' onClick={() => setOpen(true)}>
+          <Sparkle />
+          制作 AI 筆記
+        </Button>
+      </DialogTrigger>
+      <DialogContent className='sm:max-w-[425px]'>
+        <DialogHeader>
+          <DialogTitle>制作 AI 筆記</DialogTitle>
+          <DialogDescription>選擇你想制作的科目，根據你答錯的題目制作貓作。</DialogDescription>
+        </DialogHeader>
+        <CreateForm />
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+const CreateForm = () => {
+  const { form, onSubmit, selectedSubject, wrongAnswerSubjects } = useCreateFormContext();
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className=' space-y-6'>
+        <FormSubjectField form={form} wrongAnswerSubjects={wrongAnswerSubjects} />
+        <FormTopicFields form={form} selectedSubject={selectedSubject} />
+        <EstimateTime form={form} />
+        <FormNameField form={form} />
+        <Button type='submit'>
+          <Sparkle />
+          立即制作
+        </Button>
+      </form>
+    </Form>
+  );
+};
+
+const FormSubjectField = ({
+  form,
+  wrongAnswerSubjects,
+}: {
+  form: UseFormReturn<z.infer<typeof FormSchema>, any, undefined>;
+  wrongAnswerSubjects: string[];
+}) => {
+  return (
+    <FormField
+      control={form.control}
+      name='subject'
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel>科目</FormLabel>
+          <FormControl>
+            {wrongAnswerSubjects.length <= 0 ? (
+              <FormDescription>你還沒有錯誤答案，快去做題目吧。</FormDescription>
+            ) : (
+              <div className='grid grid-cols-3 gap-3 w-full'>
+                {wrongAnswerSubjects.map(subject => (
+                  <div
+                    key={subject}
+                    onClick={() => field.onChange(subject)}
+                    className={cn('cursor-pointer bg-neutral-50 p-4 items-center flex justify-center rounded shadow', {
+                      'bg-neutral-200': field.value === subject,
+                    })}
+                  >
+                    {subject}
+                  </div>
+                ))}
+              </div>
+            )}
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+};
+const FormTopicFields = ({
+  form,
+  selectedSubject,
+}: {
+  form: UseFormReturn<z.infer<typeof FormSchema>, any, undefined>;
+  selectedSubject: string;
+}) => {
+  const { wrongAnswersGroupBySubject } = useUserAnswer();
+
+  if (!selectedSubject) return null;
+
+  return (
+    <FormField
+      control={form.control}
+      name='topics'
+      render={() => (
+        <FormItem>
+          <div className='mb-4'>
+            <FormLabel>Topic</FormLabel>
+            <FormDescription>選擇你想制作的 AI 筆記的主題。根據你答錯的題目制作貓作。</FormDescription>
+          </div>
+
+          <div className=' grid gap-3'>
+            {Object.entries(
+              Object.groupBy(wrongAnswersGroupBySubject[selectedSubject as string] ?? [], a => a.question.topic)
+            ).map(([topic, answers]) => (
+              <FormField
+                key={topic}
+                control={form.control}
+                name='topics'
+                render={({ field }) => {
+                  return (
+                    <FormItem key={topic} className='flex flex-row items-start space-x-3 space-y-0'>
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value?.includes(topic)}
+                          onCheckedChange={checked => {
+                            return checked
+                              ? field.onChange([...field.value, topic])
+                              : field.onChange(field.value?.filter(value => value !== topic));
+                          }}
+                        />
+                      </FormControl>
+                      <FormLabel className='text-sm font-normal flex justify-between w-full'>
+                        <span>{topic} </span>
+                        <span>{answers?.length}</span>
+                      </FormLabel>
+                    </FormItem>
+                  );
+                }}
+              />
+            ))}
+          </div>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+};
+
+const EstimateTime = ({ form }: { form: UseFormReturn<z.infer<typeof FormSchema>, any, undefined> }) => {
+  if (form.watch('topics').length <= 0) return null;
+
+  return <p className='text-sm text-neutral-500'>預計時間 {form.getValues('topics').length} 分鐘</p>;
+};
+
+const FormNameField = ({ form }: { form: UseFormReturn<z.infer<typeof FormSchema>, any, undefined> }) => {
+  return (
+    <FormField
+      control={form.control}
+      name='name'
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel>筆記名字 (選擇填寫)</FormLabel>
+          <FormControl>
+            <Input {...field} className='input' placeholder='chem microscopic' />
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+};
+
+const useCreateForm = () => {
+  const { wrongAnswersGroupBySubject, userAnswersData = [] } = useUserAnswer();
+  const [open, setOpen] = useState(false);
+  const { setLoginDialogOpen, setCallForSubscriptionDialogOpen } = useAppStore();
+  const { userData } = useUser();
+  const { isActiveSubscription } = useSubscription();
+
+  const { successToast } = useMyToast();
+  const { createCheatssheet } = useCheatsheet();
+
+  const form = useForm<z.infer<typeof FormSchema>>({
+    resolver: zodResolver(FormSchema),
+    defaultValues: {
+      subject: '',
+      topics: [],
+      name: '',
+    },
+  });
+
+  function onSubmit(data: z.infer<typeof FormSchema>) {
+    if (!userData) return setLoginDialogOpen(true);
+    if (!isActiveSubscription) return setCallForSubscriptionDialogOpen(true);
+    const { subject, topics, name } = data;
+
+    const content = topics.map(topic =>
+      userAnswersData
+        .filter(a => a.question.topic === topic)
+        .map(a => ({
+          question: a.question.text,
+          explanation: a.question.explanation,
+          questionNo: a.question.year + 'Q' + a.question.questionNo,
+        }))
+    );
+
+    const dto = {
+      prompt: JSON.stringify(content),
+      subject,
+      name,
+    };
+
+    createCheatssheet(dto);
+
+    successToast('AI 筆記制作中');
+
+    form.reset();
+    setOpen(false);
+  }
+
+  const wrongAnswerSubjects = Object.keys(wrongAnswersGroupBySubject);
+
+  const selectedSubject = form.watch('subject');
+
+  return {
+    form,
+    onSubmit,
+    wrongAnswerSubjects,
+    selectedSubject,
+    wrongAnswersGroupBySubject,
+    FormSchema,
+    open,
+    setOpen,
+  };
+};
+
+const FormSchema = z.object({
+  subject: z.string(),
+  topics: z.array(z.string()),
+  name: z.string(),
+});
+
+const createFormContext = createContext<{
+  form: UseFormReturn<z.infer<typeof FormSchema>, any, undefined>;
+  onSubmit: (data: z.infer<typeof FormSchema>) => void;
+  wrongAnswerSubjects: string[];
+  selectedSubject: string;
+  wrongAnswersGroupBySubject: Record<string, any>;
+  FormSchema: z.ZodObject<any, any, any>;
+  open: boolean;
+  setOpen: (a: boolean) => void;
+} | null>(null);
+
+const CreateFormContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const value = useCreateForm();
+
+  if (!value) throw new Error('CreateFormContext must be used within a Provider');
+
+  return <createFormContext.Provider value={{ ...value }}>{children}</createFormContext.Provider>;
+};
+
+const useCreateFormContext = () => {
+  const context = useContext(createFormContext);
+  if (!context) throw new Error('useCreateFormContext must be used within CreateFormContextProvider');
+
+  return context;
+};

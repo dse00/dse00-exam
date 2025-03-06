@@ -143,21 +143,15 @@ export const AnswerDiscussionContext = createContext<{
   setSelectedAnswer: (selectedAnswer: string) => void;
   setIsSkip: (isSkip: boolean) => void;
   redo?: boolean;
-}>({
-  state: {
-    showAns: true,
-    showDiscussion: false,
-  },
-  toggleAnswer: () => {},
-  toggleDiscussion: () => {},
-  question: {} as QuestionType,
-  index: 0,
-  showAnswer: false,
-  setSelectedAnswer: () => {},
-  setIsSkip: () => {},
-});
+} | null>(null);
 
-export const useAnswerDiscussionContext = () => useContext(AnswerDiscussionContext);
+export const useAnswerDiscussionContext = () => {
+  const context = useContext(AnswerDiscussionContext);
+
+  if (!context) throw new Error('useAnswerDiscussionContext must be used within AnswerDiscussionProvider');
+
+  return context;
+};
 
 export const useTimerControl = () => {
   const [textIndex, setTextIndex] = useState(0);

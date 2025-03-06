@@ -16,6 +16,7 @@ export const QUERY_KEYS = {
   AI_CONVERSATION: 'AI_CONVERSATION',
   ONLINE_USER_COUNT: 'ONLINE_USER_COUNT',
   PLAN: 'PLAN',
+  CHEATSHEET: 'CHEATSHEET',
 };
 
 export const CMS_QUERY_KEYS = {
@@ -55,3 +56,9 @@ export const COOKIES_KEY = {
   TOKEN: 'token',
   LANGUAGE: 'language',
 };
+
+export enum StatusEnum {
+  PENDING = 'pending',
+  SUCCESS = 'success',
+  FAILED = 'failed',
+}

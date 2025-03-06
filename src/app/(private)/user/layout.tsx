@@ -1,5 +1,5 @@
 'use client';
-import { MessageSquareMore } from 'lucide-react';
+import { MessageSquareMore, SquareSigma } from 'lucide-react';
 import moment from 'moment';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -74,6 +74,11 @@ export default ({ children }: LayoutProps) => {
               smallIcon: <MessageSquareMore />,
               title: '我的討論',
               href: '/user/discussion',
+            },
+            {
+              smallIcon: <SquareSigma />,
+              title: '練習本',
+              href: '/user/notebook',
             },
           ].map((item, index) => (
             <Link

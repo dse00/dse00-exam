@@ -1,5 +1,6 @@
 import apiClient from '@/services/ExamApiClient';
 import { AIConversationType } from '@/types/ai-conversation';
+import { CheatSheetType, CreateCheatSheetType } from '@/types/cheatsheet.type';
 import { CommentType, CreateCommentType } from '@/types/comment';
 import { CreateExerciseDto, ExerciseListItemType, ExerciseType, UpdateExerciseDto } from '@/types/exercise';
 import { MessageType } from '@/types/message';
@@ -200,6 +201,7 @@ export default {
       },
     }),
 
+  // ai
   askAi: async (content: string, system: string, token: string): Promise<string> =>
     apiClient.post(
       '/ai',
@@ -213,6 +215,30 @@ export default {
 
   getUserAIConversations: async (token: string): Promise<AIConversationType[]> =>
     apiClient.get('/ai/user', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  // cheatsheet
+  getCheatsheets: async (token: string): Promise<CheatSheetType[]> =>
+    apiClient.get('/cheatsheets/user', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  getCheatSheet: async (id: string): Promise<CheatSheetType> => apiClient.get('/cheatsheets/' + id),
+
+  createCheatsheet: async (token: string, dto: CreateCheatSheetType): Promise<CheatSheetType> =>
+    apiClient.post('/cheatsheets', dto, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }),
+
+  deleteCheatSheet: async (token: string, id: string) =>
+    apiClient.delete('/cheatsheets/' + id, {
       headers: {
         Authorization: `Bearer ${token}`,
       },

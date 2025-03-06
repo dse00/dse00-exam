@@ -7,6 +7,7 @@ import {
   NotebookPen,
   Pyramid,
   Scale,
+  Sparkle,
   TreePine,
 } from 'lucide-react';
 import { cookies } from 'next/headers';
@@ -132,19 +133,34 @@ const HomePage = async () => {
             </div>
           ) : (
             <div className='flex flex-col gap-6 items-start'>
-              <h1 className='sm:text-5xl text-4xl font-bold leading-[4.2rem]'>操卷新方法</h1>
-              <p className='opacity-95 leading-9 sm:pr-20'>
-                透過不同科目的練習，提升自己的學習能力，並且在操練過程中，即時提供回饋，讓你更了解自己的學習狀況。
+              <h1 className='sm:text-5xl text-4xl font-bold leading-[4.2rem]'>
+                <span className='font-mono'>AI</span> 操卷新方法
+              </h1>
+              <p className='opacity-95 leading-9 sm:pr-20 text-lg tracking-wider'>
+                透過
+                <UnderLineText text='人工智能' />及
+                <UnderLineText text='大量的試題庫' />
+                為同學提供不同難度的題目，並分析你的弱項， <UnderLineText text='從錯誤中學習' />
+                ，大大提升學習效率。
               </p>
-              <Button variant={'secondary'} asChild size={'xl'} className=''>
-                <Link href='/maths'>
-                  <BicepsFlexed />
-                  <span>開始操練</span>
-                  <span className='-scale-x-100'>
+              <div className='flex gap-8'>
+                <Button variant={'secondary'} asChild size={'xl'} className=''>
+                  <Link href='/maths'>
                     <BicepsFlexed />
-                  </span>
-                </Link>
-              </Button>
+                    <span>開始操練</span>
+                    <span className='-scale-x-100'>
+                      <BicepsFlexed />
+                    </span>
+                  </Link>
+                </Button>
+                <Button size={'xl'} className='bg-gradient-to-r from-cyan-500 to-blue-500'>
+                  <Link href='/cheatsheet/home' className='flex items-center gap-2'>
+                    <Sparkle />
+                    制作 AI 筆記
+                    <Sparkle />
+                  </Link>
+                </Button>
+              </div>
             </div>
           )}
         </div>
@@ -193,3 +209,7 @@ const HomePage = async () => {
   );
 };
 export default HomePage;
+
+const UnderLineText = ({ text }: { text: string }) => {
+  return <span className='underline decoration-[10px] decoration-sky-500/70 underline-offset-[-3px]'>{text}</span>;
+};

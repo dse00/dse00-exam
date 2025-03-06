@@ -1,17 +1,12 @@
 'use client';
 
 import { useUserAnswer } from '@/hooks';
-import { getExlicitAnswer } from '@/lib/utils';
 import { QuestionType } from '@/types/question';
 
 import { RecordTable } from './_component/RecordTable';
 
 const UserNotebookPage = () => {
-  const { userAnswersData } = useUserAnswer();
-
-  if (!userAnswersData) return null;
-
-  const exlicitAnswer = getExlicitAnswer(userAnswersData);
+  const { exlicitAnswer } = useUserAnswer();
 
   return (
     <div className='grid gap-10'>

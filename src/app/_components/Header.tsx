@@ -1,4 +1,5 @@
 'use client';
+import { NotebookPen } from 'lucide-react';
 import Link from 'next/link';
 import { FC } from 'react';
 
@@ -30,6 +31,9 @@ const Header: FC = () => {
           </div>
           <OnlineUserCount />
           <HeaderScoreChartButton />
+          <Link href='/user/cheatsheet'>
+            <NotebookPen stroke='#fff' />
+          </Link>
           <AvatarAndMenu />
         </div>
       </header>

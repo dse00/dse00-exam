@@ -9,8 +9,8 @@ import {
   Leaf,
   LibraryBig,
   LogOut,
+  NotebookPen,
   Settings,
-  SquareSigma,
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -41,9 +41,9 @@ export const menuItems = [
     icon: '/images/discussion.png',
   },
   {
-    smallIcon: <SquareSigma />,
-    title: '練習本',
-    href: '/user/notebook',
+    smallIcon: <NotebookPen />,
+    title: 'AI 筆記',
+    href: '/user/cheatsheet',
     icon: '/images/notebook.png',
   },
 ];

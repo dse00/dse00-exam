@@ -175,3 +175,11 @@ body {
   -moz-user-select: none;
   -ms-user-select: none;
 }
+
+.page-break-before {
+  page-break-before: always;
+}
+
+.break-inside-avoid {
+  break-inside: avoid;
+}

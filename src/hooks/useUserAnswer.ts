@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { QUERY_KEYS } from '@/constants';
+import { getExlicitAnswer } from '@/lib/utils';
 import services from '@/services';
 import { CreateUserAnswerType } from '@/types/userAnswer';
 
@@ -14,14 +15,12 @@ export const useUserAnswer = () => {
 
   const { token } = useUser();
 
-  const { data: userAnswersData } = useQuery({
+  const { data: userAnswersData = [] } = useQuery({
     queryKey: [QUERY_KEYS.USER_ANSWERS],
     queryFn: () => {
       return services.getUserAnswers(token as string);
     },
     enabled: !!token,
-    refetchOnWindowFocus: false,
-    staleTime: 1000 * 60 * 5, // 5 mins
   });
 
   const { mutate: createUserAnswer } = useMutation({
@@ -51,5 +50,20 @@ export const useUserAnswer = () => {
     return acc;
   }, 0);
 
-  return { userAnswersData, createUserAnswer, deleteUserAnswer, invalidateUserAnswersQuery, userScore };
+  const exlicitAnswer = getExlicitAnswer(userAnswersData ?? []);
+
+  const wrongAnswers = userAnswersData.filter(a => !a.correct);
+
+  const wrongAnswersGroupBySubject = Object.groupBy(userAnswersData ?? [], a => a.question.subject);
+
+  return {
+    userAnswersData,
+    createUserAnswer,
+    deleteUserAnswer,
+    invalidateUserAnswersQuery,
+    userScore,
+    exlicitAnswer,
+    wrongAnswersGroupBySubject,
+    wrongAnswers,
+  };
 };
