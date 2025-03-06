@@ -25,6 +25,9 @@ const Header: FC = () => {
             >
               2024 Cut-off
             </Link>
+            <Link className={'text-white text-[15px] sm:block hidden'} href={'/cheatsheet/home'}>
+              制作 AI 筆記
+            </Link>
             <Link className={'text-white text-[15px] grow'} href={'/guide'}>
               使用教學
             </Link>
