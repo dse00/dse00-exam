@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { QUERY_KEYS } from '@/constants';
+import { QUERY_KEYS, StatusEnum } from '@/constants';
 import services from '@/services';
 import { CreateCheatSheetType } from '@/types/cheatsheet.type';
 
@@ -44,7 +44,17 @@ export default () => {
     },
   });
 
-  return { cheatSheetData, createCheatssheet, invalidateCheatsheetQuery, deleteCheatSheet, isLoading, isFetching };
+  const isMaking = cheatSheetData?.some(a => a.status === StatusEnum.PENDING);
+
+  return {
+    isMaking,
+    cheatSheetData,
+    createCheatssheet,
+    invalidateCheatsheetQuery,
+    deleteCheatSheet,
+    isLoading,
+    isFetching,
+  };
 };
 
 export const DEMO_CHEATSHEET = [

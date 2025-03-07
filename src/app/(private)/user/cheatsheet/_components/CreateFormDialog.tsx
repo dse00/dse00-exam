@@ -32,13 +32,18 @@ export default () => {
 
 const CreateFormDialog = () => {
   const { open, setOpen } = useCreateFormContext();
+  const { isMaking } = useCheatsheet();
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button size={'xl'} className='bg-gradient-to-r from-cyan-500 to-blue-500' onClick={() => setOpen(true)}>
-          <Sparkle />
-          製作 AI 筆記
+          <Sparkle
+            className={cn({
+              'animate-pulse': isMaking,
+            })}
+          />
+          {isMaking ? '製作中' : '製作 AI 筆記'}
         </Button>
       </DialogTrigger>
       <DialogContent className='sm:max-w-[425px]'>
@@ -54,6 +59,7 @@ const CreateFormDialog = () => {
 
 const CreateForm = () => {
   const { form, onSubmit, selectedSubject, wrongAnswerSubjects } = useCreateFormContext();
+  const { cheatSheetData, isMaking } = useCheatsheet();
 
   return (
     <Form {...form}>
@@ -62,9 +68,13 @@ const CreateForm = () => {
         <FormTopicFields form={form} selectedSubject={selectedSubject} />
         <EstimateTime form={form} />
         <FormNameField form={form} />
-        <Button type='submit'>
+        <Button
+          type='submit'
+          disabled={form.formState.isSubmitting || form.getValues('topics').length <= 0 || isMaking}
+          className='bg-gradient-to-r from-cyan-500 to-blue-500'
+        >
           <Sparkle />
-          立即製作
+          {isMaking ? '製作中' : '立即製作'}
         </Button>
       </form>
     </Form>
