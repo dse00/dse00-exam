@@ -1,6 +1,7 @@
 'use client';
 
 import { Skeleton } from '@/components/ui/skeleton';
+import UnderLineText from '@/components/UnderLineText';
 import { StatusEnum } from '@/constants';
 import useCheatsheet, { DEMO_CHEATSHEET } from '@/hooks/use-cheatsheet';
 
@@ -9,14 +10,21 @@ import CreateFormDialog from './_components/CreateFormDialog';
 
 export default () => {
   return (
-    <div className='space-y-20'>
+    <div className='space-y-20 pt-20'>
       <div className='flex flex-col items-center gap-y-16'>
         <h1 className='bg-gradient-to-tr from-neutral-900 via-neutral-600 to-neutral-900 bg-clip-text text-transparent text-5xl font-black'>
-          AI 筆記
+          <span className='font-mono'>AI</span> 筆記
         </h1>
         <div className='text-center text-lg leading-10'>
-          <p>從錯誤中學習</p>
-          <p>按照你錯誤的答案，為你定制AI 筆記。幫你更有效地温習。</p>
+          <p>
+            從<UnderLineText text='錯誤' />
+            中學習
+          </p>
+          <p>
+            按照你錯誤的答案，為你
+            <UnderLineText text='定制' />
+            AI 筆記。幫你更高效地學習。
+          </p>
         </div>
         <CreateFormDialog />
       </div>

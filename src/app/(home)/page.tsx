@@ -17,6 +17,7 @@ import Link from 'next/link';
 import ChatBot from '@/components/ChatBot';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import UnderLineText from '@/components/UnderLineText';
 import { COOKIES_KEY } from '@/constants';
 import { cn, sortFunc } from '@/lib/utils';
 import services from '@/services';
@@ -209,7 +210,3 @@ const HomePage = async () => {
   );
 };
 export default HomePage;
-
-const UnderLineText = ({ text }: { text: string }) => {
-  return <span className='underline decoration-[10px] decoration-sky-500/70 underline-offset-[-3px]'>{text}</span>;
-};
