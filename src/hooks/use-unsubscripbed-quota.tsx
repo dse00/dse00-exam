@@ -40,7 +40,7 @@ const UnsubscripbedQuotaDialog = () => {
               `伺服器成本上升，${quotaName} 每日限額剩餘 ${quota - (quotaData?.count || 0)}，訂閱會員無限制使用`}
           </DialogDescription>
         </DialogHeader>
-        <DialogFooter>
+        <DialogFooter className='flex sm:gap-1 gap-4'>
           <Button
             onClick={handleOnclick}
             variant={'secondary'}

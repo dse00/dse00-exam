@@ -49,7 +49,7 @@ const CreateFormDialog = () => {
       <DialogContent className='sm:max-w-[425px]'>
         <DialogHeader>
           <DialogTitle>製作 AI 筆記</DialogTitle>
-          <DialogDescription>選擇你想製作的科目，根據你答錯的題目製作貓作。</DialogDescription>
+          <DialogDescription>選擇你想製作的科目，根據你答錯的題目筆記。</DialogDescription>
         </DialogHeader>
         <CreateForm />
       </DialogContent>
@@ -139,7 +139,7 @@ const FormTopicFields = ({
         <FormItem>
           <div className='mb-4'>
             <FormLabel>Topic</FormLabel>
-            <FormDescription>選擇你想製作的 AI 筆記的主題。根據你答錯的題目製作貓作。</FormDescription>
+            <FormDescription>選擇主題，右邊是答錯題數。</FormDescription>
           </div>
 
           <div className=' grid gap-3'>
