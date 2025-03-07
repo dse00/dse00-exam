@@ -30,7 +30,7 @@ export default () => {
     },
     onSuccess: () => {
       invalidateCheatsheetQuery();
-      successToast('AI 制作中。。。');
+      successToast('AI 製作中。。。');
     },
   });
 

@@ -38,13 +38,13 @@ const CreateFormDialog = () => {
       <DialogTrigger asChild>
         <Button size={'xl'} className='bg-gradient-to-r from-cyan-500 to-blue-500' onClick={() => setOpen(true)}>
           <Sparkle />
-          制作 AI 筆記
+          製作 AI 筆記
         </Button>
       </DialogTrigger>
       <DialogContent className='sm:max-w-[425px]'>
         <DialogHeader>
-          <DialogTitle>制作 AI 筆記</DialogTitle>
-          <DialogDescription>選擇你想制作的科目，根據你答錯的題目制作貓作。</DialogDescription>
+          <DialogTitle>製作 AI 筆記</DialogTitle>
+          <DialogDescription>選擇你想製作的科目，根據你答錯的題目製作貓作。</DialogDescription>
         </DialogHeader>
         <CreateForm />
       </DialogContent>
@@ -64,7 +64,7 @@ const CreateForm = () => {
         <FormNameField form={form} />
         <Button type='submit'>
           <Sparkle />
-          立即制作
+          立即製作
         </Button>
       </form>
     </Form>
@@ -129,7 +129,7 @@ const FormTopicFields = ({
         <FormItem>
           <div className='mb-4'>
             <FormLabel>Topic</FormLabel>
-            <FormDescription>選擇你想制作的 AI 筆記的主題。根據你答錯的題目制作貓作。</FormDescription>
+            <FormDescription>選擇你想製作的 AI 筆記的主題。根據你答錯的題目製作貓作。</FormDescription>
           </div>
 
           <div className=' grid gap-3'>
@@ -236,7 +236,7 @@ const useCreateForm = () => {
 
     createCheatssheet(dto);
 
-    successToast('AI 筆記制作中');
+    successToast('AI 筆記製作中');
 
     form.reset();
     setOpen(false);

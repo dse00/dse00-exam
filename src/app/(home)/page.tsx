@@ -144,7 +144,7 @@ const HomePage = async () => {
                 為同學提供不同難度的題目，並分析你的弱項， <UnderLineText text='從錯誤中學習' />
                 ，大大提升學習效率。
               </p>
-              <div className='flex gap-8'>
+              <div className='flex gap-8 flex-col sm:flex-row items-center w-full'>
                 <Button variant={'secondary'} asChild size={'xl'} className=''>
                   <Link href='/maths'>
                     <BicepsFlexed />
@@ -157,7 +157,7 @@ const HomePage = async () => {
                 <Button size={'xl'} className='bg-gradient-to-r from-cyan-500 to-blue-500'>
                   <Link href='/cheatsheet/home' className='flex items-center gap-2'>
                     <Sparkle />
-                    制作 AI 筆記
+                    製作 <span className='font-mono'>AI</span> 筆記
                     <Sparkle />
                   </Link>
                 </Button>
