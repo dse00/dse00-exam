@@ -17,11 +17,13 @@ import {
 } from '@/components/ui/dialog';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { FREE_USER_QUOTA } from '@/constants';
 import { useMyToast, useSubscription, useUser, useUserAnswer } from '@/hooks';
 import useCheatsheet from '@/hooks/use-cheatsheet';
 import { useUnsubscripbedQuota } from '@/hooks/use-unsubscripbed-quota';
-import { cn } from '@/lib/utils';
+import { cn, getExlicitAnswer } from '@/lib/utils';
 import { useAppStore } from '@/store';
+import { CreateCheatSheetType } from '@/types/cheatsheet.type';
 
 export default () => {
   return (
@@ -132,6 +134,7 @@ const FormTopicFields = ({
   selectedSubject: string;
 }) => {
   const { wrongAnswersGroupBySubject } = useUserAnswer();
+  const { isActiveSubscription } = useSubscription();
 
   if (!selectedSubject) return null;
 
@@ -156,22 +159,29 @@ const FormTopicFields = ({
                 name='topics'
                 render={({ field }) => {
                   return (
-                    <FormItem key={topic} className='flex flex-row items-start space-x-3 space-y-0'>
-                      <FormControl>
-                        <Checkbox
-                          checked={field.value?.includes(topic)}
-                          onCheckedChange={checked => {
-                            return checked
-                              ? field.onChange([...field.value, topic])
-                              : field.onChange(field.value?.filter(value => value !== topic));
-                          }}
-                        />
-                      </FormControl>
-                      <FormLabel className='text-sm font-normal flex justify-between w-full'>
-                        <span>{topic} </span>
-                        <span>{answers?.length}</span>
-                      </FormLabel>
-                    </FormItem>
+                    <div>
+                      <FormItem key={topic} className='flex flex-row items-start space-x-3 space-y-0'>
+                        <FormControl>
+                          <Checkbox
+                            checked={field.value?.includes(topic)}
+                            onCheckedChange={checked => {
+                              return checked
+                                ? field.onChange([...field.value, topic])
+                                : field.onChange(field.value?.filter(value => value !== topic));
+                            }}
+                          />
+                        </FormControl>
+                        <FormLabel className='text-sm font-normal flex justify-between w-full'>
+                          <span>{topic} </span>
+                          <span>{answers?.length}</span>
+                        </FormLabel>
+                      </FormItem>
+                      {!isActiveSubscription &&
+                        (answers?.length || 0) > FREE_USER_QUOTA.MAXIMUM_AI_NOTE_QUESTIONS &&
+                        field.value?.includes(topic) && (
+                          <p className='text-xs text-neutral-500 ml-7'>非訂閱會員生成最近10題的筆記</p>
+                        )}
+                    </div>
                   );
                 }}
               />
@@ -211,7 +221,7 @@ const FormNameField = ({ form }: { form: UseFormReturn<z.infer<typeof FormSchema
 const useCreateForm = () => {
   const { wrongAnswersGroupBySubject, userAnswersData = [] } = useUserAnswer();
   const [open, setOpen] = useState(false);
-  const { setLoginDialogOpen, setCallForSubscriptionDialogOpen } = useAppStore();
+  const { setLoginDialogOpen } = useAppStore();
   const { userData } = useUser();
   const { isActiveSubscription } = useSubscription();
   const { setUnsubscribeDialog } = useUnsubscripbedQuota();
@@ -228,18 +238,26 @@ const useCreateForm = () => {
     },
   });
 
-  const toCreateCheatssheet = (data: z.infer<typeof FormSchema>) => {
+  const toCreateCheatssheet = (dto: CreateCheatSheetType) => {
+    createCheatssheet(dto);
+    successToast('AI 筆記製作中');
+    form.reset();
+    setOpen(false);
+  };
+
+  function onSubmit(data: z.infer<typeof FormSchema>) {
+    // format DTO
     const { subject, topics, name } = data;
 
-    const content = topics.map(topic =>
-      userAnswersData
-        .filter(a => a.question.topic === topic)
-        .map(a => ({
-          question: a.question.text,
-          explanation: a.question.explanation,
-          questionNo: a.question.year + 'Q' + a.question.questionNo,
-        }))
-    );
+    const totalQuestion = topics
+      .map(topic => getExlicitAnswer(userAnswersData).filter(a => a.question.topic === topic))
+      .flat();
+
+    const content = totalQuestion.map(a => ({
+      question: a.question.text,
+      explanation: a.question.explanation,
+      questionNo: a.question.year + 'Q' + a.question.questionNo,
+    }));
 
     const dto = {
       prompt: JSON.stringify(content),
@@ -247,26 +265,18 @@ const useCreateForm = () => {
       name,
     };
 
-    createCheatssheet(dto);
-
-    successToast('AI 筆記製作中');
-
-    form.reset();
-    setOpen(false);
-  };
-
-  function onSubmit(data: z.infer<typeof FormSchema>) {
     if (!userData) return setLoginDialogOpen(true);
     if (!isActiveSubscription)
       return setUnsubscribeDialog({
         quotaType: 'cheatsheet',
-        workerFunction: () => toCreateCheatssheet(data),
+        workerFunction: () => toCreateCheatssheet({ ...dto, free: true }),
         quotaName: 'AI 筆記',
-        quota: 1,
-        otherLimitMessage: data.topics.length > 1 ? '未訂閱會員只能選擇一個 Topic' : undefined,
+        quota: FREE_USER_QUOTA.DAILY_AI_NOTE_QUOTA,
+        otherLimitMessage:
+          data.topics.length > FREE_USER_QUOTA.MAXIMUM_AI_NOTE_TOPICS ? '未訂閱會員只能選擇一個 Topic' : undefined,
       });
 
-    toCreateCheatssheet(data);
+    toCreateCheatssheet(dto);
   }
 
   const wrongAnswerSubjects = Object.keys(wrongAnswersGroupBySubject);

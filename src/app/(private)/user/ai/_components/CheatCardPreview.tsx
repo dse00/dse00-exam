@@ -79,7 +79,7 @@ const CheatCardPreviewFrame = ({
           </MenubarMenu>
         </Menubar>
       </div>
-      <div className='relative h-[150px] overflow-hidden bg-neutral-200'>
+      <div className='relative h-[150px] overflow-hidden bg-neutral-100'>
         <div className='scale-[0.4] bg-white shadow rounded-lg overflow-hidden absolute left-0 w-[800px] origin-top-left'>
           {component}
         </div>
