@@ -19,7 +19,7 @@ import { useQuota } from '@/hooks/useQuota';
 
 const UnsubscripbedQuotaDialog = () => {
   const { quotaType, workerFunction, quota, quotaName, otherLimitMessage, clearState } = useUnsubscripbedQuota();
-  const { quotaData, putQuota } = useQuota(quotaType);
+  const { quotaData, putQuota, isLoading } = useQuota(quotaType);
   const { isActiveSubscription } = useSubscription();
 
   const handleOnclick = () => {
@@ -46,7 +46,8 @@ const UnsubscripbedQuotaDialog = () => {
             variant={'secondary'}
             disabled={
               ((quotaData?.count as number) >= quota && !isActiveSubscription) || // not subscriber and exceed quota 2
-              !!otherLimitMessage // not subscriber and selected questions more than 10
+              !!otherLimitMessage || // not subscriber and selected questions more than 10
+              isLoading
             }
           >
             繼續

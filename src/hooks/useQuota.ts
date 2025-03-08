@@ -9,7 +9,11 @@ export const useQuota = (topic: string) => {
 
   const token = Cookies.get('token');
 
-  const { data: quotaData, isError } = useQuery({
+  const {
+    data: quotaData,
+    isError,
+    isLoading,
+  } = useQuery({
     queryKey: [QUERY_KEYS.QUOTA, topic],
     queryFn: () => {
       return services.getQuotaData(token as string, topic);
@@ -33,5 +37,5 @@ export const useQuota = (topic: string) => {
     queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.QUOTA] });
   };
 
-  return { quotaData, isError, putQuota };
+  return { quotaData, isError, putQuota, isLoading };
 };
