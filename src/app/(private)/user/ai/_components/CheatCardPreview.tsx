@@ -68,7 +68,7 @@ const CheatCardPreviewFrame = ({
       <div className='flex items-center gap-4 text-sm pl-2'>
         <File size={16} stroke='red' />
         <h2 className='grow'>{cheatsheet.name}</h2>
-        <Menubar className='bg-transparent border-none shadow-none'>
+        <Menubar className='bg-transparent border-none shadow-none py-0 h-3'>
           <MenubarMenu>
             <MenubarTrigger className='p-0 bg-transparent'>
               <EllipsisVertical size={16} className='cursor-pointer' />
