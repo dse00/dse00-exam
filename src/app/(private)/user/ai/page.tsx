@@ -1,5 +1,7 @@
 'use client';
 
+import { Sparkle } from 'lucide-react';
+
 import { Skeleton } from '@/components/ui/skeleton';
 import UnderLineText from '@/components/UnderLineText';
 import { StatusEnum } from '@/constants';
@@ -13,6 +15,7 @@ export default () => {
     <div className='space-y-20 pt-20'>
       <div className='flex flex-col items-center gap-y-16'>
         <h1 className='bg-gradient-to-tr from-neutral-900 via-neutral-600 to-neutral-900 bg-clip-text text-transparent text-5xl font-black'>
+          <Sparkle fill='black' />
           <span className='font-mono'>AI</span> 筆記
         </h1>
         <div className='text-center text-lg leading-10'>

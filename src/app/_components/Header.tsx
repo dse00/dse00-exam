@@ -1,5 +1,5 @@
 'use client';
-import { NotebookPen } from 'lucide-react';
+import { Sparkle } from 'lucide-react';
 import Link from 'next/link';
 import { FC } from 'react';
 
@@ -35,7 +35,7 @@ const Header: FC = () => {
           <OnlineUserCount />
           <HeaderScoreChartButton />
           <Link href='/user/ai'>
-            <NotebookPen stroke='#fff' />
+            <Sparkle stroke='#fff' />
           </Link>
           <AvatarAndMenu />
         </div>
