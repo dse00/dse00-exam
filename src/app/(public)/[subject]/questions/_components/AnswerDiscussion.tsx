@@ -102,13 +102,18 @@ const AnswerButtons = () => {
 };
 
 const AIExplanation = () => {
-  const { state } = useAnswerDiscussionContext();
+  const { state, question } = useAnswerDiscussionContext();
   const { content } = useTimerControl();
 
   return (
     <CustomAccordion show={state.showAns}>
       <div className='space-y-4 p-4 border border-dashed rounded sm:max-w-[700px] '>
-        <Badge variant={'secondary'}>DSE00 盡力確保答案正確性， AI生成答案仍有錯誤可能。</Badge>
+        <div className='flex justify-between items-start sm:items-center flex-col sm:flex-row gap-2'>
+          <Badge variant={'secondary'}>DSE00 盡力確保答案正確性， AI生成答案仍有錯誤可能。</Badge>
+          <Badge>
+            {question.year} Q{question.questionNo}
+          </Badge>
+        </div>
         <div className='text-sm text-neutral-600'>{content}</div>
       </div>
     </CustomAccordion>
