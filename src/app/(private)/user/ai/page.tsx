@@ -55,6 +55,7 @@ const CheatCardContent = () => {
           content: JSON.stringify(DEMO_CHEATSHEET),
           name: 'DEMO cheatsheet',
           status: StatusEnum.SUCCESS,
+          free: false,
           subject: 'chem',
           createdAt: '2025-03-01T00:00:00.000Z',
           updatedAt: '2025-03-01T00:00:00.000Z',
