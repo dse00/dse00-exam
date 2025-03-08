@@ -1,9 +1,12 @@
 'use server';
 
+import { Sparkle } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ReactNode } from 'react';
 
 import { ProblemListSidebar } from '@/app/_components/ProblemListSidebar';
+import { Button } from '@/components/ui/button';
 import { QuestionType } from '@/types/question';
 
 import CreateExerciseButton from '../../exercise/_components/CreateExerciseButton';
@@ -36,6 +39,12 @@ export default async ({ questions, totalPage, currentPage = 1, header, showAnswe
         <div className='flex gap-4'>
           <ExportExamPdfButton questions={questions} />
           <CreateExerciseButton questions={questions} />
+          <Link href={'/ai'}>
+            <Button className='bg-gradient-to-r from-cyan-500 to-blue-500 gap-0 group'>
+              <Sparkle />
+              <span className='w-0 overflow-hidden group-hover:w-28 transition-all'>製作 AI 筆記</span>
+            </Button>
+          </Link>
           {actionButton}
         </div>
       </div>

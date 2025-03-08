@@ -1,4 +1,4 @@
-import CheatCard, { CheatType } from '@/app/(private)/user/cheatsheet/_components/CheatCard';
+import CheatCard, { CheatType } from '@/app/(private)/user/ai/_components/CheatCard';
 import services from '@/services';
 import { UrlParams } from '@/types';
 

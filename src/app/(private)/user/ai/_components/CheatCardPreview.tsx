@@ -15,7 +15,7 @@ type Props = { cheatsheet: CheatSheetType; demo?: boolean };
 
 export default ({ cheatsheet, demo = false }: Props) => {
   const openCheatSheet = () => {
-    const url = demo ? '/cheatsheet' : '/cheatsheet/' + cheatsheet._id;
+    const url = demo ? '/ai-note/demo' : '/ai-note/' + cheatsheet._id;
     window.open(
       url,
       'exam-pdf', // Window name (optional, can be any string)

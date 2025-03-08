@@ -8,7 +8,7 @@ import { useMyToast } from './useMyToast';
 import { useUser } from './useUser';
 
 export default () => {
-  const { token, userData } = useUser();
+  const { token } = useUser();
   const queryClient = useQueryClient();
   const { successToast } = useMyToast();
 

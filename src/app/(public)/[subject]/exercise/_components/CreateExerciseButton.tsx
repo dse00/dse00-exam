@@ -30,9 +30,9 @@ export default ({ questions }: { questions: QuestionType[] }) => {
   };
 
   return (
-    <Button onClick={toSaveRecord} variant={'secondary'}>
+    <Button onClick={toSaveRecord} variant={'secondary'} className='group gap-0'>
       <SquareSigma />
-      生成練習本
+      <span className='w-0 overflow-hidden group-hover:w-20 transition-all'> 生成練習本</span>
     </Button>
   );
 };

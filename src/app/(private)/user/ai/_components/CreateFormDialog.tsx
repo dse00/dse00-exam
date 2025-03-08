@@ -19,6 +19,7 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from '@/components/ui/input';
 import { useMyToast, useSubscription, useUser, useUserAnswer } from '@/hooks';
 import useCheatsheet from '@/hooks/use-cheatsheet';
+import { useUnsubscripbedQuota } from '@/hooks/use-unsubscripbed-quota';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/store';
 
@@ -59,7 +60,7 @@ const CreateFormDialog = () => {
 
 const CreateForm = () => {
   const { form, onSubmit, selectedSubject, wrongAnswerSubjects } = useCreateFormContext();
-  const { cheatSheetData, isMaking } = useCheatsheet();
+  const { isMaking } = useCheatsheet();
 
   return (
     <Form {...form}>
@@ -103,7 +104,10 @@ const FormSubjectField = ({
                 {wrongAnswerSubjects.map(subject => (
                   <div
                     key={subject}
-                    onClick={() => field.onChange(subject)}
+                    onClick={() => {
+                      field.onChange(subject);
+                      form.setValue('name', subject);
+                    }}
                     className={cn('cursor-pointer bg-neutral-50 p-4 items-center flex justify-center rounded shadow', {
                       'bg-neutral-200': field.value === subject,
                     })}
@@ -195,7 +199,7 @@ const FormNameField = ({ form }: { form: UseFormReturn<z.infer<typeof FormSchema
         <FormItem>
           <FormLabel>筆記名字 (選擇填寫)</FormLabel>
           <FormControl>
-            <Input {...field} className='input' placeholder='chem microscopic' />
+            <Input {...field} className='input' placeholder='筆記名字' />
           </FormControl>
           <FormMessage />
         </FormItem>
@@ -210,6 +214,7 @@ const useCreateForm = () => {
   const { setLoginDialogOpen, setCallForSubscriptionDialogOpen } = useAppStore();
   const { userData } = useUser();
   const { isActiveSubscription } = useSubscription();
+  const { setUnsubscribeDialog } = useUnsubscripbedQuota();
 
   const { successToast } = useMyToast();
   const { createCheatssheet } = useCheatsheet();
@@ -223,9 +228,7 @@ const useCreateForm = () => {
     },
   });
 
-  function onSubmit(data: z.infer<typeof FormSchema>) {
-    if (!userData) return setLoginDialogOpen(true);
-    if (!isActiveSubscription) return setCallForSubscriptionDialogOpen(true);
+  const toCreateCheatssheet = (data: z.infer<typeof FormSchema>) => {
     const { subject, topics, name } = data;
 
     const content = topics.map(topic =>
@@ -250,6 +253,20 @@ const useCreateForm = () => {
 
     form.reset();
     setOpen(false);
+  };
+
+  function onSubmit(data: z.infer<typeof FormSchema>) {
+    if (!userData) return setLoginDialogOpen(true);
+    if (!isActiveSubscription)
+      return setUnsubscribeDialog({
+        quotaType: 'cheatsheet',
+        workerFunction: () => toCreateCheatssheet(data),
+        quotaName: 'AI 筆記',
+        quota: 1,
+        otherLimitMessage: data.topics.length > 1 ? '未訂閱會員只能選擇一個 Topic' : undefined,
+      });
+
+    toCreateCheatssheet(data);
   }
 
   const wrongAnswerSubjects = Object.keys(wrongAnswersGroupBySubject);

@@ -42,7 +42,7 @@ export default () => {
 };
 
 const CheatCardContent = () => {
-  const { cheatSheetData = [], isLoading } = useCheatsheet();
+  const { cheatSheetData = [] } = useCheatsheet();
 
   if (cheatSheetData.length <= 0)
     return (

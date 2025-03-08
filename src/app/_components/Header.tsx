@@ -25,7 +25,7 @@ const Header: FC = () => {
             >
               2024 Cut-off
             </Link>
-            <Link className={'text-white text-[15px] sm:block hidden'} href={'/cheatsheet/home'}>
+            <Link className={'text-white text-[15px] sm:block hidden'} href={'/ai'}>
               製作 AI 筆記
             </Link>
             <Link className={'text-white text-[15px] grow'} href={'/guide'}>
@@ -34,7 +34,7 @@ const Header: FC = () => {
           </div>
           <OnlineUserCount />
           <HeaderScoreChartButton />
-          <Link href='/user/cheatsheet'>
+          <Link href='/user/ai'>
             <NotebookPen stroke='#fff' />
           </Link>
           <AvatarAndMenu />

@@ -1,4 +1,4 @@
-import CheatCard, { CheatType } from '@/app/(private)/user/cheatsheet/_components/CheatCard';
+import CheatCard, { CheatType } from '@/app/(private)/user/ai/_components/CheatCard';
 import { DEMO_CHEATSHEET } from '@/hooks/use-cheatsheet';
 
 export default () => {

@@ -43,7 +43,7 @@ export const menuItems = [
   {
     smallIcon: <NotebookPen />,
     title: 'AI 筆記',
-    href: '/user/cheatsheet',
+    href: '/user/ai',
     icon: '/images/notebook.png',
   },
 ];

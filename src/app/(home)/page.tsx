@@ -155,7 +155,7 @@ const HomePage = async () => {
                   </Link>
                 </Button>
                 <Button size={'xl'} className='bg-gradient-to-r from-cyan-500 to-blue-500'>
-                  <Link href='/cheatsheet/home' className='flex items-center gap-2'>
+                  <Link href='/ai' className='flex items-center gap-2'>
                     <Sparkle />
                     製作 <span className='font-mono'>AI</span> 筆記
                     <Sparkle />
