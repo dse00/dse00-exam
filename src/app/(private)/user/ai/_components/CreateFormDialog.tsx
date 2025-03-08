@@ -2,7 +2,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Sparkle } from 'lucide-react';
 import { createContext, useContext, useState } from 'react';
-import { useForm, UseFormReturn } from 'react-hook-form';
+import { ControllerRenderProps, useForm, UseFormReturn } from 'react-hook-form';
 import { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
@@ -17,10 +17,12 @@ import {
 } from '@/components/ui/dialog';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { FREE_USER_QUOTA } from '@/constants';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { FREE_USER_QUOTA, LanguageEnum } from '@/constants';
 import { useMyToast, useSubscription, useUser, useUserAnswer } from '@/hooks';
 import useCheatsheet from '@/hooks/use-cheatsheet';
 import { useUnsubscripbedQuota } from '@/hooks/use-unsubscripbed-quota';
+import { usePaperNameMapping } from '@/hooks/usePaperNameMapping';
 import { cn, getExlicitAnswer } from '@/lib/utils';
 import { useAppStore } from '@/store';
 import { CreateCheatSheetType } from '@/types/cheatsheet.type';
@@ -49,7 +51,7 @@ const CreateFormDialog = () => {
           {isMaking ? '製作中' : '製作 AI 筆記'}
         </Button>
       </DialogTrigger>
-      <DialogContent className='sm:max-w-[425px]'>
+      <DialogContent className=''>
         <DialogHeader>
           <DialogTitle>製作 AI 筆記</DialogTitle>
           <DialogDescription>選擇你想製作的科目，根據你答錯的題目筆記。</DialogDescription>
@@ -67,6 +69,7 @@ const CreateForm = () => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className=' space-y-6'>
+        <FormLanguageField form={form} />
         <FormSubjectField form={form} wrongAnswerSubjects={wrongAnswerSubjects} />
         <FormTopicFields form={form} selectedSubject={selectedSubject} />
         <EstimateTime form={form} />
@@ -84,6 +87,49 @@ const CreateForm = () => {
   );
 };
 
+const FormLanguageField = ({ form }: { form: UseFormReturn<z.infer<typeof FormSchema>, any, undefined> }) => {
+  const { language, setLanguage } = useAppStore();
+
+  const handleOnClick = (value: string, field: ControllerRenderProps<z.infer<typeof FormSchema>>) => {
+    field.onChange(value);
+    setLanguage(value === 'english' ? LanguageEnum.EN : LanguageEnum.TC);
+    form.setValue('language', value);
+  };
+
+  return (
+    <FormField
+      control={form.control}
+      name='language'
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel>語言</FormLabel>
+          <FormControl>
+            <Tabs defaultValue='english'>
+              <TabsList>
+                {[
+                  {
+                    value: 'english',
+                    label: 'Eng',
+                  },
+                  {
+                    value: '繁體中文',
+                    label: '中',
+                  },
+                ].map(tab => (
+                  <TabsTrigger key={tab.value} value={tab.value} onClick={() => handleOnClick(tab.value, field)}>
+                    {tab.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )}
+    />
+  );
+};
+
 const FormSubjectField = ({
   form,
   wrongAnswerSubjects,
@@ -91,6 +137,8 @@ const FormSubjectField = ({
   form: UseFormReturn<z.infer<typeof FormSchema>, any, undefined>;
   wrongAnswerSubjects: string[];
 }) => {
+  const { getPaperNameByLang } = usePaperNameMapping();
+
   return (
     <FormField
       control={form.control}
@@ -108,13 +156,13 @@ const FormSubjectField = ({
                     key={subject}
                     onClick={() => {
                       field.onChange(subject);
-                      form.setValue('name', subject);
+                      form.setValue('name', getPaperNameByLang(subject));
                     }}
                     className={cn('cursor-pointer bg-neutral-50 p-4 items-center flex justify-center rounded shadow', {
                       'bg-neutral-200': field.value === subject,
                     })}
                   >
-                    {subject}
+                    {getPaperNameByLang(subject)}
                   </div>
                 ))}
               </div>
@@ -135,6 +183,7 @@ const FormTopicFields = ({
 }) => {
   const { wrongAnswersGroupBySubject } = useUserAnswer();
   const { isActiveSubscription } = useSubscription();
+  const { getPaperNameByLang } = usePaperNameMapping();
 
   if (!selectedSubject) return null;
 
@@ -172,7 +221,7 @@ const FormTopicFields = ({
                           />
                         </FormControl>
                         <FormLabel className='text-sm font-normal flex justify-between w-full'>
-                          <span>{topic} </span>
+                          <span>{getPaperNameByLang(topic)} </span>
                           <span>{answers?.length}</span>
                         </FormLabel>
                       </FormItem>
@@ -235,6 +284,7 @@ const useCreateForm = () => {
       subject: '',
       topics: [],
       name: '',
+      language: 'english',
     },
   });
 
@@ -247,7 +297,7 @@ const useCreateForm = () => {
 
   function onSubmit(data: z.infer<typeof FormSchema>) {
     // format DTO
-    const { subject, topics, name } = data;
+    const { subject, topics, name, language } = data;
 
     const totalQuestion = topics
       .map(topic => getExlicitAnswer(userAnswersData).filter(a => a.question.topic === topic))
@@ -260,7 +310,7 @@ const useCreateForm = () => {
     }));
 
     const dto = {
-      prompt: JSON.stringify(content),
+      prompt: `generate content in ${language} ` + JSON.stringify(content),
       subject,
       name,
     };
@@ -299,6 +349,7 @@ const FormSchema = z.object({
   subject: z.string(),
   topics: z.array(z.string()),
   name: z.string(),
+  language: z.string(),
 });
 
 const createFormContext = createContext<{
