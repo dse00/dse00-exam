@@ -54,10 +54,10 @@ export const paymentColumn: ColumnDef<PaymentColumn>[] = [
     header: 'Status',
     cell: ({ row }) => (
       <div className='capitalize'>
-        {row.getValue('status') === 'success' ? (
+        {row.getValue('status') === StatusEnum.SUCCESS ? (
           <span className='flex text-green-500'>success</span>
-        ) : row.getValue('status') === 'fail' ? (
-          <span className='flex text-red-500'>fail</span>
+        ) : row.getValue('status') === StatusEnum.FAILED ? (
+          <span className='flex text-red-500'>failed</span>
         ) : (
           <span className='flex text-yellow-600'>pending</span>
         )}
