@@ -25,7 +25,7 @@ const UnsubscripbedQuotaDialog = () => {
   const quotaRemained = quota - (quotaData?.count || 0);
 
   const getOverLimitMessage = () => {
-    if (quotaRemained < 0 && day) return `每${day}日限額剩餘 ${quotaRemained} `;
+    if (quotaRemained > 0 && day) return `限額剩餘 ${quotaRemained} `;
 
     return `每日限額剩餘 ${quotaRemained}`;
   };
