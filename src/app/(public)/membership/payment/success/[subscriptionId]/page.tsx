@@ -1,7 +1,6 @@
 'use client';
 import { useQuery } from '@tanstack/react-query';
 import { LoaderCircle } from 'lucide-react';
-import { NextPage } from 'next';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
 
@@ -10,22 +9,16 @@ import services from '@/services';
 
 import ReturnHomeButton from './_components/ReturnHomeButton';
 
-type props = {
-  params: Promise<{
-    subscriptionId: string;
-  }>;
-};
-
-const MembershipPaymentSuccessPage: NextPage<props> = ({ params }) => {
+export default () => {
   const subscriptionId = useParams().subscriptionId;
 
   const { data: subscriptionData, isLoading } = useQuery({
     queryKey: ['subscription', subscriptionId],
     queryFn: () => services.getSubscription(subscriptionId as string),
-    enabled: !!subscriptionId,
+    enabled: !!subscriptionId && subscriptionId !== 'thanks',
   });
 
-  if (isLoading || !subscriptionData) {
+  if (isLoading) {
     return (
       <div className='flex items-center justify-center h-[70vh] flex-col gap-10'>
         <LoaderCircle size={50} className='animate-spin' />
@@ -37,7 +30,7 @@ const MembershipPaymentSuccessPage: NextPage<props> = ({ params }) => {
   return (
     <div className='container flex flex-col items-center mt-20 gap-10'>
       <div className='flex flex-col items-center justify-between max-w-4xl w-full gap-20'>
-        <SubscriptionCard subscription={subscriptionData} />
+        {subscriptionData && <SubscriptionCard subscription={subscriptionData} />}
 
         <div className='flex flex-col items-center gap-10'>
           <Image src='/owl2.png' alt='Owl' width={100} height={100} />
@@ -55,5 +48,3 @@ const MembershipPaymentSuccessPage: NextPage<props> = ({ params }) => {
     </div>
   );
 };
-
-export default MembershipPaymentSuccessPage;

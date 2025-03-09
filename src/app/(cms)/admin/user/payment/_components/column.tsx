@@ -11,6 +11,7 @@ import { ArrowUpDown, Copy, Heart, MoreHorizontal } from 'lucide-react';
 import moment from 'moment';
 
 import { Button } from '@/components/ui/button';
+import { StatusEnum } from '@/constants';
 import { useMyToast } from '@/hooks';
 import { useCmsPayment } from '@/hooks/cms/useCmsPayment';
 import cmsServices from '@/services/cms';
@@ -141,13 +142,13 @@ export const paymentColumn: ColumnDef<PaymentColumn>[] = [
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align='end' className='bg-white p-4 shadow-lg grid gap-2 z-50 rounded-sm'>
-            <DropdownMenuItem className='cursor-pointer' onClick={() => handlePayment('success')}>
+            <DropdownMenuItem className='cursor-pointer' onClick={() => handlePayment(StatusEnum.SUCCESS)}>
               Approve
             </DropdownMenuItem>
-            <DropdownMenuItem className='cursor-pointer' onClick={() => handlePayment('fail')}>
+            <DropdownMenuItem className='cursor-pointer' onClick={() => handlePayment(StatusEnum.FAILED)}>
               Reject
             </DropdownMenuItem>
-            <DropdownMenuItem className='cursor-pointer' onClick={() => handlePayment('pending')}>
+            <DropdownMenuItem className='cursor-pointer' onClick={() => handlePayment(StatusEnum.PENDING)}>
               Pending
             </DropdownMenuItem>
             <DropdownMenuItem className='cursor-pointer flex gap-2 items-center' onClick={sendThankYouMessage}>

@@ -72,7 +72,8 @@ const PaymentConfirmDialog: FC<props> = ({ currentPlan, referer }) => {
       referenceId: currentPlan.key,
       referer: referer.referer,
     });
-    router.push('/membership/payment/success/' + subscriptionPayment.subscription._id);
+
+    router.push('/membership/payment/success/' + subscriptionPayment.subscription?._id || 'thanks');
     setLoading(false);
 
     Cookies.remove('referer');
