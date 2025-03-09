@@ -149,12 +149,15 @@ export default {
       }
     ),
 
-  getQuotaData: async (token: string, topic: string): Promise<QuotaType> =>
-    apiClient.get('/quota/user?topic=' + topic, {
+  getQuotaData: async (token: string, topic: string, day?: number): Promise<QuotaType> => {
+    const queryString = new URLSearchParams({ topic, day: day?.toString() || '' }).toString();
+
+    return apiClient.get('/quota/user?' + queryString, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
-    }),
+    });
+  },
 
   test: async (): Promise<QuestionType[]> => {
     return tryCatch(apiClient.get('/questions/test'));

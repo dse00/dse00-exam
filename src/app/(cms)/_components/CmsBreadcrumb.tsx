@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import {
@@ -17,7 +18,9 @@ export default () => {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem className='hidden md:block'>
-          <BreadcrumbLink href='/admin'>CMS Home</BreadcrumbLink>
+          <BreadcrumbLink asChild>
+            <Link href='/admin'>CMS Home</Link>
+          </BreadcrumbLink>
         </BreadcrumbItem>
         {pathname !== '/admin' && (
           <>

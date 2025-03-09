@@ -18,9 +18,17 @@ import { useSubscription } from '@/hooks';
 import { useQuota } from '@/hooks/useQuota';
 
 const UnsubscripbedQuotaDialog = () => {
-  const { quotaType, workerFunction, quota, quotaName, otherLimitMessage, clearState } = useUnsubscripbedQuota();
-  const { quotaData, putQuota, isLoading } = useQuota(quotaType);
+  const { quotaType, workerFunction, quota, quotaName, otherLimitMessage, clearState, day } = useUnsubscripbedQuota();
+  const { quotaData, putQuota, isLoading } = useQuota(quotaType, day);
   const { isActiveSubscription } = useSubscription();
+
+  const quotaRemained = quota - (quotaData?.count || 0);
+
+  const getOverLimitMessage = () => {
+    if (quotaRemained < 0 && day) return `每${day}日限額剩餘 ${quotaRemained} `;
+
+    return `每日限額剩餘 ${quotaRemained}`;
+  };
 
   const handleOnclick = () => {
     putQuota(quotaType);
@@ -36,8 +44,7 @@ const UnsubscripbedQuotaDialog = () => {
             <SupportDSE00Title />
           </DialogTitle>
           <DialogDescription>
-            {otherLimitMessage ||
-              `伺服器成本上升，${quotaName} 每日限額剩餘 ${quota - (quotaData?.count || 0)}，訂閱會員無限制使用`}
+            {otherLimitMessage || `伺服器成本上升，${quotaName} ${getOverLimitMessage()}，訂閱會員無限制使用`}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className='flex sm:gap-1 gap-4'>
@@ -68,6 +75,7 @@ interface State {
   workerFunction: () => void;
   quotaName: string;
   quota: number;
+  day?: number;
   otherLimitMessage?: string;
 }
 

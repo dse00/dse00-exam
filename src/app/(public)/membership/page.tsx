@@ -4,9 +4,9 @@ import {
   Database,
   Infinity,
   Leaf,
-  LibraryBig,
   MegaphoneOff,
   ScrollText,
+  Sparkle,
 } from 'lucide-react';
 import { FC } from 'react';
 
@@ -75,6 +75,11 @@ const benefits = [
     icon: <BookOpenCheck />,
   },
   {
+    title: 'AI 筆本',
+    description: 'AI 會記錄你的答題情況，並生成為你定制的筆記。',
+    icon: <Sparkle />,
+  },
+  {
     title: 'AI 解題',
     description: 'AI 解釋每一道題目，讓你更好地理解對與錯。',
     icon: <MegaphoneOff />,
@@ -104,11 +109,11 @@ const benefits = [
     description: '訪問更多題目，生成更長試卷。',
     icon: <Database />,
   },
-  {
-    title: '所有題庫',
-    description: '無限次數使用我們的練習模式，不用擔心次數限制。',
-    icon: <LibraryBig />,
-  },
+  // {
+  //   title: '所有題庫',
+  //   description: '無限次數使用我們的練習模式，不用擔心次數限制。',
+  //   icon: <LibraryBig />,
+  // },
 
   // {
   //   title: '未來更新',

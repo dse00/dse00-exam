@@ -88,7 +88,7 @@ const CreateForm = () => {
 };
 
 const FormLanguageField = ({ form }: { form: UseFormReturn<z.infer<typeof FormSchema>, any, undefined> }) => {
-  const { language, setLanguage } = useAppStore();
+  const { setLanguage } = useAppStore();
 
   const handleOnClick = (value: string, field: ControllerRenderProps<z.infer<typeof FormSchema>>) => {
     field.onChange(value);
@@ -309,6 +309,10 @@ const useCreateForm = () => {
       questionNo: a.question.year + 'Q' + a.question.questionNo,
     }));
 
+    if (!isActiveSubscription) {
+      content.splice(FREE_USER_QUOTA.MAXIMUM_AI_NOTE_QUESTIONS);
+    }
+
     const dto = {
       prompt: `generate content in ${language} ` + JSON.stringify(content),
       subject,
@@ -321,9 +325,10 @@ const useCreateForm = () => {
         quotaType: 'cheatsheet',
         workerFunction: () => toCreateCheatssheet({ ...dto, free: true }),
         quotaName: 'AI 筆記',
-        quota: FREE_USER_QUOTA.DAILY_AI_NOTE_QUOTA,
-        otherLimitMessage:
-          data.topics.length > FREE_USER_QUOTA.MAXIMUM_AI_NOTE_TOPICS ? '未訂閱會員只能選擇一個 Topic' : undefined,
+        day: 7,
+        quota: FREE_USER_QUOTA.WEEKLY_AI_NOTE_QUOTA,
+        // otherLimitMessage:
+        //   data.topics.length > FREE_USER_QUOTA.MAXIMUM_AI_NOTE_TOPICS ? '未訂閱會員只能選擇一個 Topic' : undefined,
       });
 
     toCreateCheatssheet(dto);

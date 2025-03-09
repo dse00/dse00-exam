@@ -4,7 +4,7 @@ import Cookies from 'js-cookie';
 import { QUERY_KEYS } from '@/constants';
 import services from '@/services';
 
-export const useQuota = (topic: string) => {
+export const useQuota = (topic: string, day?: number) => {
   const queryClient = useQueryClient();
 
   const token = Cookies.get('token');
@@ -16,7 +16,7 @@ export const useQuota = (topic: string) => {
   } = useQuery({
     queryKey: [QUERY_KEYS.QUOTA, topic],
     queryFn: () => {
-      return services.getQuotaData(token as string, topic);
+      return services.getQuotaData(token as string, topic, day);
     },
     enabled: !!token && !!topic,
   });
