@@ -47,25 +47,26 @@ export default () => {
 const CheatCardContent = () => {
   const { cheatSheetData = [] } = useCheatsheet();
 
-  if (cheatSheetData.length <= 0)
-    return (
-      <CheatCardPreview
-        demo
-        cheatsheet={{
-          content: JSON.stringify(DEMO_CHEATSHEET),
-          name: 'DEMO cheatsheet',
-          status: StatusEnum.SUCCESS,
-          free: false,
-          subject: 'chem',
-          createdAt: '2025-03-01T00:00:00.000Z',
-          updatedAt: '2025-03-01T00:00:00.000Z',
-          _id: '1',
-        }}
-      />
-    );
+  if (cheatSheetData.length <= 0) return <CheatCardDemo />;
 
   return <>{cheatSheetData?.map(cheatsheet => <CheatCardPreview cheatsheet={cheatsheet} key={cheatsheet._id} />)}</>;
 };
+
+export const CheatCardDemo = () => (
+  <CheatCardPreview
+    demo
+    cheatsheet={{
+      content: JSON.stringify(DEMO_CHEATSHEET),
+      name: 'DEMO cheatsheet',
+      status: StatusEnum.SUCCESS,
+      free: false,
+      subject: 'chem',
+      createdAt: '2025-03-01T00:00:00.000Z',
+      updatedAt: '2025-03-01T00:00:00.000Z',
+      _id: '1',
+    }}
+  />
+);
 
 function SkeletonCard() {
   return (
