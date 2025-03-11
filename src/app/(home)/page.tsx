@@ -3,6 +3,7 @@ import {
   Banknote,
   BicepsFlexed,
   ClipboardList,
+  Cpu,
   Earth,
   History,
   NotebookPen,
@@ -83,6 +84,15 @@ const subjects = [
     iconStroke: 'stroke-stone-600',
     buttonFill: 'bg-stone-500',
     textColor: 'text-stone-800',
+  },
+  {
+    name: 'ICT',
+    key: 'ict',
+    icon: <Cpu />,
+    theme: 'default',
+    iconStroke: 'stroke-slate-600',
+    buttonFill: 'bg-slate-500',
+    textColor: 'text-slate-800',
   },
   {
     name: '地理',
