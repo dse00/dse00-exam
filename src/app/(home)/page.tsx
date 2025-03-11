@@ -3,6 +3,7 @@ import {
   Banknote,
   BicepsFlexed,
   ClipboardList,
+  Earth,
   History,
   NotebookPen,
   Pyramid,
@@ -32,7 +33,6 @@ const subjects = [
   {
     name: '數學',
     key: 'maths',
-    total: 560,
     icon: <Pyramid />,
     theme: 'default',
     iconStroke: 'stroke-gray-600',
@@ -42,7 +42,6 @@ const subjects = [
   {
     name: '化學',
     key: 'chem',
-    total: 160,
     icon: <Atom />,
     theme: 'default',
     iconStroke: 'stroke-rose-600',
@@ -52,7 +51,6 @@ const subjects = [
   {
     name: '生物',
     key: 'bio',
-    total: 180,
     icon: <TreePine />,
     theme: 'default',
     iconStroke: 'stroke-emerald-600',
@@ -62,7 +60,6 @@ const subjects = [
   {
     name: '物理',
     key: 'phys',
-    total: 200,
     icon: <Scale />,
     theme: 'default',
     iconStroke: 'stroke-sky-600',
@@ -72,7 +69,6 @@ const subjects = [
   {
     name: '經濟',
     key: 'econ',
-    total: 200,
     icon: <Banknote />,
     theme: 'default',
     iconStroke: 'stroke-yellow-600',
@@ -82,12 +78,20 @@ const subjects = [
   {
     name: 'BAFS',
     key: 'bafs',
-    total: 200,
     icon: <ClipboardList />,
     theme: 'default',
     iconStroke: 'stroke-stone-600',
     buttonFill: 'bg-stone-500',
     textColor: 'text-stone-800',
+  },
+  {
+    name: '地理',
+    key: 'geog',
+    icon: <Earth />,
+    theme: 'default',
+    iconStroke: 'stroke-lime-600',
+    buttonFill: 'bg-lime-500',
+    textColor: 'text-lime-800',
   },
 ];
 
