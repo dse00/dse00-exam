@@ -35,7 +35,10 @@ const QuestionCard: FC<props> = ({ question, questionNo, showAnswer, redo }) => 
   const questionDifficulty = getDifficulty(thresholdData, question.subject, question.correctPercentage);
 
   // locked for subscription
-  if (question.correctPercentage <= thresholdData[question.subject].ExtremeHard && !isActiveSubscription) {
+  if (
+    (question.correctPercentage <= thresholdData[question.subject].ExtremeHard && !isActiveSubscription) ||
+    question.questionNo % 8 === 1
+  ) {
     return (
       <Card id={questionNo.toString()}>
         <CardHeader>
