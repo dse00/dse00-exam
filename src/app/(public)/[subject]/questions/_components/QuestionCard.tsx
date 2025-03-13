@@ -38,7 +38,7 @@ const QuestionCard: FC<props> = ({ question, questionNo, showAnswer, redo }) => 
   if (
     !isActiveSubscription &&
     (question.correctPercentage <= thresholdData[question.subject].ExtremeHard ||
-      question.questionNo % 7 === 1 ||
+      question.questionNo % 9 === 1 ||
       questionNo > 200)
   ) {
     return (
