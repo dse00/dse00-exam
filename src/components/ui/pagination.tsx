@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react';
+import Link from 'next/link';
 import * as React from 'react';
 
 import { ButtonProps, buttonVariants } from '@/components/ui/button';
@@ -32,7 +33,8 @@ type PaginationLinkProps = {
   React.ComponentProps<'a'>;
 
 const PaginationLink = ({ className, isActive, size = 'icon', ...props }: PaginationLinkProps) => (
-  <a
+  <Link
+    href={props.href ?? '/'}
     aria-current={isActive ? 'page' : undefined}
     className={cn(
       buttonVariants({
