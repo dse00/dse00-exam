@@ -2,6 +2,7 @@ import { Leaf } from 'lucide-react';
 import moment from 'moment';
 import { FC } from 'react';
 
+import { cn } from '@/lib/utils';
 import { SubscriptionType } from '@/types/subscription';
 
 import { Badge } from './ui/badge';
@@ -13,10 +14,14 @@ type props = {
 export const SubscriptionCard: FC<props> = ({ subscription }) => {
   return (
     <div
-      className='flex tems-center gap-8 px-6 py-8 rounded-2xl shadow typo-round hover:scale-105 transition-transform shrink-0 relative animate-fade-up'
+      className={cn(
+        'flex tems-center gap-8 px-6 py-8 rounded-2xl shadow typo-round hover:scale-105 transition-transform shrink-0 relative animate-fade-up',
+        {
+          'text-white': subscription.plan.duration >= 12,
+        }
+      )}
       style={{
-        background:
-          'linear-gradient(294.57deg,  rgba(252, 229, 172) 10%, rgba(255, 255, 255) 30%,  rgba(252, 229, 172) 80%)',
+        background: subscription.plan.background,
         borderColor: 'rgba(255, 161, 22, 0.3)',
       }}
     >

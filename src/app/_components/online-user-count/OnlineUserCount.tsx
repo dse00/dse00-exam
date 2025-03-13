@@ -16,7 +16,7 @@ export default () => {
         線上人數
       </div>
       <UsersRound />
-      <span className='font-bold'>{onlineUserData?.total_count}</span>
+      <span className='font-bold'>{onlineUserData}</span>
     </div>
   );
 };

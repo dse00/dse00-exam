@@ -44,7 +44,7 @@ const UnsubscripbedQuotaDialog = () => {
             <SupportDSE00Title />
           </DialogTitle>
           <DialogDescription>
-            {otherLimitMessage || `伺服器成本上升，${quotaName} ${getOverLimitMessage()}，訂閱會員無限制使用`}
+            {otherLimitMessage || `伺服器持續上升，${quotaName} ${getOverLimitMessage()}，訂閱會員無限制使用`}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className='flex sm:gap-1 gap-4'>

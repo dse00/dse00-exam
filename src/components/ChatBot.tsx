@@ -2,7 +2,7 @@
 
 import { Avatar, AvatarImage } from '@radix-ui/react-avatar';
 import { Popover, PopoverContent, PopoverTrigger } from '@radix-ui/react-popover';
-import { Send } from 'lucide-react';
+import { Bot, Send } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -21,7 +21,7 @@ import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from './ui/drawer';
 export default function ChatBot() {
   const [messages, setMessages] = useState<AIConversationType[]>([]);
 
-  const triggerButtonClassname = 'fixed bottom-5 right-4 rounded-full overflow-hidden w-16 flex shadow-xl z-50';
+  const triggerButtonClassname = 'fixed bottom-5 right-4 rounded-full overflow-hidden flex shadow-xl z-50';
 
   const isDesktop = useMediaQuery('(min-width: 768px)');
 
@@ -41,8 +41,8 @@ export default function ChatBot() {
       <Popover>
         <PopoverTrigger asChild>
           <button className={triggerButtonClassname}>
-            <Avatar>
-              <AvatarImage src='/images/ai-tutor.png' alt='@shadcn' />
+            <Avatar className='bg-sky-500 w-16 h-16 flex items-center justify-center'>
+              <Bot color='white' size={40} />
             </Avatar>
           </button>
         </PopoverTrigger>
@@ -127,7 +127,7 @@ function CardsChat({
         <CardHeader className='flex flex-row items-center py-3'>
           <div className='flex items-center space-x-4'>
             <Avatar>
-              <AvatarImage src='/images/ai-tutor.png' alt='Image' width={34} height={34} className='rounded-full' />
+              <Bot />
             </Avatar>
             <div>
               <p className='text-sm font-medium leading-none'>DSE00 AI Tutor</p>

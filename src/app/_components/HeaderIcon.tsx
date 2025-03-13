@@ -16,7 +16,7 @@ const HeaderIcon = () => {
     >
       <div className='flex gap-4 items-center'>
         <Leaf size={isMobile ? 40 : 32} fill={isActiveSubscription ? '#eab308' : '#9A1111'} />
-        <span className='hidden md:block'> {isActiveSubscription ? 'DSE00+ exam' : 'DSE00 exam'}</span>
+        <span className='hidden lg:block'> {isActiveSubscription ? 'DSE00+ exam' : 'DSE00 exam'}</span>
       </div>
     </Link>
   );

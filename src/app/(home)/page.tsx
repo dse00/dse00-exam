@@ -213,6 +213,7 @@ const HomePage = async () => {
         ))}
         <AddOilSlogan className='text-gray-500 pb-10 px-2' />
       </div>
+      {/* <ThankYouSupporters /> */}
       <ChatBot />
     </div>
   );
@@ -228,3 +229,17 @@ export const AIHomeButton = () => (
     </Link>
   </Button>
 );
+
+export const ThankYouSupporters = () => {
+  return (
+    <div className='p-10 rounded-xl flex flex-col items-center gap-4 relative'>
+      {/* background */}
+      <div className='bg-light_brown skew-y-6 h-[450px] z-0  absolute top-0  right-0 w-full' />
+
+      <div className='relative'>
+        <h1 className='text-3xl font-bold'>感謝以下訂閱者支持</h1>
+        <div className='flex gap-4' />
+      </div>
+    </div>
+  );
+};

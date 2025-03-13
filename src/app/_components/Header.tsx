@@ -19,7 +19,7 @@ const Header: FC = () => {
 
           <div className='flex gap-10 grow items-center '>
             <Link
-              className={'text-white text-[15px] sm:block hidden'}
+              className={'text-white text-[15px] md:block hidden'}
               href={'https://www.dse00.com/p/core-cutoff.html'}
               target='_blank'
             >

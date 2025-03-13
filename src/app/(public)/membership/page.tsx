@@ -13,14 +13,14 @@ import { FC } from 'react';
 import services from '@/services';
 import { PlanType } from '@/types/plan';
 
-import { Plan1Card, Plan2Card, Plan3Card } from './_component/PlanCard';
+import { LifePlanCard, Plan1Card, Plan2Card, Plan3Card } from './_component/PlanCard';
 
 export default async () => {
   const plans = await services.getPlans();
 
-  const plan1 = plans?.find(plan => plan.key === 'plan1') as PlanType;
-  const plan2 = plans?.find(plan => plan.key === 'plan2') as PlanType;
-  const plan3 = plans?.find(plan => plan.key === 'plan3') as PlanType;
+  const [plan1, plan2, plan3, life] = ['plan1', 'plan2', 'plan3', 'life'].map(key =>
+    plans.find(plan => plan.key === key)
+  ) as PlanType[];
 
   return (
     <div className='container sm:py-20 py-10'>
@@ -29,17 +29,21 @@ export default async () => {
           DSE00 +<Leaf />
         </h1>
 
-        <div className='flex flex-col sm:flex-row sm:gap-14 gap-10 justify-between'>
+        <div className='grid sm:grid-cols-2 sm:gap-10 gap-8'>
           {/* 1 month membership */}
+
           <Plan1Card plan={plan1} />
 
-          {/* 3 month membership */}
-          <div className='sm:scale-110 scale-100'>
+          {/* 3 months membership */}
+          <div className=''>
             <Plan2Card plan={plan2} />
           </div>
 
-          {/* lifetime Membership */}
+          {/* 12 months Membership */}
           <Plan3Card plan={plan3} />
+
+          {/* life Membership */}
+          <LifePlanCard plan={life} />
         </div>
 
         <div className='grid gap-x-12 gap-y-16 sm:grid-cols-2 grid-cols-1 max-w-4xl mx-auto'>
