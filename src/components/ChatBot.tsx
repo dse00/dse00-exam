@@ -1,6 +1,6 @@
 'use client';
 
-import { Avatar, AvatarImage } from '@radix-ui/react-avatar';
+import { Avatar } from '@radix-ui/react-avatar';
 import { Popover, PopoverContent, PopoverTrigger } from '@radix-ui/react-popover';
 import { Bot, Send } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
@@ -56,8 +56,8 @@ export default function ChatBot() {
   return (
     <Drawer>
       <DrawerTrigger className='flex sm:hidden'>
-        <Avatar className={triggerButtonClassname}>
-          <AvatarImage src='/images/ai-tutor.png' alt='@shadcn' />
+        <Avatar className={cn('bg-sky-500 w-16 h-16 flex items-center justify-center', triggerButtonClassname)}>
+          <Bot color='white' size={40} />
         </Avatar>
       </DrawerTrigger>
       <DrawerContent>
