@@ -32,7 +32,7 @@ const Plan2Card = ({ plan }: { plan: PlanType }) => (
       <p className='text-label-1 text-3xl font-semibold'>${plan?.price}</p>
     </CardContent>
     <CardFooter>
-      <MembershipJoinButton plan={plan?.key as string} />
+      <MembershipJoinButton plan={plan} />
     </CardFooter>
   </Card>
 );
@@ -49,7 +49,7 @@ const Plan1Card = ({ plan }: { plan: PlanType }) => (
       <p className='text-label-1 text-3xl font-semibold'>${plan.price}</p>
     </CardContent>
     <CardFooter>
-      <MembershipJoinButton plan={plan?.key as string} />
+      <MembershipJoinButton plan={plan} />
     </CardFooter>
   </Card>
 );
@@ -77,7 +77,7 @@ const Plan3Card = ({ plan }: { plan: PlanType }) => (
       <p className='text-label-1 text-3xl font-semibold'>${plan?.price}</p>
     </CardContent>
     <CardFooter>
-      <MembershipJoinButton plan={plan?.key as string} />
+      <MembershipJoinButton plan={plan} />
     </CardFooter>
   </Card>
 );
@@ -105,7 +105,7 @@ const LifePlanCard = ({ plan }: { plan: PlanType }) => (
       <p className='text-label-1 text-3xl font-semibold'>${plan?.price}</p>
     </CardContent>
     <CardFooter>
-      <MembershipJoinButton plan={plan?.key as string} />
+      <MembershipJoinButton plan={plan} />
     </CardFooter>
   </Card>
 );

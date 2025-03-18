@@ -4,6 +4,7 @@ import {
   Database,
   Infinity,
   Leaf,
+  LibraryBig,
   MegaphoneOff,
   ScrollText,
   Sparkle,
@@ -73,10 +74,15 @@ const BenefitsItem: FC<{ title: string; description: string; icon: React.ReactNo
 };
 
 const benefits = [
+  // {
+  //   title: 'Extremely Hard 題庫',
+  //   description: '提供更多高難度題目，讓你更好地準備DSE考試。',
+  //   icon: <BookOpenCheck />,
+  // },
   {
-    title: 'Extremely Hard 題庫',
-    description: '提供更多高難度題目，讓你更好地準備DSE考試。',
-    icon: <BookOpenCheck />,
+    title: '所有題庫',
+    description: '無限次數使用我們的練習模式，不用擔心次數限制。',
+    icon: <LibraryBig />,
   },
   {
     title: 'AI 筆本',

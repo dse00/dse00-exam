@@ -121,7 +121,11 @@ export default {
 
   getPlans: async (): Promise<PlanType[]> => apiClient.get('/plans'),
 
-  getPlan: async (planKey: string): Promise<PlanType> => apiClient.get('/plans/' + planKey),
+  getPlan: async (planKey: string): Promise<PlanType | null> => {
+    if (!planKey) return null;
+
+    return apiClient.get('/plans/' + planKey);
+  },
 
   // subscription
   createSubscription: async (userId: string, planId: string) => apiClient.post('/subscriptions', { userId, planId }),

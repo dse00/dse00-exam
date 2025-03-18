@@ -20,6 +20,20 @@ const ExamMathsPage: NextPage<props> = async ({ searchParams, params }) => {
 
   const { data: questions, total }: any = await services.getQuestions({ page, subject });
 
-  return <QuestionsDisplay questions={questions} totalPage={total} currentPage={page} header={subject as string} />;
+  const totalPage = Math.ceil(total / 10);
+
+  const canReadPageLimit = Math.ceil(totalPage / 3);
+
+  const showThisPage = page <= canReadPageLimit;
+
+  return (
+    <QuestionsDisplay
+      questions={questions}
+      totalPage={totalPage}
+      currentPage={page}
+      header={subject as string}
+      showThisPage={showThisPage}
+    />
+  );
 };
 export default ExamMathsPage;

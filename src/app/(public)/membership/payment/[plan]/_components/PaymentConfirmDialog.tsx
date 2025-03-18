@@ -29,8 +29,9 @@ type props = {
     referer: string;
     name: string;
   };
+  upgradeFromPlan: PlanType | null;
 };
-const PaymentConfirmDialog: FC<props> = ({ currentPlan, referer }) => {
+const PaymentConfirmDialog: FC<props> = ({ currentPlan, referer, upgradeFromPlan }) => {
   const [open, setOpen] = useState(false);
   const [answer, setAnswer] = useState({
     screenshot: false,
@@ -65,12 +66,16 @@ const PaymentConfirmDialog: FC<props> = ({ currentPlan, referer }) => {
 
     const referMessage = R.isNotEmpty(referer) ? 'refered by ' + referer.referer + ' ' + referer.name : '';
     const subscriptionPayment = await services.createPaymentRecord<SubscriptionPaymentType>({
-      message: currentPlan.name + ' ' + answer.email + ' ' + referMessage,
+      message:
+        currentPlan.name + ' ' + answer.email + ' ' + referMessage + upgradeFromPlan
+          ? ' upgrade from ' + upgradeFromPlan?.name
+          : '',
       user: userData.user,
-      amount: currentPlan.price,
+      amount: currentPlan.price - (upgradeFromPlan?.price ?? 0),
       type: 'subscription',
       referenceId: currentPlan.key,
       referer: referer.referer,
+      upgradeFrom: upgradeFromPlan?.key,
     });
 
     router.push('/membership/payment/success/' + subscriptionPayment.subscription?._id || 'thanks');

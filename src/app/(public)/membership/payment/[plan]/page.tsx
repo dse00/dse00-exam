@@ -5,19 +5,28 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import * as R from 'ramda';
 
+import { SearchParams } from '@/app/(public)/[subject]/questions/page';
 import { buttonVariants } from '@/components/ui/button';
 import services from '@/services';
+import { PlanType } from '@/types/plan';
 
 import PaymentConfirmDialog from './_components/PaymentConfirmDialog';
 
 type props = {
   params: Promise<{ plan: string }>;
+  searchParams: SearchParams;
 };
 
-const MembershipPaymentPage: NextPage<props> = async ({ params }) => {
+const MembershipPaymentPage: NextPage<props> = async ({ params, searchParams }) => {
   const param = await params;
+  const query = await searchParams;
 
-  const currentPlan = await services.getPlan(param.plan);
+  const { upgrade: upgradeFrom } = query;
+
+  const [currentPlan, upgradeFromPlan] = await Promise.all([
+    services.getPlan(param.plan),
+    services.getPlan(upgradeFrom as string),
+  ]);
 
   const cookieStore = await cookies();
 
@@ -57,7 +66,7 @@ const MembershipPaymentPage: NextPage<props> = async ({ params }) => {
               <div className='flex'>
                 <span className='mr-8'>2.</span>
                 <span> 輸入金額</span>
-                <span className='ml-1'>${currentPlan.price}</span>
+                <span className='ml-1'>${currentPlan?.price}</span>
               </div>
               <div className='flex'>
                 <span className='mr-8'>3.</span>
@@ -75,8 +84,8 @@ const MembershipPaymentPage: NextPage<props> = async ({ params }) => {
         <div className='bg-light_brown p-10 min-w-80 flex flex-col lg:pb-20 pb-10 gap-10 lg:gap-0 '>
           <div className='grow flex flex-col gap-4'>
             <div className='flex justify-between  font-medium'>
-              <h2 className='typo-round'>{currentPlan.name}</h2>
-              <span>${currentPlan.price}</span>
+              <h2 className='typo-round'>{currentPlan?.name}</h2>
+              <span>${currentPlan?.price}</span>
             </div>
             {R.isNotEmpty(referer) && (
               <div>
@@ -87,10 +96,21 @@ const MembershipPaymentPage: NextPage<props> = async ({ params }) => {
                 <span className='text-sm text-neutral-500'>好友邀請： {referer.name}</span>
               </div>
             )}
+
+            {upgradeFromPlan && (
+              <div>
+                <span className='text-sm text-neutral-500'>原先計劃的延伸</span>
+
+                <div className='flex justify-between  font-medium'>
+                  <h2 className='typo-round'>- 升級</h2>
+                  <span>-${upgradeFromPlan.price}</span>
+                </div>
+              </div>
+            )}
           </div>
           <div className='flex justify-between font-black'>
             <span> 總付款額</span>
-            <span className='text-2xl'>${currentPlan.price}</span>
+            <span className='text-2xl'>${(currentPlan?.price ?? 0) - (upgradeFromPlan?.price ?? 0)}</span>
           </div>
         </div>
       </div>
@@ -98,7 +118,11 @@ const MembershipPaymentPage: NextPage<props> = async ({ params }) => {
         <Link href={'/membership'} className={buttonVariants({ variant: 'ghost' })}>
           返回
         </Link>
-        <PaymentConfirmDialog currentPlan={currentPlan} referer={referer} />
+        <PaymentConfirmDialog
+          currentPlan={currentPlan as PlanType}
+          referer={referer}
+          upgradeFromPlan={upgradeFromPlan}
+        />
       </div>
     </div>
   );
