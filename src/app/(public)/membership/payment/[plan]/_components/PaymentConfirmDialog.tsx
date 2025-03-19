@@ -67,9 +67,12 @@ const PaymentConfirmDialog: FC<props> = ({ currentPlan, referer, upgradeFromPlan
     const referMessage = R.isNotEmpty(referer) ? 'refered by ' + referer.referer + ' ' + referer.name : '';
     const subscriptionPayment = await services.createPaymentRecord<SubscriptionPaymentType>({
       message:
-        currentPlan.name + ' ' + answer.email + ' ' + referMessage + upgradeFromPlan
-          ? ' upgrade from ' + upgradeFromPlan?.name
-          : '',
+        currentPlan.name +
+        ' ' +
+        answer.email +
+        ' ' +
+        referMessage +
+        (upgradeFromPlan ? ' upgrade from ' + upgradeFromPlan?.name : ''),
       user: userData.user,
       amount: currentPlan.price - (upgradeFromPlan?.price ?? 0),
       type: 'subscription',

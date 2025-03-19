@@ -20,7 +20,8 @@ export default ({ data, index, isLatest }: { data: UserAnswerType[]; index: numb
   if (!thresholdData || !isLoaded) return null;
 
   const statement = new Statement(index, data as UserAnswerType[]);
-  const canRead = isActiveSubscription || isLatest;
+  // const canRead = isActiveSubscription || isLatest;
+  const canRead = true;
 
   return (
     <Collapsible key={statement.id}>

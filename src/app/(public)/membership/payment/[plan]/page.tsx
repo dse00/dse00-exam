@@ -44,8 +44,6 @@ const MembershipPaymentPage: NextPage<props> = async ({ params, searchParams }) 
     return redirect('/');
   }
 
-  console.log('referer', referer, R.isNotEmpty(referer));
-
   return (
     <div>
       {/* referer */}

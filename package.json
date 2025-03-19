@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "cp .env.dev .env && next dev --turbopack",
+    "prod": "cp .env.prod .env && next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "tsc && next lint",
