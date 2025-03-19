@@ -41,7 +41,7 @@ const PaginationSession: FC<props> = ({ numPages, page }) => {
             </PaginationItem>
           );
         })}
-        {page < numPages - 3 && (
+        {page < numPages - 3 && numPages > 7 && (
           <PaginationItem>
             <PaginationEllipsis />
           </PaginationItem>

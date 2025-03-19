@@ -27,6 +27,7 @@ const UserQuestionPage: NextPage<UserQuestionPageProps> = async ({ params }) => 
         showAnswer={false}
         redo={redo}
         actionButton={!redo && <RedoButton link={redoLink} />}
+        totalPage={1}
       />
     </div>
   );

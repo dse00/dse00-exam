@@ -14,9 +14,9 @@ const MathTopicPage = async ({
   const query = await searchParams;
   const page = query.page ? parseInt(query.page as string) : 1;
 
-  const { data: questions, total }: any = await services.getQuestions({ topic, page });
+  const { data: questions, totalPage }: any = await services.getQuestions({ topic, page });
 
-  return <QuestionsDisplay questions={questions} totalPage={total} currentPage={page} header={topic} />;
+  return <QuestionsDisplay questions={questions} totalPage={totalPage} currentPage={page} header={topic} />;
 };
 
 export default MathTopicPage;

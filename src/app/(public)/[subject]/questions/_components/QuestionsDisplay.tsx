@@ -15,25 +15,20 @@ import PaginationSession from './PaginationSession';
 import QuestionCard from './QuestionCard';
 type Props = {
   questions: QuestionType[];
-  totalPage?: number;
+  totalPage: number;
   currentPage?: number;
   header: string;
   showAnswer?: boolean;
   redo?: boolean;
   actionButton?: ReactNode;
-  showThisPage?: boolean;
 };
 
-export default async ({
-  questions,
-  totalPage,
-  currentPage = 1,
-  header,
-  showAnswer,
-  redo,
-  actionButton,
-  showThisPage,
-}: Props) => {
+export default async ({ questions, totalPage, currentPage = 1, header, showAnswer, redo, actionButton }: Props) => {
+  const canReadPageLimit = Math.ceil(totalPage / 3);
+  const showThisPage = currentPage <= canReadPageLimit;
+
+  console.log('totalPage', totalPage);
+
   return (
     <div className='grid gap-6 '>
       <div className='flex sm:items-center sm:gap-10 gap-2 flex-col items-start sm:flex-row relative'>

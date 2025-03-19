@@ -18,22 +18,8 @@ const ExamMathsPage: NextPage<props> = async ({ searchParams, params }) => {
 
   const page = query.page ? parseInt(query.page as string) : 1;
 
-  const { data: questions, total }: any = await services.getQuestions({ page, subject });
+  const { data: questions, totalPage }: any = await services.getQuestions({ page, subject });
 
-  const totalPage = Math.ceil(total / 10);
-
-  const canReadPageLimit = Math.ceil(totalPage / 3);
-
-  const showThisPage = page <= canReadPageLimit;
-
-  return (
-    <QuestionsDisplay
-      questions={questions}
-      totalPage={totalPage}
-      currentPage={page}
-      header={subject as string}
-      showThisPage={showThisPage}
-    />
-  );
+  return <QuestionsDisplay questions={questions} totalPage={totalPage} currentPage={page} header={subject as string} />;
 };
 export default ExamMathsPage;
