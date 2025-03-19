@@ -149,20 +149,20 @@ const HomePage = async () => {
           ) : (
             <div className='flex flex-col gap-6 items-start'>
               <h1 className='sm:text-5xl text-4xl font-bold leading-[4.2rem]'>
-                <span className='font-mono'>AI</span> 操卷新方法
+                <span className='font-mono'>AI</span> 奪星新方法
               </h1>
               <p className='opacity-95 leading-9 sm:pr-20 text-lg tracking-wider'>
                 透過
                 <UnderLineText text='人工智能' />及
                 <UnderLineText text='大量的試題庫' />
                 為同學提供不同難度的題目，並分析你的弱項， <UnderLineText text='從錯誤中學習' />
-                ，大大提升學習效率。
+                ，比別人大大提升學習效率，進步更快！
               </p>
               <div className='flex gap-8 flex-col sm:flex-row items-center w-full'>
                 <Button variant={'secondary'} asChild size={'xl'} className=''>
                   <Link href='/maths'>
                     <BicepsFlexed />
-                    <span>開始操練</span>
+                    <span>搶先操練</span>
                     <span className='-scale-x-100'>
                       <BicepsFlexed />
                     </span>
