@@ -24,10 +24,8 @@ type Props = {
 };
 
 export default async ({ questions, totalPage, currentPage = 1, header, showAnswer, redo, actionButton }: Props) => {
-  const canReadPageLimit = Math.ceil(totalPage / 3);
+  const canReadPageLimit = Math.ceil(totalPage / 4);
   const showThisPage = currentPage <= canReadPageLimit;
-
-  console.log('totalPage', totalPage);
 
   return (
     <div className='grid gap-6 '>
