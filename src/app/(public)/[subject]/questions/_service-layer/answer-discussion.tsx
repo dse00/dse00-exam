@@ -5,9 +5,8 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import Latex from 'react-latex-next';
 
 import { Button } from '@/components/ui/button';
-import { FREE_USER_QUOTA, LanguageEnum } from '@/constants';
-import { useSubscription } from '@/hooks';
-import { useUnsubscripbedQuota } from '@/hooks/use-unsubscripbed-quota';
+import { LanguageEnum } from '@/constants';
+import { useUser } from '@/hooks';
 import { useAppStore } from '@/store';
 import { QuestionType } from '@/types/question';
 
@@ -38,8 +37,10 @@ export const answersOptions = ['A', 'B', 'C', 'D'];
 export const ButtonControl = () => {
   const { toggleAnswer, toggleDiscussion, state, question, showAnswer } = useAnswerDiscussionContext();
 
-  const { isActiveSubscription } = useSubscription();
-  const { setUnsubscribeDialog } = useUnsubscripbedQuota();
+  // const { isActiveSubscription } = useSubscription();
+  // const { setUnsubscribeDialog } = useUnsubscripbedQuota();
+  const { userData } = useUser();
+  const { setLoginDialogOpen } = useAppStore();
 
   const quotaName = 'AI 解答';
 
@@ -51,16 +52,17 @@ export const ButtonControl = () => {
 
   const toToggleAnswer = () => {
     if (state.showAns) return;
-    if (!isActiveSubscription) {
-      setUnsubscribeDialog({
-        workerFunction: toggleAnswer,
-        quotaType: 'ai-explanation',
-        quota: FREE_USER_QUOTA.AI_EXPLANATION_QUOTA_DAILY,
-        quotaName,
-      });
+    if (!userData) return setLoginDialogOpen(true);
+    // if (!isActiveSubscription) {
+    //   setUnsubscribeDialog({
+    //     workerFunction: toggleAnswer,
+    //     quotaType: 'ai-explanation',
+    //     quota: FREE_USER_QUOTA.AI_EXPLANATION_QUOTA_DAILY,
+    //     quotaName,
+    //   });
 
-      return;
-    }
+    //   return;
+    // }
     toggleAnswer();
   };
 

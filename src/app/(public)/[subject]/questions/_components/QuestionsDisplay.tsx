@@ -24,7 +24,7 @@ type Props = {
 };
 
 export default async ({ questions, totalPage, currentPage = 1, header, showAnswer, redo, actionButton }: Props) => {
-  const canReadPageLimit = Math.ceil(totalPage / 4);
+  const canReadPageLimit = Math.ceil(totalPage / 4.5);
   const showThisPage = currentPage <= canReadPageLimit;
 
   return (
