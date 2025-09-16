@@ -1,5 +1,5 @@
 'use client';
-import { NotebookPen } from 'lucide-react';
+import { Pencil } from 'lucide-react';
 import { useParams } from 'next/navigation';
 import * as R from 'ramda';
 
@@ -49,7 +49,7 @@ export default ({ exam, isFeatured, mode }: { exam: PaperType; isFeatured?: bool
               width: `${finishPercentage}%`,
             }}
           />
-          <NotebookPen className='z-10' />
+          <Pencil className='z-10' />
           <span className='z-10'>{finishPercentage} %</span>
           <span className='w-0 overflow-hidden group-hover:w-8 transition-all z-10'>繼續</span>
         </div>
@@ -57,23 +57,12 @@ export default ({ exam, isFeatured, mode }: { exam: PaperType; isFeatured?: bool
     );
   }
 
-  if (isFeatured) {
-    return (
-      <Button asChild>
-        <span className='flex gap-2 items-center'>
-          <NotebookPen />
-          <span>開始</span>
-        </span>
-      </Button>
-    );
-  }
-
   return (
-    <Button asChild>
-      <div className='flex justify-center items-center gap-2 group transition-all'>
-        <NotebookPen />
-        <span className='w-0 overflow-hidden group-hover:w-8 transition-all'>開始</span>
-      </div>
+    <Button asChild variant={isFeatured ? 'secondary' : 'default'}>
+      <span className='flex gap-2 items-center'>
+        <Pencil />
+        <span>開始</span>
+      </span>
     </Button>
   );
 };

@@ -1,43 +1,22 @@
 'use client';
-import { Sparkle } from 'lucide-react';
-import Link from 'next/link';
 import { FC } from 'react';
 
+import LanguageButton from '@/components/LanguageButton';
 import LoginDialog from '@/components/LoginDialog';
 
 import AvatarAndMenu from './AvatarAndMenu';
 import HeaderIcon from './HeaderIcon';
-import HeaderScoreChartButton from './HeaderScoreChartButton';
-import OnlineUserCount from './online-user-count/OnlineUserCount';
 
 const Header: FC = () => {
   return (
     <>
-      <header className='bg-main w-full h-[58px] flex justify-center items-center px-2'>
-        <div className='container flex items-center sm:gap-10 gap-5'>
+      <header className='bg-background/90 backdrop-blur-sm w-full h-[58px] flex justify-center items-center px-2 sticky top-0 z-10 '>
+        <div className='container flex items-center justify-between sm:gap-10 gap-5'>
           <HeaderIcon />
-
-          <div className='flex gap-10 grow items-center '>
-            <Link
-              className={'text-white text-[15px] md:block hidden'}
-              href={'https://www.dse00.com/p/core-cutoff.html'}
-              target='_blank'
-            >
-              2024 Cut-off
-            </Link>
-            <Link className={'text-white text-[15px] sm:block hidden'} href={'/ai'}>
-              製作 AI 筆記
-            </Link>
-            <Link className={'text-white text-[15px] grow'} href={'/guide'}>
-              使用教學
-            </Link>
+          <div className='flex gap-4'>
+            <LanguageButton />
+            <AvatarAndMenu />
           </div>
-          <OnlineUserCount />
-          <HeaderScoreChartButton />
-          <Link href='/user/ai'>
-            <Sparkle stroke='#fff' />
-          </Link>
-          <AvatarAndMenu />
         </div>
       </header>
       <LoginDialog />

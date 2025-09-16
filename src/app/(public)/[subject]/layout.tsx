@@ -1,15 +1,7 @@
 'use client';
 import { useParams, usePathname } from 'next/navigation';
 
-import LanguageButton from '@/components/LanguageButton';
-import ScoreSheetButton from '@/components/ScoreSheetButton';
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb';
+import { BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { LanguageEnum } from '@/constants';
 import { usePaperNameMapping } from '@/hooks/usePaperNameMapping';
 import { useAppStore } from '@/store';
@@ -24,26 +16,7 @@ export default ({ children }: LayoutProps) => {
 
   return (
     <div className='flex flex-col gap-4 sm:gap-0'>
-      <div className='flex justify-end gap-4'>
-        <ScoreSheetButton />
-        <LanguageButton />
-      </div>
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink href='/'>DSE00</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink href={`/${params.subject}`}>
-              {paperNameMappingData?.[params.subject as string]?.[displayNameKey]}
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <NextBreadcrumb />
-        </BreadcrumbList>
-      </Breadcrumb>
-
-      <div className='container justify-center py-4'>{children}</div>
+      <div className='container justify-center'>{children}</div>
     </div>
   );
 };

@@ -1,7 +1,6 @@
 'use client';
 import { MessageSquareMore, SquareSigma } from 'lucide-react';
 import moment from 'moment';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -9,7 +8,6 @@ import { useState } from 'react';
 import { menuItems } from '@/app/_components/AvatarAndMenu';
 import Footer from '@/app/_components/Footer';
 import Header from '@/app/_components/Header';
-import ChatBot from '@/components/ChatBot';
 import { useLanguage } from '@/components/LanguageButton';
 import {
   Breadcrumb,
@@ -52,15 +50,7 @@ export default ({ children }: LayoutProps) => {
       </div>
       <div className='container justify-center gap-20 flex px-2 items-start min-h-[72vh]'>
         <div className='gap-6 hidden sm:grid'>
-          <div className='relative'>
-            <Image
-              src='/owl3.png'
-              alt='Owl'
-              width={10}
-              height={10}
-              className='absolute top-[-30px] right-0  w-[60px]'
-            />
-          </div>
+          <div className='relative' />
           <Calendar
             mode='single'
             selected={date}
@@ -98,7 +88,6 @@ export default ({ children }: LayoutProps) => {
         <div className='grow'>{children}</div>
       </div>
       <Footer />
-      <ChatBot />
     </div>
   );
 };

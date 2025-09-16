@@ -84,13 +84,12 @@ export default ({ answer }: props) => {
   return (
     <Button
       style={{ backgroundColor: getButtonColor(answer) }}
-      variant='secondary'
+      variant='ghost'
       key={answer}
       onClick={() => handleOnClick(answer)}
     >
       {selectedAnswer === answer && selectedAnswer === question.answer && <Smile />}
       {selectedAnswer === answer && selectedAnswer !== question.answer && <Angry />}
-
       {answer}
     </Button>
   );

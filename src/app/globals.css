@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 body {
-  @apply bg-tertiary overscroll-none;
+  @apply overscroll-none;
 }
 
 @layer base {

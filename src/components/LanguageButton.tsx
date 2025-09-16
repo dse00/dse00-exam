@@ -21,11 +21,7 @@ const LanguageButton = () => {
   if (!language) return null;
 
   return (
-    <Button
-      onClick={toChangeLanguage}
-      variant={null}
-      className={LanguageEnum.TC === language ? 'bg-blue-400 text-white' : 'bg-red-400 text-white'}
-    >
+    <Button onClick={toChangeLanguage} variant={'ghost'}>
       <Languages />
       {language === LanguageEnum.TC ? '中' : 'EN'}
     </Button>

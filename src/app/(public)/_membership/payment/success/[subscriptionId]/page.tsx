@@ -1,7 +1,6 @@
 'use client';
 import { useQuery } from '@tanstack/react-query';
 import { LoaderCircle } from 'lucide-react';
-import Image from 'next/image';
 import { useParams } from 'next/navigation';
 
 import SubscriptionCard from '@/components/SubscriptionCard';
@@ -33,8 +32,6 @@ export default () => {
         {subscriptionData && <SubscriptionCard subscription={subscriptionData} />}
 
         <div className='flex flex-col items-center gap-10'>
-          <Image src='/owl2.png' alt='Owl' width={100} height={100} />
-
           <div className='flex flex-col items-center gap-2'>
             <h1 className='text-3xl'>多謝支持</h1>
             <span>付款已記錄</span>

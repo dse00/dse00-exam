@@ -84,11 +84,7 @@ export default function AvatarAndMenu() {
   };
 
   if (!userData) {
-    return (
-      <button onClick={toLogin} className='text-white'>
-        登入
-      </button>
-    );
+    return <button onClick={toLogin}>登入</button>;
   }
 
   return (

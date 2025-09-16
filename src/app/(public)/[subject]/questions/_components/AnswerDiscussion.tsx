@@ -3,23 +3,11 @@ import 'katex/dist/katex.min.css';
 
 import { useReducer } from 'react';
 
-import CustomAccordion from '@/components/CustomAccordion';
-import { Badge } from '@/components/ui/badge';
 import { QuestionType } from '@/types/question';
 
-import {
-  ActionType,
-  AnswerDiscussionContext,
-  answersOptions,
-  ButtonControl,
-  reducer,
-  SkipButton,
-  useAnswerDiscussionContext,
-  useTimerControl,
-} from '../_service-layer/answer-discussion';
+import { ActionType, AnswerDiscussionContext, answersOptions, reducer } from '../_service-layer/answer-discussion';
 import AnswerButton from './AnswerButton';
 import CorrectPercentageIndicator from './CorrectPercentageIndicator';
-import Discussion from './Discussion';
 
 type props = {
   question: QuestionType;
@@ -73,13 +61,8 @@ export default ({ question, index, showAnswer, redo }: props) => {
 const AnswerDiscussionView = () => {
   return (
     <div className='grid gap-2 w-full'>
-      <div className='flex gap-3'>
-        <ButtonControl />
-      </div>
       <div className='grid'>
         <AnswerButtons />
-        <AIExplanation />
-        <Discussion />
       </div>
     </div>
   );
@@ -88,34 +71,14 @@ const AnswerDiscussionView = () => {
 const AnswerButtons = () => {
   return (
     <div className='py-2'>
-      <div className='grid gap-3'>
-        <div className='flex gap-3 items-center'>
+      <div className='flex flex-col gap-3 items-start'>
+        <div className='flex gap-3 items-center bg-[#eee] p-2 rounded-3xl'>
           {answersOptions.map(answer => (
             <AnswerButton key={answer} answer={answer} />
           ))}
-          <SkipButton />
         </div>
         <CorrectPercentageIndicator />
       </div>
     </div>
-  );
-};
-
-const AIExplanation = () => {
-  const { state, question } = useAnswerDiscussionContext();
-  const { content } = useTimerControl();
-
-  return (
-    <CustomAccordion show={state.showAns}>
-      <div className='space-y-4 p-4 border border-dashed rounded sm:max-w-[700px] '>
-        <div className='flex justify-between items-start sm:items-center flex-col sm:flex-row gap-2'>
-          <Badge variant={'secondary'}>DSE00 盡力確保答案正確性， AI生成答案仍有錯誤可能。</Badge>
-          <Badge>
-            {question.year} Q{question.questionNo}
-          </Badge>
-        </div>
-        <div className='text-sm text-neutral-600'>{content}</div>
-      </div>
-    </CustomAccordion>
   );
 };
