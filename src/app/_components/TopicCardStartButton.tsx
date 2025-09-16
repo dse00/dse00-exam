@@ -58,10 +58,9 @@ export default ({ exam, isFeatured, mode }: { exam: PaperType; isFeatured?: bool
   }
 
   return (
-    <Button asChild variant={isFeatured ? 'secondary' : 'default'}>
+    <Button asChild variant='secondary'>
       <span className='flex gap-2 items-center'>
-        <Pencil />
-        <span>開始</span>
+        <span>開始訓練</span>
       </span>
     </Button>
   );

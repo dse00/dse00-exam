@@ -1,5 +1,6 @@
 'use client';
 
+import { SessionProvider } from 'next-auth/react';
 import { FC } from 'react';
 
 import CallForSubscriptionDialog from '@/app/_components/CallForSubscriptionDialog';
@@ -24,14 +25,16 @@ const RootProvider: FC<props> = ({ children }) => {
   return (
     <>
       <ErrorBoundary>
-        <ReactQueryProvider>
-          <>
-            {children}
-            <Dialogs />
-            <WebLoading />
-            <GoogleAnalytic />
-          </>
-        </ReactQueryProvider>
+        <SessionProvider>
+          <ReactQueryProvider>
+            <>
+              {children}
+              <Dialogs />
+              <WebLoading />
+              <GoogleAnalytic />
+            </>
+          </ReactQueryProvider>
+        </SessionProvider>
         <Toaster />
       </ErrorBoundary>
     </>

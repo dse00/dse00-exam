@@ -6,7 +6,7 @@ import Script from 'next/script';
 import RootProvider from '@/providers/root';
 
 export const metadata: Metadata = {
-  title: 'DSE00 exam - 一站式操卷工具',
+  title: 'HKDSEMC - 一站式操卷工具',
   description: '準備 DSE 考試的操卷網站，利用 AI 技術，個人化製作 AI 筆記，從錯誤中學習，讓你更有效率地準備考試。',
   icons: ['/leaf.svg'],
 };

@@ -1,5 +1,4 @@
 'use client';
-import Cookies from 'js-cookie';
 import {
   ArrowBigLeft,
   Circle,
@@ -14,8 +13,9 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { signOut as nextAuthSignOut } from 'next-auth/react';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
@@ -23,7 +23,6 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { useSubscription, useUserAnswer } from '@/hooks';
 import { useUser } from '@/hooks/useUser';
 import { cn } from '@/lib/utils';
-import { useAppStore } from '@/store';
 
 export const FAKE_USER_ICON = '/images/default-icon.png';
 
@@ -49,7 +48,7 @@ export const menuItems = [
 ];
 
 export default function AvatarAndMenu() {
-  const { userData, isError, userRank } = useUser();
+  const { userData, userRank, isAuthenticated } = useUser();
 
   const { userScore } = useUserAnswer();
 
@@ -57,25 +56,11 @@ export default function AvatarAndMenu() {
 
   const { isActiveSubscription } = useSubscription();
 
-  const path = usePathname();
-
-  const { setLoginDialogOpen } = useAppStore();
-
-  const signOut = () => {
-    Cookies.remove('token');
-    window.location.href = path;
+  const signOut = async () => {
+    await nextAuthSignOut({
+      callbackUrl: window.location.origin
+    });
   };
-
-  const toLogin = () => {
-    setLoginDialogOpen(true);
-  };
-
-  useEffect(() => {
-    if (isError) {
-      signOut();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isError]);
 
   const router = useRouter();
   const toRedirect = (href: string) => {
@@ -83,19 +68,19 @@ export default function AvatarAndMenu() {
     setIsOpen(false);
   };
 
-  if (!userData) {
-    return <button onClick={toLogin}>登入</button>;
+  if (!isAuthenticated || !userData) {
+    return null; // Don't show anything, Header will show login button
   }
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
-        <img src={FAKE_USER_ICON} alt='' className='w-10 h-10 rounded-full cursor-pointer' />
+        <img src={userData.image || FAKE_USER_ICON} alt='' className='w-10 h-10 rounded-full cursor-pointer' />
       </PopoverTrigger>
       <PopoverContent className='w-80'>
         <div className=' grid gap-4'>
           <div className='flex gap-4'>
-            <img src={FAKE_USER_ICON} alt='user_icon' className='w-14 h-14 object-cover rounded-full' />
+            <img src={userData.image || FAKE_USER_ICON} alt='user_icon' className='w-14 h-14 object-cover rounded-full' />
             <div className='grid gap-1 grow'>
               <div className='flex justify-between'>
                 <span className='font-black ml-2'>{userData.name}</span>
@@ -147,7 +132,7 @@ export default function AvatarAndMenu() {
             ))}
           </div>
           <div className='grid items-stretch gap-2 text-sm opacity-60'>
-            {userData.roles.includes('admin') && (
+            {userData.email?.includes('admin') && (
               <Button variant={'ghost'} onClick={() => toRedirect('/admin')} className={'justify-start'}>
                 <Database />
                 <span>管理員</span>

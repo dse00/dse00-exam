@@ -1,62 +1,49 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import Cookies from 'js-cookie';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useSession } from 'next-auth/react';
 
 import { QUERY_KEYS } from '@/constants';
 import services from '@/services';
-import { useAppStore } from '@/store';
-
-import { useMyToast } from './useMyToast';
 
 export const useUser = () => {
   const queryClient = useQueryClient();
+  const { data: session, status } = useSession();
 
-  const { successToast, errorToast } = useMyToast();
-  const { setLoginDialogOpen } = useAppStore();
-
-  const token = Cookies.get('token');
+  // For now, we'll disable the backend queries since we don't have email/password authentication
+  // and the Google OAuth user data is sufficient
+  const userData = session?.user ? {
+    id: session.user.id || '',
+    name: session.user.name || '',
+    email: session.user.email || '',
+    image: session.user.image || ''
+  } : null;
 
   const {
-    data: userData,
-    isError,
-    isLoading,
+    data: userRank,
   } = useQuery({
-    queryKey: [QUERY_KEYS.USER_PROFILE],
-    queryFn: () => {
-      return services.getUserProfile(token as string);
-    },
-    enabled: !!token,
-  });
-
-  const { data: userRank } = useQuery({
     queryKey: [QUERY_KEYS.USER_RANK],
     queryFn: () => {
-      return services.getRankingByUser(token as string);
+      // If you need to integrate with your existing backend later,
+      // you can create a token from the session and use it here
+      return null;
     },
-    enabled: !!token,
-  });
-
-  const { mutate: loginUser } = useMutation({
-    mutationFn: (data: { email: string; password: string }) => services.loginUser(data.email, data.password),
-    onSuccess: ({ token, name }: any) => {
-      Cookies.set('token', token, { expires: 365 });
-      successToast('成功登入');
-      setLoginDialogOpen(false);
-      const newWindow = window.open(
-        `https://www.dse00.com/p/sync.html?token=${encodeURIComponent(Cookies.get('token') as string)}&username=${name}`,
-        '_blank'
-      );
-      setTimeout(() => {
-        newWindow?.close();
-      }, 1000);
-    },
-    onError: error => {
-      errorToast(error.message);
-    },
+    enabled: false, // Disabled for now since we don't store user data in backend
   });
 
   const invalidateUserQuery = () => {
     queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.USER_PROFILE] });
   };
 
-  return { userData, userRank, isError, loginUser, invalidateUserQuery, token, isLoading };
+  const isLoading = status === 'loading';
+  const isError = status === 'unauthenticated';
+
+  return {
+    userData,
+    userRank,
+    isError,
+    invalidateUserQuery,
+    token: null, // No token needed for NextAuth
+    isLoading,
+    session,
+    isAuthenticated: status === 'authenticated'
+  };
 };

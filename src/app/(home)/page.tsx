@@ -7,7 +7,6 @@ import services from '@/services';
 import { HomeContentType } from '@/types/question';
 import { SubjectType } from '@/types/subject';
 
-import Header from '../_components/Header';
 import { useSubject } from './hook';
 
 const HomePage = async () => {
@@ -15,11 +14,7 @@ const HomePage = async () => {
   const { subjects } = useSubject();
 
   return (
-    <div className='relative overflow-x-hidden'>
-      <div className='z-10 relative'>
-        <Header />
-      </div>
-
+    <>
       <HeroBanner />
 
       <div className='grid grid-cols-2 lg:grid-cols-4 gap-10 container mx-auto mt-10 sm:mt-0'>
@@ -27,7 +22,7 @@ const HomePage = async () => {
           <SubjectCard key={subject.name} subjectsData={subjectsData} subject={subject} />
         ))}
       </div>
-    </div>
+    </>
   );
 };
 export default HomePage;

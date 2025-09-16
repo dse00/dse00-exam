@@ -11,8 +11,6 @@ export default async function SubjectPage({ params }: { params: Promise<{ subjec
   return (
     <main className='container mx-auto'>
       <div className='grid gap-10'>
-        {/* Featured */}
-
         <div className='grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4'>
           <FeatureCard exam={paperBySubjects[0]} styles='text-3xl font-black' subject={p.subject} />
 

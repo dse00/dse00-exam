@@ -17,20 +17,20 @@ interface props {
 
 const TopicCard: FC<props> = ({ exam, isFeatured, styles, cardStyles, mode }) => {
   return (
-    <Card className={cn('h-full flex flex-col', cardStyles)}>
-      <CardHeader className='grow flex flex-col justify-between'>
-        <CardTitle className={cn(styles, 'flex items-center gap-2')}>
-          <span>{exam.displayName}</span>
-        </CardTitle>
+    <Link className='group' href={`/${exam.path}`}>
+      <Card className={cn('flex flex-col h-[194px]', cardStyles)}>
+        <CardHeader className='grow flex flex-col justify-between'>
+          <CardTitle className={cn(styles, 'flex items-center gap-2')}>
+            <span>{exam.displayName}</span>
+          </CardTitle>
 
-        <CardDescription>{exam.displayNameTc}</CardDescription>
-      </CardHeader>
-      <CardContent className='grow items-end flex'>
-        <Link className='group' href={`/${exam.path}`}>
+          <CardDescription>{exam.displayNameTc}</CardDescription>
+        </CardHeader>
+        <CardContent className='grow items-end flex'>
           <TopicCardStartButton exam={exam} isFeatured={isFeatured} mode={mode} />
-        </Link>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+    </Link>
   );
 };
 
